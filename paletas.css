@@ -408,3 +408,45 @@ html[data-brand-compact] .top .signature .brand-short { max-inline-size: 8rem; o
   .top .signature .brand-full { white-space: normal; }
   .top .signature .brand-short { margin-inline-start: calc(-1 * .2rem); }
 }
+
+/* =========================================================
+   Paletas do briefing (dez/2026). Padrão: Ameixa clara.
+   Mapeiam as 10 cores do briefing nas variáveis da base.
+   ========================================================= */
+:root[data-palette="ameixa"] {
+  --brand-deep: #3d1c34; --brand-mid: #6b2e56; --brand-action: #f2b84b; --brand-on-action: #2a1424;
+  --theme-page: #fbf7f9; --theme-panel: #ffffff; --theme-soft: #f4e7ee; --theme-text: #241720;
+  --theme-muted: #5f4d59; --theme-border: #e9dde4; --theme-link: #6b2e56; --theme-control: #8a7183;
+  --theme-button: #6b2e56; --theme-on-button: #ffffff;
+}
+:root[data-palette="musgo-mel"] {
+  --brand-deep: #1b2a22; --brand-mid: #2e4a3b; --brand-action: #e9b949; --brand-on-action: #1b2a22;
+  --theme-page: #f6f8f6; --theme-panel: #ffffff; --theme-soft: #e6eee9; --theme-text: #1b2a22;
+  --theme-muted: #4d5f55; --theme-border: #dde6e0; --theme-link: #2e4a3b; --theme-control: #6f8278;
+  --theme-button: #2e4a3b; --theme-on-button: #ffffff;
+}
+:root[data-palette="grafite-coral"] {
+  --brand-deep: #5a2014; --brand-mid: #b8462f; --brand-action: #f2b84b; --brand-on-action: #1d1d1f;
+  --theme-page: #f7f7f6; --theme-panel: #ffffff; --theme-soft: #f1ece9; --theme-text: #1d1d1f;
+  --theme-muted: #56565c; --theme-border: #e4e4e2; --theme-link: #a63f2a; --theme-control: #7d7773;
+  --theme-button: #b8462f; --theme-on-button: #ffffff;
+}
+/* Noite: a cor escura vira o fundo */
+:root[data-mode="noite"][data-palette="ameixa"] {
+  --brand-deep: #6b2e56; --brand-mid: #e2accb; --brand-action: #ffd16d; --brand-on-action: #2a1424;
+  --theme-page: #160c14; --theme-panel: #221620; --theme-soft: #2a1b26; --theme-text: #f6eef3;
+  --theme-muted: #cdbac6; --theme-border: #3a2a35; --theme-link: #e2accb; --theme-control: #a8909f;
+  --theme-button: #e2accb; --theme-on-button: #2a1424;
+}
+:root[data-mode="noite"][data-palette="musgo-mel"] {
+  --brand-deep: #2e4a3b; --brand-mid: #a9cdb8; --brand-action: #f0c766; --brand-on-action: #13201a;
+  --theme-page: #0f1813; --theme-panel: #18241d; --theme-soft: #1f2e26; --theme-text: #eef4f0;
+  --theme-muted: #bfd0c6; --theme-border: #34463b; --theme-link: #a9cdb8; --theme-control: #8aa094;
+  --theme-button: #a9cdb8; --theme-on-button: #13201a;
+}
+:root[data-mode="noite"][data-palette="grafite-coral"] {
+  --brand-deep: #5a2014; --brand-mid: #f2a08c; --brand-action: #f5c76a; --brand-on-action: #241310;
+  --theme-page: #141313; --theme-panel: #1f1d1c; --theme-soft: #2a2523; --theme-text: #f5f3f2;
+  --theme-muted: #c9c4c1; --theme-border: #45403d; --theme-link: #f2a08c; --theme-control: #a29a96;
+  --theme-button: #f2a08c; --theme-on-button: #241310;
+}

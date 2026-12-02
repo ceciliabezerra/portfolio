@@ -29,7 +29,7 @@ function refreshCustom() {
 
 export function showPalette(value, customPalette) {
   activeDefinition = validPalette(customPalette) ? customPalette : null;
-  root.dataset.palette = activeDefinition ? 'custom' : Object.hasOwn(palettes, value) ? value : 'original';
+  root.dataset.palette = activeDefinition ? 'custom' : Object.hasOwn(palettes, value) ? value : 'ameixa'; // padrão: Ameixa clara
   refreshCustom();
 }
 export function applyPalette(value, customPalette) {
@@ -42,7 +42,7 @@ let cachedDefinition;
 try { cachedDefinition = JSON.parse(stored(customKey)); } catch {}
 const preference = ['dia', 'noite'].includes(stored(modeKey)) && stored(modeKey);
 root.dataset.mode = isPalettePreview ? (params.get('modo') === 'noite' ? 'noite' : 'dia') :
-  preference || (systemMode.matches ? 'noite' : 'dia');
+  preference || 'dia'; // padrão: Dia (o fundo escuro nunca é o padrão)
 showPalette(isPalettePreview ? params.get('paleta') : stored(paletteKey), isPalettePreview ? null : cachedDefinition);
 
 const header = document.querySelector('header.top');
@@ -79,9 +79,7 @@ if (header) {
   if (isPalettePreview) controls.inert = true;
   header.append(controls);
   showMode(root.dataset.mode);
-  systemMode.addEventListener('change', event => {
-    if (!isPalettePreview && !stored(modeKey)) showMode(event.matches ? 'noite' : 'dia');
-  });
+  // O modo do sistema não muda mais o site: o visitante escolhe Dia ou Noite.
 }
 
 const path = pagePath(location.pathname);
