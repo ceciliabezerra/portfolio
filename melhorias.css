@@ -122,19 +122,13 @@ html .home .hero-final .hero-layout {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
   gap: clamp(32px, 6vw, 88px);
   padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 120px);
-  min-height: min(calc(100svh - 96px), 820px);
+  min-height: min(calc(100svh - 120px), 720px);
   align-items: center;
 }
 html .home .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 
-/* Selo */
-.selo {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-  background: var(--tint); color: var(--brand); font-size: .8125rem; font-weight: 700; line-height: 1.3;
-}
-.selo__ponto { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2f8f57; }
-.selo__ponto::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: pulso 2.4s ease-out infinite; }
-@keyframes pulso { from { transform: scale(1); opacity: .6; } to { transform: scale(3); opacity: 0; } }
+/* Sobretítulo: competências, discreto (substitui o selo "Aberta a vagas") */
+.sobretitulo { margin: 0; font-size: .8125rem; font-weight: 700; letter-spacing: .14em; color: var(--brand); }
 
 /* Título com a expressão que alterna */
 html .home .hero-copy { container-type: inline-size; }
@@ -257,8 +251,7 @@ html .home .hero-copy > * { animation: none; }
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
   html .home .hero-final .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); min-height: 0; gap: 56px; }
-  html .home .hero-final .hero-linkedin { padding-left: 0; }
-}
+  }
 
 /* ---------- Celular: uma coluna, foto acima do título ---------- */
 @media (max-width: 720px) {
@@ -274,6 +267,113 @@ html .home .hero-copy > * { animation: none; }
   html .home .hero-final .hero-actions { width: 100%; }
   html .home .hero-final .hero-actions .button { flex: 1 1 auto; }
 }
+
+/* =========================================================
+   VIDRO (estilo iOS): só onde há algo atrás para o vidro mostrar
+   ========================================================= */
+:root {
+  --vidro: color-mix(in srgb, var(--surface) 66%, transparent);
+  --vidro-borda: color-mix(in srgb, #fff 70%, transparent);
+  --vidro-brilho: inset 0 1px 0 color-mix(in srgb, #fff 75%, transparent);
+}
+html[data-mode="noite"] { --vidro: color-mix(in srgb, var(--surface) 58%, transparent); --vidro-borda: rgb(255 255 255 / .1); --vidro-brilho: inset 0 1px 0 rgb(255 255 255 / .08); }
+html .home :is(.top, .top .mobile-menu > nav, .back-to-top, .mode-choice, .faco-card .vidro) {
+  background: var(--vidro) !important; border-color: var(--vidro-borda) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--vidro-brilho), 0 16px 40px -28px color-mix(in srgb, var(--brand2) 60%, transparent);
+}
+html .home .hero-final .hero-actions .button.secondary-action {
+  background: var(--vidro) !important; border-color: var(--vidro-borda) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--vidro-brilho);
+}
+.resumo__fundo { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgb(20 10 18 / .32) !important; }
+.resumo__painel {
+  background: color-mix(in srgb, var(--surface) 86%, transparent) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+  border-left: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho);
+}
+
+/* =========================================================
+   O QUE EU FAÇO · 3 cartões com ilustração de tela
+   ========================================================= */
+html .home .faco { padding-block: clamp(56px, 8vw, 104px) 0; }
+.faco__cabeca { max-width: 40rem; margin-bottom: 32px; }
+html .home .faco h2, html .home .producoes-heading h2 {
+  margin: 0; font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.035em; color: var(--ink);
+}
+.faco__cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.faco-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 24px;
+  border: 1px solid var(--linha); background: var(--surface);
+  transition: transform .35s var(--suave), box-shadow .35s var(--suave);
+}
+.faco-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-suave); }
+.faco-card__arte {
+  position: relative; height: 232px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--brand-mid) 22%, var(--tint)), var(--tint));
+}
+.faco-card__texto { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+html .home .faco-card h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink); }
+html .home .faco-card p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--soft); }
+/* celular com post de WhatsApp (peça real) */
+.celular { align-self: end; width: 168px; height: 204px; padding: 12px 10px 0; border-radius: 26px 26px 0 0; background: #0b141a; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 20px 40px -20px #000a; }
+.celular__topo { width: 40%; height: 6px; margin: 0 auto; border-radius: 4px; background: #ffffff33; }
+.celular__post { padding: 6px; border-radius: 10px; background: #1f2c34; }
+.celular__post img { width: 100%; height: 84px; object-fit: cover; border-radius: 7px; }
+.celular__post span { display: block; margin-top: 6px; font-size: 9px; line-height: 1.35; color: #e9edef; }
+.celular__resposta { align-self: flex-end; padding: 5px 9px; border-radius: 10px; background: #005c4b; font-size: 9px; color: #e9edef; }
+/* e-mail "Falta só 1 passo" */
+.email { width: 228px; border-radius: 14px; background: #fff; box-shadow: 0 16px 32px -16px #0005; overflow: hidden; color: #222; }
+.email__topo { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 10px; color: #555; }
+.email__topo b { color: #222; }
+.email__corpo { display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.email__corpo i { display: block; height: 7px; width: 85%; border-radius: 4px; background: #e8e8e8; }
+.email__corpo i.curta { width: 55%; }
+.email__botao { align-self: flex-start; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: #6b2e56; color: #fff; font-size: 10px; font-weight: 700; }
+/* fluxo da skill no Claude */
+.fluxo { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 280px; padding: 16px; }
+.fluxo span { padding: 8px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; box-shadow: 0 6px 16px -10px #0004; }
+.fluxo .fluxo__ia { background: var(--brand-mid); color: #fff; }
+html[data-mode="noite"] .fluxo .fluxo__ia { background: var(--brand); color: var(--theme-on-button); }
+@media (max-width: 1080px) {
+  .faco__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faco-card:last-child { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .faco__cartoes { grid-template-columns: minmax(0, 1fr); }
+  .faco-card:last-child { grid-column: auto; }
+}
+
+/* =========================================================
+   PRODUÇÕES DE CONTEÚDO (cartões da base, com o resultado de cada uma)
+   ========================================================= */
+html .home .producoes-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 32px; }
+html .home .producoes-heading .eyebrow { color: var(--brand); }
+html .home .producoes-heading > p { max-width: 36ch; margin: 0; color: var(--soft); }
+/* número ímpar de cartões: o último ocupa a linha toda, com imagem ao lado do texto */
+@media (min-width: 761px) {
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch;
+  }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-media { height: 100%; aspect-ratio: auto; }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-media img { width: 100%; height: 100%; object-fit: cover; }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-copy { justify-content: center; padding: clamp(24px, 4vw, 48px); }
+}
+
+/* =========================================================
+   RELEASES QUE VIRARAM MATÉRIA (nomes em texto, sem logos)
+   ========================================================= */
+html .home .imprensa { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: clamp(48px, 7vw, 88px); text-align: center; }
+html .home .imprensa h2 { margin: 0; font-size: .9375rem; font-weight: 700; letter-spacing: 0; color: var(--soft); }
+.imprensa__veiculos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(20px, 4vw, 44px); margin: 0; padding: 0; list-style: none; }
+html .home .imprensa__veiculos a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none;
+  font-size: clamp(1.125rem, 2.2vw, 1.625rem); font-weight: 800; letter-spacing: -.02em; transition: color .2s;
+}
+html .home .imprensa__veiculos a:hover { color: var(--brand); }
+
+/* Sobre: a frase do diferencial abre a seção */
+html .home .about-destaque { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; font-weight: 600; color: var(--ink); }
 
 /* =========================================================
    RÉGUA DE CRM (exemplo ilustrativo) · substitui os 7 laboratórios

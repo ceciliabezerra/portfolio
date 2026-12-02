@@ -91,7 +91,6 @@
     })(t0);
   }
   if (canal && !reduzido) {
-    if (contador) contador.textContent = '20';
     // roda quando o cartão aparece na tela (uma vez) e de novo ao passar o mouse ou tocar
     if ('IntersectionObserver' in window) {
       var olho = new IntersectionObserver(function (entradas) {
