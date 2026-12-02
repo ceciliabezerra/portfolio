@@ -5,14 +5,44 @@
 > Fale com ela em português do Brasil, de forma direta. Ela é exigente: mostre o resultado funcionando,
 > teste em celular, tablet e computador antes de dizer que está pronto, e não diga "testei" sem ter testado.
 
-## ⚠ Regras de ouro (valem acima de tudo; leia antes de qualquer coisa)
+## ⚠ Como trabalhar (decidido em 02/12, vale acima de tudo)
 
-1. **Nada de cópia.** É proibido reproduzir o layout, o CSS, a estrutura de seções ou os textos do site antigo (PDFs em `referencias/`) e dos portfólios de outros profissionais citados na seção 12. As referências servem para entender **o que funciona e por quê**, nunca como modelo para replicar.
-2. **Do site antigo, só voltam 3 elementos de identidade**, e redesenhados, não copiados: a foto P&B com anéis de vidro em órbita, o seletor Dia/Noite em pílula e a ideia de cartões com imagem real. O monograma antigo **não volta**: a marca nova está na seção 5 ("Marca"). Todo o resto é novo.
-3. **A base é a proposta mais recente** (`referencias/proposta-design-mais-recente.dc.html`), que foi criada para ela e já incorpora o estudo. Evolua a partir dela.
-4. **Plano antes do código (obrigatório).** Antes de escrever qualquer código visual, apresente à Cecília um plano curto, de no máximo 10 linhas: a ideia visual central, o que é novo e próprio, quais dos 3 elementos de identidade voltam e como foram redesenhados, e qual princípio da seção 12 sustenta cada escolha. **Espere a aprovação dela.**
-5. **Teste de originalidade antes de mostrar qualquer tela.** Compare o resultado com os PDFs antigos e com as referências. Se alguma seção puder ser confundida com um deles (mesma composição, mesma ordem, mesmo texto), refaça antes de mostrar e diga o que mudou.
-6. **Na dúvida, pergunte** com opções de múltipla escolha. Ela prefere perguntas interativas.
+**A base é o site antigo, não uma página em branco.** A Cecília já tinha um site pronto no ChatGPT. Refazer do zero gasta tempo e tokens e corre o risco de terminar igual ou pior. O trabalho é **evoluir o que existe**, com melhorias claras e verificáveis.
+
+1. **Monte a base primeiro.** O HTML da página inicial antiga está em `site-antigo/index-original.html`. Baixe também os arquivos que ele referencia (CSS, JS e as outras páginas, como `/trajetoria/` e `/projetos/...`) de `https://cecilia-bezerra-portfolio.ceciliabezerra0001.chatgpt.site/` para `site-antigo/`. Esse é o ponto de partida do site novo. Se algo não baixar, avise.
+2. **Melhore em cima da base, item por item**, seguindo a lista "Melhorias" logo abaixo e na ordem das fases. Edite trechos; não reescreva arquivos inteiros sem necessidade. Um commit por item, com mensagem clara em português.
+3. **Mantenha o que funciona.** Estrutura, componentes, estilos e interações do site antigo que não estão na lista de melhorias continuam como estão (só limpe CSS duplicado quando isso não mudar o visual).
+4. **Economize.** Não refaça o que já está bom. Mostre prints só no fim de cada fase (390, 820 e 1440 px), não a cada pequena mudança. Pergunte só o que mudar o resultado, sempre com opções de múltipla escolha.
+5. **Ao fim de cada fase, mostre um antes/depois** e a lista do que mudou, para ela confirmar que ficou melhor do que o anterior. Nada pode ficar pior: se uma mudança piorar algo, volte atrás.
+6. **Referências de outros profissionais** (seção 12) servem só para entender princípios. Não copie layout nem texto deles.
+
+### Melhorias, por fase
+
+**Fase 1 · Conteúdo e posicionamento (meta: o site antigo, corrigido, no ar)**
+- Primeira dobra com o novo posicionamento e os textos da seção 7 (título, subtítulo, selo "Aberta a vagas de CRM & Lifecycle", botões). Sai "Comunicação com intenção. Marketing com direção." e "Marketing • Estratégia • Conteúdo".
+- Remover os 7 laboratórios demonstrativos com números inventados. No lugar, uma única seção: a régua de CRM interativa (seção 8), marcada como exemplo ilustrativo.
+- Remover os filtros por área e corrigir contagens que não batem ("13 projetos" com 6 cartões).
+- Ordem das seções e foco: CRM e o case do WhatsApp primeiro; SEO e conteúdo como "também faço".
+- Trajetória: datas da seção 2 (meutudo desde ago/2021, cargo atual Analista de Inbound Marketing; Tumb dez/2023–set/2024 em paralelo; Vector; Contax), remover o texto técnico "meta-viewport…" que aparecia na página e cursos "a confirmar".
+- Case WhatsApp: período "em menos de um ano"; frase da sexta-feira completa e com a ressalva de correlação; trocar os rótulos SEG/QUA/SEX do funil por nomes de etapas.
+- E-mail ceciliabezerra01@gmail.com em todo lugar; botão de currículo único ("Baixar currículo"); tirar o link do currículo antigo até o novo ficar pronto.
+
+**Fase 2 · Marca e visual**
+- Logo animado "Cecília Be." e monograma "cb." (seção 5, "Marca"); trocar o favicon.
+- Nada de serifa; destaques em Plus Jakarta Sans 800 na cor `--brand` (seção 5).
+- Paleta padrão Ameixa clara; manter o seletor Dia/Noite; visitantes não trocam paleta.
+- Foto em arco com anéis de vidro em órbita (já existia: refinar, não refazer).
+- Menos texto por seção, mais imagens reais nos cartões; transições em degradê entre seções.
+- Usar `referencias/proposta-design-mais-recente.dc.html` como guia de refinamento visual (espaçamentos, cartões com ilustração, movimento), aplicando sobre a base antiga, não substituindo ela inteira.
+
+**Fase 3 · Interações e utilidades**
+- Painel "Resumo em 30 s", palavra alternando no título, contador 20 → 90 mil, barra de progresso, régua com "Ver acontecer" (seção 8), todos respeitando `prefers-reduced-motion`.
+- Responsividade e acessibilidade (seção 9).
+
+**Fase 4 · Área de configuração (`/configuracao`)**
+- O site antigo já tinha essa página, mas o login era do ChatGPT e não vai funcionar fora de lá. Reaproveite o desenho e as funções dela (paletas, Dia/Noite, espelho, editor) e troque o login (seção 11).
+
+**Fase 5 · Publicar** no GitHub Pages, depois da aprovação dela.
 
 ---
 
@@ -248,10 +278,10 @@ No modo Dia, essas cores são usadas sobre fundo claro (papel). No modo Noite, a
 
 ## 12. Fundamentos de design e referências (do estudo de dez/2026)
 
-Este projeto **não** é para copiar o site antigo nem as referências. É para criar algo novo, com qualidade de estúdio, a partir destes princípios. Use as referências para entender o que funciona; o resultado tem que ser próprio.
+A base é o site antigo (veja "Como trabalhar", no topo). Estes princípios guiam as melhorias. Das referências de outros profissionais, use só os princípios; nada de copiar layout ou texto.
 
-### A proposta mais recente (ponto de partida obrigatório)
-`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Reconstrua em HTML/CSS/JS puro. **Atenção:** a proposta ainda usa Instrument Serif nos destaques; troque por Plus Jakarta Sans 800 na cor `--brand` (seção 5). Outra exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, **vale a proposta**; do site antigo, traga só o que a seção 10 manda trazer (a foto com anéis de vidro, o seletor Dia/Noite em pílula, os cartões com imagem real).
+### A proposta mais recente (guia de refinamento visual, aplicado sobre a base antiga)
+`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Aplique o que fizer sentido sobre a base antiga, em HTML/CSS/JS puro, sem substituir a base inteira. **Atenção:** a proposta ainda usa Instrument Serif nos destaques; troque por Plus Jakarta Sans 800 na cor `--brand` (seção 5). Outra exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, siga a lista de melhorias do topo; o que não estiver na lista, mantenha como no site antigo.
 
 O que ela já rejeitou: grade de blocos soltos ("bento", achou segmentado e desconexo), fundo escuro como padrão, visual "sem graça" de relatório, Space Grotesk, excesso de texto, página sem imagens.
 
