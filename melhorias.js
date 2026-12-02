@@ -92,8 +92,14 @@
   }
   if (canal && !reduzido) {
     if (contador) contador.textContent = '20';
-    setTimeout(tocarCanal, 1100);                      // logo depois da entrada da foto
-    canal.addEventListener('pointerenter', tocarCanal); // repete ao passar o mouse ou tocar
+    // roda quando o cartão aparece na tela (uma vez) e de novo ao passar o mouse ou tocar
+    if ('IntersectionObserver' in window) {
+      var olho = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { if (e.isIntersecting) { tocarCanal(); olho.disconnect(); } });
+      }, { threshold: .6 });
+      olho.observe(canal);
+    } else tocarCanal();
+    canal.addEventListener('pointerenter', tocarCanal);
   }
 
   /* ---------- Resumo em 30 s ---------- */
