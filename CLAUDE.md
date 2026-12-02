@@ -5,6 +5,15 @@
 > Fale com ela em português do Brasil, de forma direta. Ela é exigente: mostre o resultado funcionando,
 > teste em celular, tablet e computador antes de dizer que está pronto, e não diga "testei" sem ter testado.
 
+## ⚠ Regras de ouro (valem acima de tudo; leia antes de qualquer coisa)
+
+1. **Nada de cópia.** É proibido reproduzir o layout, o CSS, a estrutura de seções ou os textos do site antigo (PDFs em `referencias/`) e dos portfólios de outros profissionais citados na seção 12. As referências servem para entender **o que funciona e por quê**, nunca como modelo para replicar.
+2. **Do site antigo, só voltam 4 elementos de identidade**, e redesenhados, não copiados: a foto P&B com anéis de vidro em órbita, o monograma "CB", o seletor Dia/Noite em pílula e a ideia de cartões com imagem real. Todo o resto é novo.
+3. **A base é a proposta mais recente** (`referencias/proposta-design-mais-recente.dc.html`), que foi criada para ela e já incorpora o estudo. Evolua a partir dela.
+4. **Plano antes do código (obrigatório).** Antes de escrever qualquer código visual, apresente à Cecília um plano curto, de no máximo 10 linhas: a ideia visual central, o que é novo e próprio, quais dos 4 elementos de identidade voltam e como foram redesenhados, e qual princípio da seção 12 sustenta cada escolha. **Espere a aprovação dela.**
+5. **Teste de originalidade antes de mostrar qualquer tela.** Compare o resultado com os PDFs antigos e com as referências. Se alguma seção puder ser confundida com um deles (mesma composição, mesma ordem, mesmo texto), refaça antes de mostrar e diga o que mudou.
+6. **Na dúvida, pergunte** com opções de múltipla escolha. Ela prefere perguntas interativas.
+
 ---
 
 ## 1. Objetivo
