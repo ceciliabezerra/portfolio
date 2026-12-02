@@ -3,43 +3,67 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="#522442" name="theme-color"/>
-<meta content="Portfólio de Cecília Bezerra: estratégia de conteúdo, copywriting, SEO, CRM e releases jornalísticos. Conheça os projetos e as decisões por trás de cada entrega." name="description"/>
-<title>Cecília Bezerra | Portfólio
+<meta content="#fbf7f9" name="theme-color"/>
+<script>/* aplica paleta e modo antes de desenhar a página (evita piscar) */try{var d=document.documentElement,m=localStorage.getItem('portfolio-visualizacao');d.dataset.mode=m==='noite'?'noite':'dia';d.dataset.palette='ameixa';d.classList.add('js')}catch(e){document.documentElement.dataset.mode='dia';document.documentElement.dataset.palette='ameixa'}</script>
+<meta content="Cecília Bezerra, analista de CRM &amp; Lifecycle em fintech, com IA aplicada. Jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, ativação e retenção." name="description"/>
+<title>Cecília Bezerra · Analista de CRM &amp; Lifecycle
 </title>
+<link href="assets/marca/monograma-cb.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/marca/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/marca/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="assets/marca/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link fetchpriority="high" href="assets/retrato-cecilia.webp" rel="preload" as="image"/>
 <link href="style.css?v=69" rel="stylesheet"/>
-<link href="paletas.css?v=9" rel="stylesheet"/>
-<script src="leitura.js?v=7" type="module">
+<link href="paletas.css?v=10" rel="stylesheet"/>
+<script src="leitura.js?v=8" type="module">
 </script>
 <link href="modulos.css?v=2" rel="stylesheet"/>
 <link href="refinamentos.css?v=6" rel="stylesheet"/>
+<link href="melhorias.css?v=1" rel="stylesheet"/>
 </head>
 <body class="home">
 <a class="skip" href="#principal">Ir para o conteúdo</a>
 <header class="top wrap">
-<a aria-label="Cecília Bezerra, início" class="signature" href="./"><img alt="" height="220" src="assets/monograma-cb-transparente.png" width="200"/><span class="brand-full">Cecília Bezerra</span><span aria-hidden="true" class="brand-short"></span></a>
+<a aria-label="Cecília Bezerra, início" class="signature logo" href="./"><span aria-hidden="true" class="logo__txt">Cecília Be<span class="logo__l" style="--i:0">z</span><span class="logo__l" style="--i:1">e</span><span class="logo__l" style="--i:2">r</span><span class="logo__l" style="--i:3">r</span><span class="logo__l" style="--i:4">a</span><span class="logo__ponto"></span></span></a>
+<nav aria-label="Seções da página" class="nav-principal"><a href="#o-que-faco">O que faço</a><a href="#regua">Régua de CRM</a><a href="#case">Case</a><a href="#contato">Contato</a>
+</nav>
+<button class="resumo-btn" data-abrir-resumo="" type="button">Resumo em 30 s</button>
 <details class="mobile-menu">
 <summary aria-label="Menu principal"><svg aria-hidden="true" fill="none" height="21" viewbox="0 0 24 24" width="21"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg>
 </summary>
-<nav aria-label="Menu principal" data-portfolio-structure=""><a href="./#area-title">Projetos</a><a href="./#laboratorios">Laboratório</a><a href="trajetoria/">Trajetória</a><a href="./#sobre">Sobre</a><a href="./#contato">Contato</a>
+<nav aria-label="Menu principal" data-portfolio-structure=""><a href="#o-que-faco">O que faço</a><a href="#regua">Régua de CRM</a><a href="#case">Case</a><a href="trajetoria/">Trajetória</a><a href="#contato">Contato</a><button class="resumo-btn resumo-btn--menu" data-abrir-resumo="" type="button">Resumo em 30 s</button>
 </nav>
 </details>
 </header>
+<div aria-hidden="true" class="progresso"><span></span></div>
 <main id="principal">
-<section class="hero hero-final">
+<section aria-labelledby="titulo" class="hero hero-final" id="inicio">
 <div class="hero-layout wrap">
 <div class="hero-copy">
-<p class="eyebrow">MARKETING • ESTRATÉGIA • CONTEÚDO
+<p class="selo entra" style="--atraso:0s"><span aria-hidden="true" class="selo__ponto"></span>Aberta a vagas de CRM &amp; Lifecycle
 </p>
-<h1>Comunicação com intenção. <em>Marketing com direção.</em>
+<h1 class="entra" id="titulo" style="--atraso:0s"><span class="sr">A mensagem certa, para a pessoa certa, na hora certa, pelo canal certo.</span><span aria-hidden="true">A mensagem certa<span class="pt">,</span></span> <span aria-hidden="true" class="giro"><span class="giro__item ativo">para a pessoa certa<span class="pt">.</span></span><span class="giro__item">na hora certa<span class="pt">.</span></span><span class="giro__item">pelo canal certo<span class="pt">.</span></span></span>
 </h1>
-<p class="intro">Conteúdo, relacionamento e dados conectados a decisões de marketing.
+<p class="intro entra" style="--atraso:.2s">Sou a Cecília, analista de CRM. Desenho jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, com dados, teste e IA. Cinco anos em fintech.
 </p>
-<div class="hero-actions"><a class="button" href="#area-title">Explorar projetos</a><a class="button secondary-action" download="" href="assets/curriculo-cecilia-bezerra.pdf">Ver currículo</a><a class="hero-linkedin" href="https://www.linkedin.com/in/cecilia-bezerra-marketing/">LinkedIn</a>
+<div class="hero-actions entra" style="--atraso:.3s"><a class="button" href="#regua">Testar uma régua</a><a class="button secondary-action" href="#case">Ver o case</a><a class="hero-linkedin" href="https://www.linkedin.com/in/cecilia-bezerra-marketing/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 </div>
-<figure aria-label="Retrato de Cecília Bezerra" class="portrait">
-<div class="portrait-frame"><img alt="Cecília Bezerra em preto e branco" fetchpriority="high" height="860" src="assets/retrato-cecilia.webp" width="860"/>
+<figure class="portrait entra" style="--atraso:.15s">
+<span aria-hidden="true" class="portrait-arco"></span>
+<div class="portrait-frame"><img alt="Retrato em preto e branco de Cecília Bezerra, sorrindo, no seu espaço de trabalho" fetchpriority="high" height="860" src="assets/retrato-cecilia.webp" width="860"/>
+</div>
+<div class="canal" data-canal="">
+<p class="sr">Canal de WhatsApp: de 20 mil para 90 mil seguidores orgânicos em menos de um ano.</p>
+<div aria-hidden="true">
+<p class="canal__rotulo">Canal de WhatsApp</p>
+<div class="canal__pessoas"><span class="pessoa" style="--i:0"></span><span class="pessoa" style="--i:1"></span><span class="pessoa" style="--i:2"></span><span class="pessoa" style="--i:3"></span><span class="pessoa" style="--i:4"></span><span class="pessoa" style="--i:5"></span><span class="pessoa" style="--i:6"></span><span class="canal__mais">+</span></div>
+<p class="canal__num"><span class="canal__de">20 mil</span> <span class="canal__seta">→</span> <strong><span data-contador="">90</span> mil</strong><span class="canal__ponto"></span></p>
+<p class="canal__legenda">seguidores orgânicos</p>
+</div>
 </div>
 </figure>
 </div>
@@ -321,6 +345,24 @@
 <button aria-label="Voltar ao topo" class="back-to-top" hidden="" title="Voltar ao topo" type="button">
 <svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg>
 </button>
+<div class="resumo" hidden="" id="resumo">
+<div class="resumo__fundo" data-fechar-resumo=""></div>
+<aside aria-labelledby="resumo-titulo" aria-modal="true" class="resumo__painel" role="dialog" tabindex="-1">
+<div class="resumo__topo"><p class="resumo__rotulo">Resumo em 30 segundos</p><button aria-label="Fechar resumo" class="resumo__fechar" data-fechar-resumo="" type="button">×</button></div>
+<h2 id="resumo-titulo">Analista de CRM &amp; Lifecycle, pronta para pleno</h2>
+<ul class="resumo__lista">
+<li><strong>5 anos em fintech</strong>, de Customer Success a CRM</li>
+<li><strong>Insider</strong>: jornadas de e-mail, segmentação e teste A/B</li>
+<li><strong>WhatsApp</strong>: de 20 mil para 90 mil seguidores orgânicos em menos de 1 ano</li>
+<li><strong>IA aplicada</strong>: skill no Claude para planejar e analisar</li>
+<li><strong>Fortaleza/CE</strong> · presencial ou remoto · CLT</li>
+</ul>
+<div class="resumo__acoes"><button class="resumo__copiar" data-copiar="ceciliabezerra01@gmail.com" type="button">Copiar e-mail</button><a class="resumo__link" href="https://www.linkedin.com/in/cecilia-bezerra-marketing/" rel="noopener" target="_blank">Ver LinkedIn <span aria-hidden="true">↗</span></a></div>
+<p class="resumo__email">ceciliabezerra01@gmail.com</p>
+<p aria-live="polite" class="resumo__aviso" role="status"></p>
+</aside>
+</div>
+<script defer="" src="melhorias.js?v=1"></script>
 <script defer="" src="interacoes.js?v=63">
 </script>
 </body></html>
