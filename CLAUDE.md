@@ -230,7 +230,38 @@ No modo Dia, essas cores são usadas sobre fundo claro (papel). No modo Noite, a
 - Nada de senha no código.
 - Explique a ela, em linguagem simples, como entrar, editar, salvar e desfazer.
 
-## 12. O que NÃO fazer
+## 12. Fundamentos de design e referências (do estudo de dez/2026)
+
+Este projeto **não** é para copiar o site antigo nem as referências. É para criar algo novo, com qualidade de estúdio, a partir destes princípios. Use as referências para entender o que funciona; o resultado tem que ser próprio.
+
+### A proposta mais recente (ponto de partida obrigatório)
+`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Reconstrua em HTML/CSS/JS puro. Uma exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, **vale a proposta**; do site antigo, traga só o que a seção 10 manda trazer (a foto com anéis de vidro, o monograma, o seletor Dia/Noite em pílula, os cartões com imagem real).
+
+O que ela já rejeitou: grade de blocos soltos ("bento", achou segmentado e desconexo), fundo escuro como padrão, visual "sem graça" de relatório, Space Grotesk, excesso de texto, página sem imagens.
+
+### Princípios (com a evidência)
+1. **Primeira impressão em ~50 ms.** O julgamento estético de um site se forma em cerca de 50 milissegundos (Lindgaard et al., 2006). A primeira dobra decide se o recrutador fica.
+2. **Simples e familiar vence.** Páginas de baixa complexidade visual e estrutura reconhecível são julgadas mais bonitas (Tuch et al., Google Research, 2012). Um ponto focal, hierarquia óbvia, muito respiro.
+3. **O recrutador lê em segundos.** Na triagem de currículos, a primeira leitura leva em média 7,4 s (Ladders, 2018). No site, o cargo, a promessa e uma prova (90 mil) precisam estar visíveis sem rolar. O painel "Resumo em 30 s" existe por isso.
+4. **Mostrar, não contar.** Os melhores portfólios de marketing mostram o trabalho em imagens e números de antes/depois, com contato sempre à mão (levantamento da Marketer Milk, 2026). Uma página basta para recrutador.
+5. **Um efeito próprio torna o site memorável.** A tendência de 2026 é ter uma interação marcante e própria em vez de muitos enfeites (Webflow, tendências 2026). Aqui, esse efeito é a **régua de CRM interativa**, que prova o raciocínio dela.
+6. **Tipografia com personalidade, com moderação.** Tendência de serifas expressivas e itálicos usados como acento (Envato, tendências tipográficas 2026): por isso o Instrument Serif itálico só em uma ou duas palavras por seção, sobre uma sans limpa (Plus Jakarta Sans).
+7. **Movimento sempre com intenção** (seção 8) e desligado com `prefers-reduced-motion`.
+
+### Referências de profissionais (para estudar, não copiar)
+- **Corey Haines** (marketing): página simples e direta, chamada principal muito clara.
+- **Pat Timmons** (marketing): cursor próprio e foto, toque humano sem perder clareza.
+- **Adam Durrant** (marketing): cases apresentados com indicações e resultados.
+Pesquise os sites atuais deles antes de usar como referência e descreva para a Cecília o que está aproveitando de cada um.
+
+### Padrão de qualidade antes de mostrar qualquer coisa
+- Composição equilibrada na primeira dobra, sem buracos, com a foto como protagonista.
+- Escala tipográfica consistente (4 ou 5 tamanhos), alinhamentos limpos, espaçamentos múltiplos de 8.
+- Cores com contraste ≥ 4,5:1 e transições em degradê entre seções, sem "linhas" de cor.
+- Funciona e fica bonito em 390, 820 e 1440 px. Prints das três larguras antes de dizer que está pronto.
+- Se algo parecer genérico ou "de template", refaça antes de mostrar: ela é exigente e vai perceber.
+
+## 13. O que NÃO fazer
 
 - Não recriar os 7 "laboratórios" do site antigo nem dados simulados apresentados como reais.
 - Não transformar o site em currículo (nada de listas longas de cargos e cursos na página).

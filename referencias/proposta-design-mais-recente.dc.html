@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio · versão clara com troca de cores</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
+<style>
+body{margin:0}
+.root{container-type:inline-size}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@container (max-width:1000px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3>.wide{grid-column:span 2}}
+@container (max-width:680px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.g3>.wide{grid-column:auto}.navlinks{display:none}.h1{font-size:40px!important}}
+@keyframes orbit{to{transform:rotate(392deg)}}@keyframes floaty{50%{transform:translateY(-8px)}}
+.orbit{animation:orbit 26s linear infinite}.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}@keyframes word{from{opacity:0;transform:translateY(60%)}}@keyframes drawer{from{transform:translateX(100%)}}
+.up{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.word{display:inline-block;animation:word .5s cubic-bezier(.2,.7,.2,1) both}.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.orbit,.floaty,.up,.word{animation:none}.rv{transition:none}}
+
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px #0000004d}
+button:focus-visible,a:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+</style>
+</helmet>
+<div class="root" style="{{vars}};font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);transition:background .3s">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)">
+
+<div aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;z-index:9;background:var(--brand);width:{{progress}}%;transition:width .1s"></div>
+<nav style="display:flex;align-items:center;gap:20px;padding:18px 0;flex-wrap:wrap;position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px)">
+<a href="#" style="font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto">cecília bezerra<span style="color:var(--brand)">.</span></a>
+<div class="navlinks" style="display:flex;gap:26px;font-size:15px"><a href="#faco" style="color:var(--soft);text-decoration:none">O que faço</a><a href="#regua" style="color:var(--soft);text-decoration:none">Régua de CRM</a><a href="#case" style="color:var(--soft);text-decoration:none">Case</a><a href="#contato" style="color:var(--soft);text-decoration:none">Contato</a></div>
+<button type="button" onClick="{{openSum}}" style="min-height:44px;padding:0 16px;border-radius:999px;border:none;background:var(--tint);color:var(--brand);font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer">Resumo em 30 s</button>
+<button type="button" onClick="{{togglePal}}" aria-label="Trocar cores" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--brand) 0 50%,var(--accent) 0)"></span>Cores</button>
+<a href="#" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--brand);color:var(--onbrand);font-weight:700;font-size:14px;text-decoration:none">Currículo</a>
+<sc-if value="{{palOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:76px;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 20px 50px -20px #00000055;display:flex;flex-direction:column;gap:8px;min-width:230px">
+<p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--soft)">Escolha as cores</p>
+<sc-for list="{{palettes}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.pick}}" style="{{p.style}}"><span style="{{p.dot}}"></span>{{p.name}}</button></sc-for>
+</div>
+</sc-if>
+</nav>
+
+<section class="g2" style="position:relative;padding:clamp(24px,5vw,72px) 0 clamp(56px,8vw,112px)">
+<div aria-hidden="true" style="position:absolute;z-index:0;inset:-120px calc(-1 * clamp(18px,4vw,48px)) 0;background:radial-gradient(ellipse 55% 70% at 75% 45%,var(--tint) 0%,transparent 70%);pointer-events:none"></div>
+<div style="position:relative;z-index:1;display:flex;flex-direction:column;gap:22px">
+<p style="margin:0;display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--brand);background:var(--tint);padding:8px 14px;border-radius:999px"><span style="width:8px;height:8px;border-radius:50%;background:#3fa46a"></span>Aberta a vagas de CRM &amp; Lifecycle</p>
+<h1 class="h1 up" style="margin:0;font-size:66px;line-height:1.02;letter-spacing:-0.035em;font-weight:800">A mensagem certa, para a <span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-right:.08em"><span key="{{word}}" class="word" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--brand)">{{word}}</span></span>.</h1>
+<p class="up" style="animation-delay:.15s;margin:0;font-size:18px;line-height:1.6;color:var(--soft);max-width:44ch">Sou a Cecília, analista de CRM. Desenho jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, com dados, teste e IA. Cinco anos em fintech.</p>
+<div class="up" style="animation-delay:.3s;display:flex;gap:12px;flex-wrap:wrap"><a href="#regua" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none">Testar uma régua</a><a href="#case" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none">Ver o case</a></div>
+</div>
+<div class="up" style="animation-delay:.2s;position:relative;z-index:1;max-width:500px;width:100%;justify-self:center;aspect-ratio:1/1.08">
+<div class="orbit" style="position:absolute;inset:-6% -10%;border-radius:50%;border:1.5px solid var(--line)"></div>
+<div style="position:absolute;inset:4% 8% 0;border-radius:50% 50% 32% 32%;background:linear-gradient(170deg,var(--brand) 0%,var(--brand2) 100%);overflow:hidden;display:grid;place-items:end center;box-shadow:0 40px 80px -40px var(--brand)">
+<div style="width:62%;aspect-ratio:3/4;border-radius:50% 50% 0 0;background:var(--brand2);opacity:.55"></div>
+<p style="position:absolute;top:42%;left:0;right:0;margin:0;text-align:center;font-size:13px;color:var(--onbrand)">sua foto P&amp;B entra aqui</p>
+</div>
+<div class="floaty" style="position:absolute;left:-2%;bottom:14%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -18px #00000040;display:flex;gap:10px;align-items:center"><span style="width:34px;height:34px;border-radius:10px;background:#25d36622;display:grid;place-items:center;color:#1c8f47;font-weight:800;font-size:13px">W</span><div><p style="margin:0;font-size:12px;color:var(--soft)">Canal de WhatsApp</p><p style="margin:0;font-weight:800;font-size:16px">90 mil seguidores</p></div></div>
+</div>
+</section>
+
+<section id="faco" data-rv="faco" class="rv" style="{{rv.faco}};padding:clamp(40px,6vw,80px) 0;display:flex;flex-direction:column;gap:32px">
+<div style="max-width:640px"><p style="margin:0 0 8px;font-size:13px;font-weight:700;color:var(--brand)">O que eu faço</p><h2 style="margin:0;font-size:clamp(30px,3.6vw,44px);letter-spacing:-0.03em;line-height:1.1">Três coisas que eu entrego <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">bem</span></h2></div>
+<div class="g3">
+<article class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div style="height:220px;background:var(--tint);display:grid;place-items:center">
+<div style="width:150px;height:190px;border-radius:24px 24px 0 0;background:#0b141a;padding:12px 10px 0;display:flex;flex-direction:column;gap:8px;align-self:end"><div style="height:8px;width:40%;border-radius:4px;background:#ffffff33;align-self:center"></div><div style="background:#1f2c34;border-radius:10px;padding:6px"><div style="height:56px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--accent))"></div><p style="margin:6px 0 0;font-size:9px;color:#e9edef;line-height:1.3">Cadastro grátis em minutos. Veja seu crédito ✓</p></div><div style="align-self:flex-end;background:#005c4b;border-radius:10px;padding:5px 8px;font-size:9px;color:#e9edef">Quero ver!</div></div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:20px">Canais próprios que crescem</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--soft)">Calendário, copy e direção de arte para WhatsApp, com cada post pensado para um objetivo.</p></div>
+</article>
+<article class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div style="height:220px;background:var(--tint);display:grid;place-items:center">
+<div style="width:220px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -14px #00000040;overflow:hidden"><div style="padding:10px 12px;border-bottom:1px solid #eee;font-size:10px;color:#555">De: meutudo · <b style="color:#222">Falta só 1 passo 🙂</b></div><div style="padding:12px;display:flex;flex-direction:column;gap:6px"><div style="height:8px;width:80%;border-radius:4px;background:#e5e5e5"></div><div style="height:8px;width:60%;border-radius:4px;background:#e5e5e5"></div><div style="align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:999px;background:var(--brand);color:var(--onbrand);font-size:10px;font-weight:700">Continuar cadastro</div></div></div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:20px">Jornadas de CRM</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--soft)">Réguas de e-mail e push no Insider, com segmentação e teste A/B.</p></div>
+</article>
+<article class="wide card" style="background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div style="height:220px;background:var(--tint);display:grid;place-items:center;padding:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:260px"><span style="padding:8px 12px;border-radius:12px;background:var(--surface);font-size:12px;font-weight:700">Curadoria</span><span style="padding:8px 12px;border-radius:12px;background:var(--surface);font-size:12px;font-weight:700">Calendário</span><span style="padding:8px 12px;border-radius:12px;background:var(--brand);color:var(--onbrand);font-size:12px;font-weight:700">✦ Claude</span><span style="padding:8px 12px;border-radius:12px;background:var(--surface);font-size:12px;font-weight:700">Copy + imagem</span><span style="padding:8px 12px;border-radius:12px;background:var(--surface);font-size:12px;font-weight:700">Análise</span></div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:20px">IA no dia a dia</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--soft)">Uma skill no Claude que liga curadoria, produção e análise num ciclo semanal.</p></div>
+</article>
+</div>
+</section>
+
+<section id="regua" style="padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px);margin:0 calc(-1 * clamp(0px,2vw,24px));border-radius:32px;background:var(--tint);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end"><div style="max-width:560px"><p style="margin:0 0 8px;font-size:13px;font-weight:700;color:var(--brand)">Experimente</p><h2 style="margin:0;font-size:clamp(28px,3.2vw,40px);letter-spacing:-0.03em;line-height:1.1">Escolha um momento do cliente e veja a régua que eu montaria</h2></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{play}}" style="min-height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--ink);color:var(--bg);font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer">{{playLabel}}</button><sc-for list="{{triggers}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><div style="{{s.style}}"><p style="margin:0;font-size:12px;font-weight:700;color:var(--brand)">{{s.when}}</p><p style="margin:0;font-weight:700">{{s.what}}</p><p style="margin:0;font-size:14px;color:var(--soft)">{{s.why}}</p></div></sc-for></div>
+<p style="margin:0;font-size:14px;color:var(--soft)">Sucesso = <b style="color:var(--ink)">{{metric}}</b></p>
+</section>
+
+<section id="case" data-rv="case" class="g2 rv" style="{{rv.case}};padding:clamp(48px,7vw,96px) 0">
+<div style="display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-size:13px;font-weight:700;color:var(--brand)">Case · WhatsApp da meutudo</p><p aria-label="De 20 mil para 90 mil seguidores" style="margin:0;font-size:clamp(52px,7vw,88px);font-weight:800;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums">20 mil <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--brand)">→</span> {{count}} mil</p><p style="margin:0;font-size:17px;line-height:1.6;color:var(--soft);max-width:44ch">Seguidores orgânicos, em menos de um ano. O detalhe que virou estratégia: o post de sexta ficava no topo o fim de semana inteiro. A sexta passou a levar o convite para o cadastro.</p><a href="#" style="color:var(--brand);font-weight:700;text-decoration:none">Ler o case completo →</a></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div style="aspect-ratio:3/4;border-radius:18px;background:var(--tint);border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:8px">Dia das Mães<br>160 encaminh.</div><div style="aspect-ratio:3/4;border-radius:18px;background:var(--tint);border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:8px;transform:translateY(24px)">Boa noite, boletos pagos</div><div style="aspect-ratio:3/4;border-radius:18px;background:var(--tint);border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:8px">Dia do Trabalhador</div></div>
+</section>
+
+<section style="padding:24px 0 clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center"><p style="margin:0;font-size:13px;font-weight:700;color:var(--soft)">Releases que escrevi viraram matéria em</p><div style="display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,44px);justify-content:center;font-weight:800;font-size:clamp(18px,2.2vw,26px);color:var(--soft);opacity:.85"><span>VEJA</span><span>Extra</span><span>Mobilidade Sampa</span><span>Economia S/A</span><span>Amazônia Press</span></div></section>
+
+<footer id="contato" style="margin-bottom:32px;border-radius:32px;background:var(--brand);color:var(--onbrand);padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);letter-spacing:-0.03em;line-height:1.1;max-width:16ch">Vamos <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">conversar</span>?</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#" style="display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:var(--onbrand);color:var(--brand);font-weight:700;text-decoration:none">ceciliabezerra01@gmail.com</a><a href="#" style="display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--onbrand);color:var(--onbrand);font-weight:600;text-decoration:none">LinkedIn</a></div></footer>
+</div>
+<sc-if value="{{sumOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:20;background:#0006;display:flex;justify-content:flex-end">
+<aside role="dialog" aria-label="Resumo para recrutadores" style="width:min(440px,100%);height:100%;overflow:auto;background:var(--surface);color:var(--ink);padding:32px;display:flex;flex-direction:column;gap:18px;animation:drawer .45s cubic-bezier(.2,.7,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:13px;font-weight:700;color:var(--brand)">Resumo em 30 segundos</p><button type="button" aria-label="Fechar" onClick="{{closeSum}}" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer">×</button></div>
+<h2 style="margin:0;font-size:28px;letter-spacing:-0.02em;line-height:1.15">Analista de CRM &amp; Lifecycle, pronta para pleno</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;color:var(--soft)"><li><b style="color:var(--ink)">5 anos em fintech</b>, de Customer Success a CRM</li><li><b style="color:var(--ink)">Insider</b>: jornadas de e-mail, segmentação e teste A/B</li><li><b style="color:var(--ink)">WhatsApp</b>: de 20 mil para 90 mil seguidores em menos de 1 ano</li><li><b style="color:var(--ink)">IA aplicada</b>: skill no Claude para planejar e analisar</li><li>Fortaleza · presencial ou remoto · CLT</li></ul>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:auto"><button type="button" onClick="{{copyMail}}" style="min-height:50px;border-radius:14px;border:none;background:var(--brand);color:var(--onbrand);font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer">{{copyLabel}}</button><a href="#" style="display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:14px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600">Baixar currículo (PDF)</a></div>
+</aside></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["ameixa","noite","musgo","grafite"],"default":"ameixa"},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      ameixa: { name: 'Ameixa clara', bg: '#fbf7f9', surface: '#ffffff', ink: '#241720', soft: '#5f4d59', line: '#e9dde4', tint: '#f4e7ee', brand: '#6b2e56', brand2: '#3d1c34', accent: '#f2b84b', onbrand: '#ffffff' },
+      noite: { name: 'Ameixa noite', bg: '#160c14', surface: '#221620', ink: '#f6eef3', soft: '#cdbac6', line: '#3a2a35', tint: '#2a1b26', brand: '#e2accb', brand2: '#6b2e56', accent: '#ffd16d', onbrand: '#2a1424' },
+      musgo: { name: 'Musgo e mel', bg: '#f6f8f6', surface: '#ffffff', ink: '#1b2a22', soft: '#4d5f55', line: '#dde6e0', tint: '#e6eee9', brand: '#2e4a3b', brand2: '#1b2a22', accent: '#e9b949', onbrand: '#ffffff' },
+      grafite: { name: 'Grafite e coral', bg: '#f7f7f6', surface: '#ffffff', ink: '#1d1d1f', soft: '#56565c', line: '#e4e4e2', tint: '#f1ece9', brand: '#b8462f', brand2: '#5a2014', accent: '#f2b84b', onbrand: '#ffffff' } };
+    const key = this.state.pal || this.props.tema || 'ameixa';
+    const c = P[key] || P.ameixa;
+    const vars = Object.entries(c).filter(([k]) => k !== 'name').map(([k, v]) => '--' + k + ':' + v).join(';');
+    const J = {
+      cadastro: { label: 'Cadastro incompleto', metric: 'cadastros concluídos em 7 dias', steps: [
+        { when: 'Gatilho', what: 'Saiu no passo 2', why: 'Abandono registrado no app' },
+        { when: '+1 h · push', what: 'Continue de onde parou', why: 'Curto, sem oferta' },
+        { when: '+24 h · e-mail', what: 'O que falta e por quê', why: 'Teste A/B de assunto' },
+        { when: '+72 h · WhatsApp', what: 'Ajuda humana', why: 'Só com consentimento' } ] },
+      inativo: { label: 'Inativo há 30 dias', metric: 'clientes reativados em 14 dias', steps: [
+        { when: 'Gatilho', what: '30 dias sem abrir', why: 'Segmento por último acesso' },
+        { when: 'Dia 0 · e-mail', what: 'Uma novidade útil', why: 'Valor antes da oferta' },
+        { when: 'Dia 5 · push', what: 'Oferta personalizada', why: 'Grupo controle de 10%' },
+        { when: 'Dia 14', what: 'Sai da régua', why: 'Evita cansar a base' } ] },
+      aniversario: { label: 'Aniversário', metric: 'cliques e encaminhamentos', steps: [
+        { when: '3 dias antes', what: 'Lista de brindes', why: 'Pauta por mês de nascimento' },
+        { when: 'No dia · WhatsApp', what: 'Card para encaminhar', why: 'Feito para ser compartilhado' },
+        { when: '+2 dias · e-mail', what: 'Oferta do mês', why: 'Só para quem clicou' },
+        { when: 'Depois', what: 'Planilha da semana', why: 'Ajusta a próxima rodada' } ] } };
+    const picked = this.state.picked || 'cadastro';
+    const act = this.state.act ?? -1;
+    const pill = 'min-height:44px;padding:0 16px;border-radius:999px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;border:1.5px solid ' + c.brand + ';';
+    const words = ['pessoa certa', 'hora certa', 'canal certo'];
+    const rvs = (k) => this.state['seen_' + k] ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(28px)';
+    return {
+      vars, palOpen: !!this.state.palOpen, sumOpen: !!this.state.sumOpen,
+      word: words[(this.state.w || 0) % 3], progress: this.state.progress || 0,
+      count: this.state.count ?? 20, rv: { faco: rvs('faco'), case: rvs('case') },
+      copyLabel: this.state.copied ? 'E-mail copiado ✓' : 'Copiar e-mail',
+      copyMail: () => { try { navigator.clipboard.writeText('ceciliabezerra01@gmail.com'); } catch (e) {} this.setState({ copied: true }); },
+      openSum: () => this.setState({ sumOpen: true, copied: false }), closeSum: () => this.setState({ sumOpen: false }),
+      stop: (e) => e.stopPropagation(),
+      togglePal: () => this.setState({ palOpen: !this.state.palOpen }),
+      palettes: Object.keys(P).map(k => ({ name: P[k].name, pick: () => this.setState({ pal: k, palOpen: false }),
+        dot: 'width:20px;height:20px;border-radius:50%;flex:none;background:conic-gradient(' + P[k].brand + ' 0 50%,' + P[k].bg + ' 0);border:1px solid #0002',
+        style: 'display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;cursor:pointer;font:600 14px "Plus Jakarta Sans",sans-serif;text-align:left;color:' + c.ink + ';border:1.5px solid ' + (k === key ? c.brand : 'transparent') + ';background:' + (k === key ? c.tint : 'transparent') })),
+      triggers: Object.keys(J).map(k => ({ label: J[k].label, pick: () => { this.stopPlay(); this.setState({ picked: k, act: -1 }); },
+        style: pill + (k === picked ? 'background:' + c.brand + ';color:' + c.onbrand : 'background:' + c.surface + ';color:' + c.brand) })),
+      playLabel: this.timer ? 'Pausar' : '▶ Ver acontecer',
+      play: () => this.timer ? (this.stopPlay(), this.forceUpdate()) : this.startPlay(),
+      steps: J[picked].steps.map((s, i) => ({ ...s, style: 'border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:all .45s cubic-bezier(.2,.7,.2,1);' +
+        (i === act ? 'background:' + c.brand + ';color:' + c.onbrand + ';border:1px solid ' + c.brand + ';transform:translateY(-6px);box-shadow:0 20px 40px -20px ' + c.brand
+        : 'background:' + c.surface + ';border:1px solid ' + c.line + ';opacity:' + (act >= 0 && i > act ? '.45' : '1')) })),
+      metric: J[picked].metric };
+  }
+  startPlay() { this.setState({ act: 0 }); this.timer = setInterval(() => { const a = (this.state.act ?? -1) + 1; if (a > 3) { this.stopPlay(); this.setState({ act: -1 }); } else this.setState({ act: a }); }, 1400); this.forceUpdate(); }
+  stopPlay() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) this.wt = setInterval(() => this.setState({ w: (this.state.w || 0) + 1 }), 2600);
+    this.onScroll = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; this.setState({ progress: max > 0 ? Math.round(h.scrollTop / max * 100) : 0 }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => es.forEach(e => { if (!e.isIntersecting) return; const k = e.target.getAttribute('data-rv');
+        this.setState({ ['seen_' + k]: true }); if (k === 'case') this.countUp(reduce); this.io.unobserve(e.target); }), { threshold: .2 });
+      setTimeout(() => document.querySelectorAll('[data-rv]').forEach(el => this.io.observe(el)), 300);
+    } else this.setState({ seen_faco: true, seen_case: true, count: 90 });
+  }
+  countUp(reduce) { if (reduce) return this.setState({ count: 90 }); const t0 = performance.now();
+    const f = (t) => { const p = Math.min(1, (t - t0) / 1600); this.setState({ count: Math.round(20 + 70 * (1 - Math.pow(1 - p, 3))) }); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  componentWillUnmount() { clearInterval(this.wt); this.stopPlay(); window.removeEventListener('scroll', this.onScroll); if (this.io) this.io.disconnect(); }
+}
+</script>
+</body>
+</html>
