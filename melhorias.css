@@ -110,7 +110,7 @@ html .home .top > .mobile-menu { display: none; }
   html .home .top > .resumo-btn { display: none; }
   html .home .top > .mode-choice { margin-inline-start: auto; }
   html .home .mode-choice .mode-label { display: none; }
-  html .home .mode-choice button { padding: 0 9px; min-width: 40px; }
+  html .home .mode-choice button { padding: 0 9px; min-width: 44px; min-height: 44px; }
   .logo__txt { font-size: 1.125rem; }
 }
 @media (min-width: 641px) { .resumo-btn--menu { display: none; } }
@@ -265,7 +265,7 @@ html .home .hero-copy > * { animation: none; }
   .pessoa::after { top: 19px; width: 22px; height: 17px; }
   html .home .hero-copy { gap: 20px; }
   html .home .hero-final .hero-actions { width: 100%; }
-  html .home .hero-final .hero-actions .button { flex: 1 1 auto; }
+  html .home .hero-final .hero-actions .button { flex: 1 1 auto; justify-content: center; }
 }
 
 /* =========================================================

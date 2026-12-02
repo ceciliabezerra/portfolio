@@ -8,6 +8,7 @@ if (examples.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogEle
   close.type = 'button';
   close.textContent = 'Fechar ×';
   const enlarged = document.createElement('img');
+  enlarged.alt = '';
   dialog.append(close, enlarged);
   document.body.append(dialog);
   close.addEventListener('click', () => dialog.close());
