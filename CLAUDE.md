@@ -8,9 +8,9 @@
 ## ⚠ Regras de ouro (valem acima de tudo; leia antes de qualquer coisa)
 
 1. **Nada de cópia.** É proibido reproduzir o layout, o CSS, a estrutura de seções ou os textos do site antigo (PDFs em `referencias/`) e dos portfólios de outros profissionais citados na seção 12. As referências servem para entender **o que funciona e por quê**, nunca como modelo para replicar.
-2. **Do site antigo, só voltam 4 elementos de identidade**, e redesenhados, não copiados: a foto P&B com anéis de vidro em órbita, o monograma "CB", o seletor Dia/Noite em pílula e a ideia de cartões com imagem real. Todo o resto é novo.
+2. **Do site antigo, só voltam 3 elementos de identidade**, e redesenhados, não copiados: a foto P&B com anéis de vidro em órbita, o seletor Dia/Noite em pílula e a ideia de cartões com imagem real. O monograma antigo **não volta**: a marca nova está na seção 5 ("Marca"). Todo o resto é novo.
 3. **A base é a proposta mais recente** (`referencias/proposta-design-mais-recente.dc.html`), que foi criada para ela e já incorpora o estudo. Evolua a partir dela.
-4. **Plano antes do código (obrigatório).** Antes de escrever qualquer código visual, apresente à Cecília um plano curto, de no máximo 10 linhas: a ideia visual central, o que é novo e próprio, quais dos 4 elementos de identidade voltam e como foram redesenhados, e qual princípio da seção 12 sustenta cada escolha. **Espere a aprovação dela.**
+4. **Plano antes do código (obrigatório).** Antes de escrever qualquer código visual, apresente à Cecília um plano curto, de no máximo 10 linhas: a ideia visual central, o que é novo e próprio, quais dos 3 elementos de identidade voltam e como foram redesenhados, e qual princípio da seção 12 sustenta cada escolha. **Espere a aprovação dela.**
 5. **Teste de originalidade antes de mostrar qualquer tela.** Compare o resultado com os PDFs antigos e com as referências. Se alguma seção puder ser confundida com um deles (mesma composição, mesma ordem, mesmo texto), refaça antes de mostrar e diga o que mudou.
 6. **Na dúvida, pergunte** com opções de múltipla escolha. Ela prefere perguntas interativas.
 
@@ -94,10 +94,17 @@ Se algum arquivo não baixar, peça à Cecília. Nunca deixe espaço vazio sem u
 
 **Por quê (dados):** a impressão estética de um site se forma em ~50 ms (Lindgaard et al., 2006) e páginas de baixa complexidade visual e estrutura familiar são julgadas mais bonitas (Tuch et al./Google Research, 2012).
 
-### Tipografia
-- Texto e interface: **Plus Jakarta Sans** (400–800).
-- Destaque: **Instrument Serif itálico**, só em 1 ou 2 palavras por seção (ex.: "pessoa certa", "conversar").
-- Ela não gostou de Space Grotesk.
+### Tipografia (decidido em 02/12: **nada de serifa em lugar nenhum**)
+- Uma única família: **Plus Jakarta Sans** (400–800), curva e fluida.
+- Destaques (a palavra que alterna no título, "bem", "conversar") são feitos pela **cor `--brand` e peso 800**, nunca por outra fonte. Ela não gosta de serifa e quer tudo com curvatura e movimento.
+- Ela também não gostou de Space Grotesk.
+
+### Marca (decidido em 02/12) · referência: `referencias/logo-animado-aprovado.dc.html`
+- **Logo animado (no site):** o texto "Cecília Bezerra" em Plus Jakarta Sans 800, com espaçamento negativo (~-0.045em). Animação **"Absorver"**: 0,7 s depois de abrir, um **ponto dourado** (`--accent`, círculo de ~0,3em) surge com crescimento suave no fim do nome; a partir de 1,3 s, as letras "z-e-r-r-a" se recolhem da **direita para a esquerda** (largura e opacidade até zero, 0,42 s cada, intervalo de 0,12 s, easing cubic-bezier(.65,0,.35,1)), e o ponto desliza junto até parar logo depois do "Be". Resultado final: **"Cecília Be."**. Para leitores de tela, o texto é sempre "Cecília Bezerra".
+- **Onde roda:** ao carregar a página (nome completo no topo → "Cecília Be.") e de novo quando o menu encolhe ao rolar. Com `prefers-reduced-motion`, mostrar direto o estado final.
+- **Monograma (favicon, currículo, assinatura de e-mail, avatar):** "cb" em minúsculas, Plus Jakarta Sans 800, branco, com o mesmo **ponto dourado** depois do b, dentro de um quadrado bem arredondado (raio ~33%) com gradiente `--brand` → `--brand2`. Versões: 512 px, 180 px (Apple), 32 px e 16 px (no 16 px pode ficar só o "cb", sem o ponto). Exportar em SVG e PNG.
+- O **ponto dourado** é o elemento que liga logo e monograma: use-o com parcimônia em outros lugares (ex.: como marcador do cartão "90 mil"), nunca como enfeite gratuito.
+- O favicon gerado a partir do monograma antigo é provisório: substitua pelo novo.
 
 ### Paletas (decidido: só a Cecília escolhe, na área de configuração; padrão = Ameixa clara)
 Visitantes **não** trocam a paleta: eles só alternam **Dia/Noite**. Implementar com variáveis CSS; lembrar o modo Dia/Noite do visitante em `localStorage` (com try/catch).
@@ -134,7 +141,7 @@ Depois (fase 2): página do case completo do WhatsApp e galeria (e-mails, releas
 
 ## 7. Textos aprovados
 
-- **Título:** "A mensagem certa, para a *[pessoa certa | hora certa | canal certo]*." (a palavra final alterna)
+- **Título:** "A mensagem certa, **[para a pessoa certa | na hora certa | pelo canal certo]**." (a expressão final inteira alterna, destacada em cor `--brand`)
 - **Subtítulo:** "Sou a Cecília, analista de CRM. Desenho jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, com dados, teste e IA. Cinco anos em fintech."
 - **Botões:** "Testar uma régua" · "Ver o case"
 - **O que eu faço:** "Três coisas que eu entrego *bem*"
@@ -196,7 +203,7 @@ Os dois PDFs do portfólio feito no ChatGPT já estão em `referencias/`. **Abra
 
 ### O que ela gostava e deve voltar (adaptado ao novo posicionamento)
 - **Primeira dobra:** a foto P&B num recorte orgânico/arco, com **anéis finos e translúcidos em órbita** ao redor (efeito vidro, sombra suave) sobre fundo claro. É a referência visual mais importante. Ela já pediu para manter a foto e esses efeitos.
-- **Menu:** monograma "CB" + nome à esquerda; à direita, um **seletor Dia/Noite em pílula** (☀ Dia · ☾ Noite) e o botão de menu (☰).
+- **Menu:** (o monograma antigo não volta; à esquerda entra o logo animado da seção 5) à direita, um **seletor Dia/Noite em pílula** (☀ Dia · ☾ Noite) e o botão de menu (☰).
 - **Botões em pílula** com contorno fino e texto na cor de destaque; link do LinkedIn discreto.
 - **Cartões de trabalho com imagem real no topo**, rótulo pequeno em caixa alta ("EXPERIÊNCIA PROFISSIONAL · ESTRATÉGIA EDITORIAL"), título forte e um selo com o número ("20 mil → 90 mil").
 - **Contato** com mini avatar e três cartões (WhatsApp, E-mail, LinkedIn) mais o botão "Baixar currículo".
@@ -244,7 +251,7 @@ No modo Dia, essas cores são usadas sobre fundo claro (papel). No modo Noite, a
 Este projeto **não** é para copiar o site antigo nem as referências. É para criar algo novo, com qualidade de estúdio, a partir destes princípios. Use as referências para entender o que funciona; o resultado tem que ser próprio.
 
 ### A proposta mais recente (ponto de partida obrigatório)
-`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Reconstrua em HTML/CSS/JS puro. Uma exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, **vale a proposta**; do site antigo, traga só o que a seção 10 manda trazer (a foto com anéis de vidro, o monograma, o seletor Dia/Noite em pílula, os cartões com imagem real).
+`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Reconstrua em HTML/CSS/JS puro. **Atenção:** a proposta ainda usa Instrument Serif nos destaques; troque por Plus Jakarta Sans 800 na cor `--brand` (seção 5). Outra exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, **vale a proposta**; do site antigo, traga só o que a seção 10 manda trazer (a foto com anéis de vidro, o seletor Dia/Noite em pílula, os cartões com imagem real).
 
 O que ela já rejeitou: grade de blocos soltos ("bento", achou segmentado e desconexo), fundo escuro como padrão, visual "sem graça" de relatório, Space Grotesk, excesso de texto, página sem imagens.
 
@@ -254,7 +261,7 @@ O que ela já rejeitou: grade de blocos soltos ("bento", achou segmentado e desc
 3. **O recrutador lê em segundos.** Na triagem de currículos, a primeira leitura leva em média 7,4 s (Ladders, 2018). No site, o cargo, a promessa e uma prova (90 mil) precisam estar visíveis sem rolar. O painel "Resumo em 30 s" existe por isso.
 4. **Mostrar, não contar.** Os melhores portfólios de marketing mostram o trabalho em imagens e números de antes/depois, com contato sempre à mão (levantamento da Marketer Milk, 2026). Uma página basta para recrutador.
 5. **Um efeito próprio torna o site memorável.** A tendência de 2026 é ter uma interação marcante e própria em vez de muitos enfeites (Webflow, tendências 2026). Aqui, esse efeito é a **régua de CRM interativa**, que prova o raciocínio dela.
-6. **Tipografia com personalidade, com moderação.** Tendência de serifas expressivas e itálicos usados como acento (Envato, tendências tipográficas 2026): por isso o Instrument Serif itálico só em uma ou duas palavras por seção, sobre uma sans limpa (Plus Jakarta Sans).
+6. **Tipografia com personalidade vinda do movimento.** Em vez de uma segunda fonte, a personalidade vem do logo animado, das curvas da Plus Jakarta Sans e do destaque por cor e peso. (Ela recusou serifa; decisão dela vale acima de tendência.)
 7. **Movimento sempre com intenção** (seção 8) e desligado com `prefers-reduced-motion`.
 
 ### Referências de profissionais (para estudar, não copiar)
