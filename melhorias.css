@@ -276,6 +276,63 @@ html .home .hero-copy > * { animation: none; }
 }
 
 /* =========================================================
+   RÉGUA DE CRM (exemplo ilustrativo) · substitui os 7 laboratórios
+   ========================================================= */
+html .home .regua {
+  display: flex; flex-direction: column; gap: 32px;
+  margin-block: clamp(48px, 7vw, 96px); padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px);
+  border-radius: 32px; background: var(--tint);
+}
+.regua__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.regua__titulo { max-width: 34rem; }
+html .home .regua h2 { margin: 0; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; color: var(--ink); }
+.regua__controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.regua__momentos { display: flex; flex-wrap: wrap; gap: 8px; }
+.regua__momentos button, .regua__play {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 700 .875rem/1 var(--body); transition: background-color .3s, color .3s, transform .35s var(--suave);
+}
+.regua__momentos button { border: 1.5px solid var(--brand); background: var(--surface); color: var(--brand); }
+.regua__momentos button[aria-pressed="true"] { background: var(--brand); color: var(--onbrand); }
+html[data-mode="noite"] .regua__momentos button[aria-pressed="true"] { color: var(--theme-on-button); }
+.regua__play { border: 0; background: var(--ink); color: var(--bg); }
+.regua__play:hover, .regua__momentos button:hover { transform: translateY(-2px); }
+.regua__etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: etapa; }
+.regua__etapa {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px;
+  border-radius: 20px; border: 1px solid var(--linha); background: var(--surface); color: var(--ink);
+  transition: transform .45s var(--suave), background-color .45s, color .45s, opacity .45s, box-shadow .45s;
+}
+/* linha que liga as etapas */
+.regua__etapa:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -13px; width: 14px; height: 2px; background: var(--linha);
+}
+.regua__quando { font-size: .8125rem; font-weight: 700; color: var(--brand); }
+.regua__etapa strong { font-size: 1.0625rem; line-height: 1.3; }
+.regua__porque { font-size: .875rem; color: var(--soft); }
+.regua__etapa.ativa {
+  transform: translateY(-6px); background: var(--brand-mid); border-color: var(--brand-mid); color: #fff;
+  box-shadow: 0 20px 40px -20px var(--brand2);
+}
+html[data-mode="noite"] .regua__etapa.ativa { background: var(--brand); color: var(--theme-on-button); }
+.regua__etapa.ativa :is(.regua__quando, .regua__porque) { color: inherit; opacity: .9; }
+.regua__etapa.futura { opacity: .45; }
+.regua__rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+html .home .regua__rodape p { margin: 0; font-size: .875rem; color: var(--soft); }
+.regua__metrica strong { color: var(--ink); }
+.regua__aviso { font-style: normal; }
+@media (max-width: 1080px) {
+  .regua__etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regua__etapa::after { display: none; }
+}
+@media (max-width: 560px) {
+  .regua__etapas { grid-template-columns: minmax(0, 1fr); }
+  .regua__controles, .regua__momentos { width: 100%; }
+  .regua__momentos button { flex: 1 1 auto; }
+  .regua__play { width: 100%; min-height: 48px; }
+}
+
+/* =========================================================
    RESUMO EM 30 S (painel lateral)
    ========================================================= */
 .resumo { position: fixed; inset: 0; z-index: 80; }

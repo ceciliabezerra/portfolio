@@ -102,6 +102,71 @@
     canal.addEventListener('pointerenter', tocarCanal);
   }
 
+  /* ---------- Régua de CRM interativa (exemplo ilustrativo) ---------- */
+  var regua = document.getElementById('regua');
+  if (regua) (function () {
+    var J = {
+      cadastro: { metrica: 'cadastros concluídos em 7 dias', etapas: [
+        ['Gatilho', 'Saiu no passo 2', 'Abandono registrado no app'],
+        ['+1 h · push', 'Continue de onde parou', 'Curto, sem oferta'],
+        ['+24 h · e-mail', 'O que falta e por quê', 'Teste A/B de assunto'],
+        ['+72 h · WhatsApp', 'Ajuda humana', 'Só com consentimento']] },
+      inativo: { metrica: 'clientes reativados em 14 dias', etapas: [
+        ['Gatilho', '30 dias sem abrir', 'Segmento por último acesso'],
+        ['Dia 0 · e-mail', 'Uma novidade útil', 'Valor antes da oferta'],
+        ['Dia 5 · push', 'Oferta personalizada', 'Grupo controle de 10%'],
+        ['Dia 14', 'Sai da régua', 'Evita cansar a base']] },
+      aniversario: { metrica: 'cliques e encaminhamentos', etapas: [
+        ['3 dias antes', 'Lista de brindes', 'Pauta por mês de nascimento'],
+        ['No dia · WhatsApp', 'Card para encaminhar', 'Feito para ser compartilhado'],
+        ['+2 dias · e-mail', 'Oferta do mês', 'Só para quem clicou'],
+        ['Depois', 'Planilha da semana', 'Ajusta a próxima rodada']] }
+    };
+    var lista = regua.querySelector('[data-regua-etapas]');
+    var metrica = regua.querySelector('[data-regua-metrica]');
+    var play = regua.querySelector('[data-regua-play]');
+    var botoes = regua.querySelectorAll('[data-momento]');
+    var timer = null, ativa = -1;
+
+    function pintar() {
+      lista.classList.toggle('tocando', ativa >= 0);
+      Array.prototype.forEach.call(lista.children, function (li, i) {
+        li.classList.toggle('ativa', i === ativa);
+        li.classList.toggle('futura', ativa >= 0 && i > ativa);
+        if (i === ativa) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+    }
+    function parar() {
+      if (timer) { clearInterval(timer); timer = null; }
+      play.textContent = '▶ Ver acontecer';
+      play.setAttribute('aria-pressed', 'false');
+    }
+    function mostrar(chave) {
+      parar(); ativa = -1;
+      var d = J[chave];
+      lista.innerHTML = d.etapas.map(function (e) {
+        return '<li class="regua__etapa"><span class="regua__quando">' + e[0] + '</span><strong>' + e[1] + '</strong><span class="regua__porque">' + e[2] + '</span></li>';
+      }).join('');
+      metrica.textContent = d.metrica;
+      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-momento') === chave)); });
+      pintar();
+    }
+    botoes.forEach(function (b) { b.addEventListener('click', function () { mostrar(b.getAttribute('data-momento')); }); });
+    play.setAttribute('aria-pressed', 'false');
+    play.addEventListener('click', function () {
+      if (timer) { parar(); return; }
+      if (ativa < 0 || ativa >= lista.children.length - 1) ativa = 0;
+      pintar();
+      play.textContent = 'Pausar';
+      play.setAttribute('aria-pressed', 'true');
+      timer = setInterval(function () {   // cada etapa acende a cada 1,4 s
+        ativa++;
+        if (ativa >= lista.children.length) { ativa = -1; parar(); }
+        pintar();
+      }, 1400);
+    });
+  })();
+
   /* ---------- Resumo em 30 s ---------- */
   var resumo = document.getElementById('resumo');
   if (!resumo) return;
