@@ -17,10 +17,10 @@
 }
 
 /* ---------- Tipografia: uma família só, sem serifa ---------- */
-html .home, html .home :is(button, input, select, textarea) { font-family: var(--body); }
-html .home :is(h1, h2, h3) { letter-spacing: -.035em; }
+html body, html body :is(button, input, select, textarea) { font-family: var(--body); }
+html body :is(h1, h2, h3) { letter-spacing: -.035em; }
 html .home h1 em, html .home h2 em { font-style: normal; font-weight: 800; color: var(--brand); }
-html .home .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Barra de progresso ---------- */
 .progresso { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
@@ -29,22 +29,22 @@ html .home .sr { position: absolute !important; width: 1px; height: 1px; overflo
 /* =========================================================
    MENU
    ========================================================= */
-html .home .top {
+html .top.wrap {
   gap: 8px; min-height: 64px; padding: 8px 8px 8px 24px;
   transition: min-height .35s var(--suave), padding .35s var(--suave), box-shadow .35s, top .35s var(--suave);
 }
-html .home .top.encolhido {
+html .top.wrap.encolhido {
   top: 8px; min-height: 56px; padding-block: 4px;
   box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--brand2) 55%, transparent);
 }
-html .home .top > .logo { order: 0; }
-html .home .top > .nav-principal { order: 1; margin-inline-start: auto; }
-html .home .top > .resumo-btn { order: 2; }
-html .home .top > .mode-choice { order: 3; margin-inline-start: 0; }
-html .home .top > .mobile-menu { order: 4; }
+html .top.wrap > .logo { order: 0; }
+html .top.wrap > .nav-principal { order: 1; margin-inline-start: auto; }
+html .top.wrap > .resumo-btn { order: 2; }
+html .top.wrap > .mode-choice { order: 3; margin-inline-start: 0; }
+html .top.wrap > .mobile-menu { order: 4; }
 
 /* Logo animado "Cecília Bezerra" → "Cecília Be." (animação Absorver) */
-html .home .logo {
+html .top .logo {
   display: inline-flex; align-items: center; gap: 0; min-height: 44px; flex: none;
   color: var(--ink); text-decoration: none;
 }
@@ -64,11 +64,11 @@ html .home .logo {
 
 /* Links das seções (computador) */
 .nav-principal { display: flex; gap: 4px; }
-html .home .nav-principal a {
+html .top .nav-principal a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px;
   font-size: .9375rem; font-weight: 600; color: var(--soft); text-decoration: none; transition: color .2s, background-color .2s;
 }
-html .home .nav-principal a:hover { color: var(--ink); background: var(--tint); }
+html .top .nav-principal a:hover { color: var(--ink); background: var(--tint); }
 
 /* Botão "Resumo em 30 s" */
 .resumo-btn {
@@ -81,36 +81,36 @@ html .home .nav-principal a:hover { color: var(--ink); background: var(--tint); 
 .resumo-btn--menu { width: 100%; min-height: 48px; margin-top: 8px; }
 
 /* Seletor Dia/Noite: um controle só, com indicador que desliza */
-html .home .mode-choice {
+html .top .mode-choice {
   position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 3px;
   border: 1px solid var(--linha); background: var(--surface);
 }
-html .home .mode-choice::before {
+html .top .mode-choice::before {
   content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
   border-radius: 999px; background: var(--brand2);
   transition: transform .4s var(--suave), background-color .3s;
 }
-html[data-mode="noite"] .home .mode-choice::before { transform: translateX(100%); background: var(--brand); }
-html .home .mode-choice button {
+html[data-mode="noite"] .top .mode-choice::before { transform: translateX(100%); background: var(--brand); }
+html .top .mode-choice button {
   position: relative; z-index: 1; min-height: 38px; padding: 0 12px; gap: 6px;
   background: none !important; color: var(--soft); font-weight: 700; font-size: .8125rem; transition: color .3s;
 }
-html .home .mode-choice button[aria-pressed="true"] { color: #fff; }
-html[data-mode="noite"] .home .mode-choice button[aria-pressed="true"] { color: var(--onbrand); }
+html .top .mode-choice button[aria-pressed="true"] { color: #fff; }
+html[data-mode="noite"] .top .mode-choice button[aria-pressed="true"] { color: var(--onbrand); }
 
 /* Menu compacto ☰: só em tablet e celular */
-html .home .top > .mobile-menu { display: none; }
+html .top.wrap > .mobile-menu { display: none; }
 @media (max-width: 1080px) {
-  html .home .top > .nav-principal { display: none; }
-  html .home .top > .mobile-menu { display: block; }
-  html .home .top > .resumo-btn { margin-inline-start: auto; }
+  html .top.wrap > .nav-principal { display: none; }
+  html .top.wrap > .mobile-menu { display: block; }
+  html .top.wrap > .resumo-btn { margin-inline-start: auto; }
 }
 @media (max-width: 640px) {
-  html .home .top { padding: 6px 6px 6px 16px; gap: 6px; }
-  html .home .top > .resumo-btn { display: none; }
-  html .home .top > .mode-choice { margin-inline-start: auto; }
-  html .home .mode-choice .mode-label { display: none; }
-  html .home .mode-choice button { padding: 0 9px; min-width: 44px; min-height: 44px; }
+  html .top.wrap { padding: 6px 6px 6px 16px; gap: 6px; }
+  html .top.wrap > .resumo-btn { display: none; }
+  html .top.wrap > .mode-choice { margin-inline-start: auto; }
+  html .top .mode-choice .mode-label { display: none; }
+  html .top .mode-choice button { padding: 0 9px; min-width: 44px; min-height: 44px; }
   .logo__txt { font-size: 1.125rem; }
 }
 @media (min-width: 641px) { .resumo-btn--menu { display: none; } }
@@ -277,7 +277,7 @@ html .home .hero-copy > * { animation: none; }
   --vidro-brilho: inset 0 1px 0 color-mix(in srgb, #fff 75%, transparent);
 }
 html[data-mode="noite"] { --vidro: color-mix(in srgb, var(--surface) 58%, transparent); --vidro-borda: rgb(255 255 255 / .1); --vidro-brilho: inset 0 1px 0 rgb(255 255 255 / .08); }
-html .home :is(.top, .top .mobile-menu > nav, .back-to-top, .mode-choice, .faco-card .vidro) {
+html :is(.top, .top .mobile-menu > nav, .back-to-top, .mode-choice) {
   background: var(--vidro) !important; border-color: var(--vidro-borda) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: var(--vidro-brilho), 0 16px 40px -28px color-mix(in srgb, var(--brand2) 60%, transparent);
@@ -471,3 +471,11 @@ html[data-mode="noite"] .resumo__copiar { background: var(--brand); }
   html .home *, html .home *::before, html .home *::after { animation: none !important; transition: none !important; }
   html.js .home .entra { opacity: 1; transform: none; }
 }
+
+/* Páginas internas (sem o botão Resumo): no tablet e celular o seletor vai para a direita */
+@media (max-width: 1080px) {
+  html .top.wrap:not(:has(> .resumo-btn)) > .mode-choice { margin-inline-start: auto; }
+}
+
+/* Títulos: o espaçamento negativo da base foi calibrado para a Inter e espreme a Plus Jakarta Sans */
+html body :is(h1, h2, h3):not(.logo__txt) { letter-spacing: -.035em !important; }
