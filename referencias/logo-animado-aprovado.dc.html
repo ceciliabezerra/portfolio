@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Logo animado · Cecília Be.</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+body{margin:0}
+@keyframes collapse{to{max-width:0;opacity:0}}
+@keyframes melt{55%{transform:translateY(.38em) scaleY(1.25);filter:blur(5px);opacity:0;max-width:.66em}100%{max-width:0;opacity:0;transform:translateY(.38em);filter:blur(5px)}}
+@keyframes pop{0%{transform:scale(0)}65%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes drop{0%{transform:translateY(-1.3em);opacity:0}55%{transform:translateY(.06em);opacity:1}75%{transform:translateY(-.08em)}100%{transform:none;opacity:1}}
+@keyframes grow{from{transform:scale(0)}}
+button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){span{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</helmet>
+<div style="width:1500px;box-sizing:border-box;padding:56px;background:#fbf7f9;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#241720;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div><p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#6b2e56">Identidade · logo animado</p><h1 style="margin:0;font-size:38px;letter-spacing:-0.03em">De Cecília Bezerra para Cecília Be.</h1></div>
+<button type="button" onClick="{{replay}}" style="min-height:48px;padding:0 24px;border-radius:999px;border:none;background:#241720;color:#fbf7f9;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer">▶ Repetir as animações</button>
+</div>
+
+<sc-if value="{{even}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #e9dde4;border-radius:28px;padding:32px 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center">
+<p aria-label="Cecília Be." style="margin:0;font-size:76px;font-weight:800;letter-spacing:-0.045em;line-height:1.1;white-space:nowrap;color:#241720">Cecília Be<sc-for list="{{v.letters}}" as="l" hint-placeholder-count="5"><span aria-hidden="true" style="{{l.style}}">{{l.ch}}</span></sc-for><span aria-hidden="true" style="{{v.dot}}"></span></p>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:13px;font-weight:700;color:#6b2e56">{{v.tag}}</p><h2 style="margin:0;font-size:22px">{{v.name}}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#5f4d59">{{v.desc}}</p></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{odd}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #e9dde4;border-radius:28px;padding:32px 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center">
+<p aria-label="Cecília Be." style="margin:0;font-size:76px;font-weight:800;letter-spacing:-0.045em;line-height:1.1;white-space:nowrap;color:#241720">Cecília Be<sc-for list="{{v.letters}}" as="l" hint-placeholder-count="5"><span aria-hidden="true" style="{{l.style}}">{{l.ch}}</span></sc-for><span aria-hidden="true" style="{{v.dot}}"></span></p>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:13px;font-weight:700;color:#6b2e56">{{v.tag}}</p><h2 style="margin:0;font-size:22px">{{v.name}}</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#5f4d59">{{v.desc}}</p></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px">
+<div style="background:#fff;border:1px solid #e9dde4;border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:13px;font-weight:700;color:#6b2e56">Onde o movimento acontece · com intenção</p>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:999px;background:#fbf7f9;border:1px solid #e9dde4"><span style="font-weight:800;font-size:20px;letter-spacing:-0.03em">Cecília Bezerra</span><span style="font-size:13px;color:#5f4d59">no topo da página: o nome completo se apresenta</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:999px;background:#fbf7f9;border:1px solid #e9dde4"><span style="font-weight:800;font-size:20px;letter-spacing:-0.03em">Cecília Be<span style="display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#f2b84b;margin-left:.04em"></span></span><span style="font-size:13px;color:#5f4d59">ao rolar: o menu encolhe e o nome vira a marca</span></div>
+<p style="margin:0;font-size:14px;line-height:1.55;color:#5f4d59">A animação roda uma vez ao abrir o site e de novo quando o menu encolhe ao rolar. Quem ativa "reduzir movimento" vê direto o resultado final.</p>
+</div>
+<div style="background:#fff;border:1px solid #e9dde4;border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:13px;font-weight:700;color:#6b2e56">Monograma · favicon e currículo</p>
+<div style="display:flex;align-items:center;gap:18px">
+<div style="width:96px;height:96px;border-radius:32px;background:linear-gradient(150deg,#6b2e56,#3d1c34);display:grid;place-items:center;color:#fff;font-weight:800;font-size:40px;letter-spacing:-0.05em">cb<span style="display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#f2b84b;margin-left:.04em;align-self:end;margin-bottom:.62em"></span></div>
+<div style="width:40px;height:40px;border-radius:14px;background:#6b2e56;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:-0.05em">cb</div>
+<div style="width:20px;height:20px;border-radius:7px;background:#6b2e56"></div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.55;color:#5f4d59">O mesmo c e b, com o ponto dourado, num quadrado bem arredondado: as curvas que você pediu, sem serifa.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = this.state.n || 0;
+    const ease = 'cubic-bezier(.65,0,.35,1)';
+    const base = 'display:inline-block;overflow:hidden;vertical-align:bottom;max-width:.66em;';
+    const dotBase = 'display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#f2b84b;margin-left:.04em;vertical-align:baseline;';
+    const L = ['z', 'e', 'r', 'r', 'a'];
+    const variants = [
+      { tag: 'Opção A', name: 'Recolher', desc: 'As letras de "zerra" se recolhem da esquerda para a direita e o ponto surge com um pequeno salto. Limpo e rápido.',
+        letters: L.map((ch, i) => ({ ch, style: base + 'animation:collapse .5s ' + ease + ' ' + (0.9 + i * 0.1) + 's forwards' })),
+        dot: dotBase + 'transform:scale(0);animation:pop .55s ' + ease + ' 1.6s forwards' },
+      { tag: 'Opção B', name: 'Derreter', desc: 'As letras escorrem para baixo e se dissolvem, e o ponto cai e quica no lugar. É a mais fluida.',
+        letters: L.map((ch, i) => ({ ch, style: base + 'animation:melt .9s ' + ease + ' ' + (0.9 + i * 0.09) + 's forwards' })),
+        dot: dotBase + 'opacity:0;animation:drop .7s ' + ease + ' 1.75s forwards' },
+      { tag: 'Opção C', name: 'Absorver', desc: 'O ponto aparece no fim do nome e desliza para trás, "engolindo" as letras até parar depois do Be. Conta uma história: tudo converge para a marca.',
+        letters: L.map((ch, i) => ({ ch, style: base + 'animation:collapse .42s ' + ease + ' ' + (1.3 + (4 - i) * 0.12) + 's forwards' })),
+        dot: dotBase + 'transform:scale(0);animation:grow .35s ' + ease + ' .7s forwards' } ];
+    return { variants, even: n % 2 === 0, odd: n % 2 === 1, replay: () => this.setState({ n: n + 1 }) };
+  }
+}
+</script>
+</body>
+</html>
