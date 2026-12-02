@@ -5,45 +5,6 @@
 > Fale com ela em português do Brasil, de forma direta. Ela é exigente: mostre o resultado funcionando,
 > teste em celular, tablet e computador antes de dizer que está pronto, e não diga "testei" sem ter testado.
 
-## ⚠ Como trabalhar (decidido em 02/12, vale acima de tudo)
-
-**A base é o site antigo, não uma página em branco.** A Cecília já tinha um site pronto no ChatGPT. Refazer do zero gasta tempo e tokens e corre o risco de terminar igual ou pior. O trabalho é **evoluir o que existe**, com melhorias claras e verificáveis.
-
-1. **Monte a base primeiro.** O HTML da página inicial antiga está em `site-antigo/index-original.html`. Baixe também os arquivos que ele referencia (CSS, JS e as outras páginas, como `/trajetoria/` e `/projetos/...`) de `https://cecilia-bezerra-portfolio.ceciliabezerra0001.chatgpt.site/` para `site-antigo/`. Esse é o ponto de partida do site novo. Se algo não baixar, avise.
-2. **Melhore em cima da base, item por item**, seguindo a lista "Melhorias" logo abaixo e na ordem das fases. Edite trechos; não reescreva arquivos inteiros sem necessidade. Um commit por item, com mensagem clara em português.
-3. **Mantenha o que funciona.** Estrutura, componentes, estilos e interações do site antigo que não estão na lista de melhorias continuam como estão (só limpe CSS duplicado quando isso não mudar o visual).
-4. **Economize.** Não refaça o que já está bom. Mostre prints só no fim de cada fase (390, 820 e 1440 px), não a cada pequena mudança. Pergunte só o que mudar o resultado, sempre com opções de múltipla escolha.
-5. **Ao fim de cada fase, mostre um antes/depois** e a lista do que mudou, para ela confirmar que ficou melhor do que o anterior. Nada pode ficar pior: se uma mudança piorar algo, volte atrás.
-6. **Referências de outros profissionais** (seção 12) servem só para entender princípios. Não copie layout nem texto deles.
-
-### Melhorias, por fase
-
-**Fase 1 · Conteúdo e posicionamento (meta: o site antigo, corrigido, no ar)**
-- Primeira dobra com o novo posicionamento e os textos da seção 7 (título, subtítulo, selo "Aberta a vagas de CRM & Lifecycle", botões). Sai "Comunicação com intenção. Marketing com direção." e "Marketing • Estratégia • Conteúdo".
-- Remover os 7 laboratórios demonstrativos com números inventados. No lugar, uma única seção: a régua de CRM interativa (seção 8), marcada como exemplo ilustrativo.
-- Remover os filtros por área e corrigir contagens que não batem ("13 projetos" com 6 cartões).
-- Ordem das seções e foco: CRM e o case do WhatsApp primeiro; SEO e conteúdo como "também faço".
-- Trajetória: datas da seção 2 (meutudo desde ago/2021, cargo atual Analista de Inbound Marketing; Tumb dez/2023–set/2024 em paralelo; Vector; Contax), remover o texto técnico "meta-viewport…" que aparecia na página e cursos "a confirmar".
-- Case WhatsApp: período "em menos de um ano"; frase da sexta-feira completa e com a ressalva de correlação; trocar os rótulos SEG/QUA/SEX do funil por nomes de etapas.
-- E-mail ceciliabezerra01@gmail.com em todo lugar; botão de currículo único ("Baixar currículo"); tirar o link do currículo antigo até o novo ficar pronto.
-
-**Fase 2 · Marca e visual**
-- Logo animado "Cecília Be." e monograma "cb." (seção 5, "Marca"); trocar o favicon.
-- Nada de serifa; destaques em Plus Jakarta Sans 800 na cor `--brand` (seção 5).
-- Paleta padrão Ameixa clara; manter o seletor Dia/Noite; visitantes não trocam paleta.
-- Foto em arco com anéis de vidro em órbita (já existia: refinar, não refazer).
-- Menos texto por seção, mais imagens reais nos cartões; transições em degradê entre seções.
-- Usar `referencias/proposta-design-mais-recente.dc.html` como guia de refinamento visual (espaçamentos, cartões com ilustração, movimento), aplicando sobre a base antiga, não substituindo ela inteira.
-
-**Fase 3 · Interações e utilidades**
-- Painel "Resumo em 30 s", palavra alternando no título, contador 20 → 90 mil, barra de progresso, régua com "Ver acontecer" (seção 8), todos respeitando `prefers-reduced-motion`.
-- Responsividade e acessibilidade (seção 9).
-
-**Fase 4 · Área de configuração (`/configuracao`)**
-- O site antigo já tinha essa página, mas o login era do ChatGPT e não vai funcionar fora de lá. Reaproveite o desenho e as funções dela (paletas, Dia/Noite, espelho, editor) e troque o login (seção 11).
-
-**Fase 5 · Publicar** no GitHub Pages, depois da aprovação dela.
-
 ---
 
 ## 1. Objetivo
@@ -124,17 +85,10 @@ Se algum arquivo não baixar, peça à Cecília. Nunca deixe espaço vazio sem u
 
 **Por quê (dados):** a impressão estética de um site se forma em ~50 ms (Lindgaard et al., 2006) e páginas de baixa complexidade visual e estrutura familiar são julgadas mais bonitas (Tuch et al./Google Research, 2012).
 
-### Tipografia (decidido em 02/12: **nada de serifa em lugar nenhum**)
-- Uma única família: **Plus Jakarta Sans** (400–800), curva e fluida.
-- Destaques (a palavra que alterna no título, "bem", "conversar") são feitos pela **cor `--brand` e peso 800**, nunca por outra fonte. Ela não gosta de serifa e quer tudo com curvatura e movimento.
-- Ela também não gostou de Space Grotesk.
-
-### Marca (decidido em 02/12) · referência: `referencias/logo-animado-aprovado.dc.html`
-- **Logo animado (no site):** o texto "Cecília Bezerra" em Plus Jakarta Sans 800, com espaçamento negativo (~-0.045em). Animação **"Absorver"**: 0,7 s depois de abrir, um **ponto dourado** (`--accent`, círculo de ~0,3em) surge com crescimento suave no fim do nome; a partir de 1,3 s, as letras "z-e-r-r-a" se recolhem da **direita para a esquerda** (largura e opacidade até zero, 0,42 s cada, intervalo de 0,12 s, easing cubic-bezier(.65,0,.35,1)), e o ponto desliza junto até parar logo depois do "Be". Resultado final: **"Cecília Be."**. Para leitores de tela, o texto é sempre "Cecília Bezerra".
-- **Onde roda:** ao carregar a página (nome completo no topo → "Cecília Be.") e de novo quando o menu encolhe ao rolar. Com `prefers-reduced-motion`, mostrar direto o estado final.
-- **Monograma (favicon, currículo, assinatura de e-mail, avatar):** "cb" em minúsculas, Plus Jakarta Sans 800, branco, com o mesmo **ponto dourado** depois do b, dentro de um quadrado bem arredondado (raio ~33%) com gradiente `--brand` → `--brand2`. Versões: 512 px, 180 px (Apple), 32 px e 16 px (no 16 px pode ficar só o "cb", sem o ponto). Exportar em SVG e PNG.
-- O **ponto dourado** é o elemento que liga logo e monograma: use-o com parcimônia em outros lugares (ex.: como marcador do cartão "90 mil"), nunca como enfeite gratuito.
-- O favicon gerado a partir do monograma antigo é provisório: substitua pelo novo.
+### Tipografia
+- Texto e interface: **Plus Jakarta Sans** (400–800).
+- Destaque: **Instrument Serif itálico**, só em 1 ou 2 palavras por seção (ex.: "pessoa certa", "conversar").
+- Ela não gostou de Space Grotesk.
 
 ### Paletas (decidido: só a Cecília escolhe, na área de configuração; padrão = Ameixa clara)
 Visitantes **não** trocam a paleta: eles só alternam **Dia/Noite**. Implementar com variáveis CSS; lembrar o modo Dia/Noite do visitante em `localStorage` (com try/catch).
@@ -171,7 +125,7 @@ Depois (fase 2): página do case completo do WhatsApp e galeria (e-mails, releas
 
 ## 7. Textos aprovados
 
-- **Título:** "A mensagem certa, **[para a pessoa certa | na hora certa | pelo canal certo]**." (a expressão final inteira alterna, destacada em cor `--brand`)
+- **Título:** "A mensagem certa, para a *[pessoa certa | hora certa | canal certo]*." (a palavra final alterna)
 - **Subtítulo:** "Sou a Cecília, analista de CRM. Desenho jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, com dados, teste e IA. Cinco anos em fintech."
 - **Botões:** "Testar uma régua" · "Ver o case"
 - **O que eu faço:** "Três coisas que eu entrego *bem*"
@@ -227,13 +181,15 @@ Marcar a régua e o gráfico A/B como **exemplos ilustrativos** (não são dados
 
 ## 10. Referências do site antigo (PDFs)
 
-Os dois PDFs do portfólio feito no ChatGPT já estão em `referencias/`. **Abra os dois antes de desenhar**:
-- `referencias/portfolio-antigo-pagina-inicial.pdf` (7 páginas): a página inicial antiga.
-- `referencias/portfolio-antigo-configuracao.pdf` (2 páginas): a área de configuração.
+A Cecília salvou dois PDFs do portfólio feito no ChatGPT. Copie os dois para `referencias/` no projeto e **abra antes de desenhar**:
+- `Cecília Bezerra _ Portfólio.pdf` (7 páginas): a página inicial antiga.
+- `Configuração _ Cecília Bezerra.pdf` (2 páginas): a área de configuração.
+
+(No Drive, ficam na pasta "portfólio".)
 
 ### O que ela gostava e deve voltar (adaptado ao novo posicionamento)
 - **Primeira dobra:** a foto P&B num recorte orgânico/arco, com **anéis finos e translúcidos em órbita** ao redor (efeito vidro, sombra suave) sobre fundo claro. É a referência visual mais importante. Ela já pediu para manter a foto e esses efeitos.
-- **Menu:** (o monograma antigo não volta; à esquerda entra o logo animado da seção 5) à direita, um **seletor Dia/Noite em pílula** (☀ Dia · ☾ Noite) e o botão de menu (☰).
+- **Menu:** monograma "CB" + nome à esquerda; à direita, um **seletor Dia/Noite em pílula** (☀ Dia · ☾ Noite) e o botão de menu (☰).
 - **Botões em pílula** com contorno fino e texto na cor de destaque; link do LinkedIn discreto.
 - **Cartões de trabalho com imagem real no topo**, rótulo pequeno em caixa alta ("EXPERIÊNCIA PROFISSIONAL · ESTRATÉGIA EDITORIAL"), título forte e um selo com o número ("20 mil → 90 mil").
 - **Contato** com mini avatar e três cartões (WhatsApp, E-mail, LinkedIn) mais o botão "Baixar currículo".
@@ -276,38 +232,7 @@ No modo Dia, essas cores são usadas sobre fundo claro (papel). No modo Noite, a
 - Nada de senha no código.
 - Explique a ela, em linguagem simples, como entrar, editar, salvar e desfazer.
 
-## 12. Fundamentos de design e referências (do estudo de dez/2026)
-
-A base é o site antigo (veja "Como trabalhar", no topo). Estes princípios guiam as melhorias. Das referências de outros profissionais, use só os princípios; nada de copiar layout ou texto.
-
-### A proposta mais recente (guia de refinamento visual, aplicado sobre a base antiga)
-`referencias/proposta-design-mais-recente.dc.html` é a última versão desenhada com a Cecília, já com os ajustes que ela pediu (tema claro, ponto focal único, menos texto, movimento com intenção). Ela está num formato de componente (marcação HTML com `{{variáveis}}`, CSS no `<helmet>` e a lógica numa classe JavaScript no fim do arquivo). Leia para extrair layout, espaçamentos, CSS, textos e a lógica das interações (palavra alternando, régua com "Ver acontecer", contador, painel "Resumo em 30 s", barra de progresso). Aplique o que fizer sentido sobre a base antiga, em HTML/CSS/JS puro, sem substituir a base inteira. **Atenção:** a proposta ainda usa Instrument Serif nos destaques; troque por Plus Jakarta Sans 800 na cor `--brand` (seção 5). Outra exceção: a proposta tem um botão "Cores" para visitantes, que **saiu** (decisão posterior: visitantes só alternam Dia/Noite; a paleta é escolhida na área de configuração). Onde esta proposta e o site antigo divergirem, siga a lista de melhorias do topo; o que não estiver na lista, mantenha como no site antigo.
-
-O que ela já rejeitou: grade de blocos soltos ("bento", achou segmentado e desconexo), fundo escuro como padrão, visual "sem graça" de relatório, Space Grotesk, excesso de texto, página sem imagens.
-
-### Princípios (com a evidência)
-1. **Primeira impressão em ~50 ms.** O julgamento estético de um site se forma em cerca de 50 milissegundos (Lindgaard et al., 2006). A primeira dobra decide se o recrutador fica.
-2. **Simples e familiar vence.** Páginas de baixa complexidade visual e estrutura reconhecível são julgadas mais bonitas (Tuch et al., Google Research, 2012). Um ponto focal, hierarquia óbvia, muito respiro.
-3. **O recrutador lê em segundos.** Na triagem de currículos, a primeira leitura leva em média 7,4 s (Ladders, 2018). No site, o cargo, a promessa e uma prova (90 mil) precisam estar visíveis sem rolar. O painel "Resumo em 30 s" existe por isso.
-4. **Mostrar, não contar.** Os melhores portfólios de marketing mostram o trabalho em imagens e números de antes/depois, com contato sempre à mão (levantamento da Marketer Milk, 2026). Uma página basta para recrutador.
-5. **Um efeito próprio torna o site memorável.** A tendência de 2026 é ter uma interação marcante e própria em vez de muitos enfeites (Webflow, tendências 2026). Aqui, esse efeito é a **régua de CRM interativa**, que prova o raciocínio dela.
-6. **Tipografia com personalidade vinda do movimento.** Em vez de uma segunda fonte, a personalidade vem do logo animado, das curvas da Plus Jakarta Sans e do destaque por cor e peso. (Ela recusou serifa; decisão dela vale acima de tendência.)
-7. **Movimento sempre com intenção** (seção 8) e desligado com `prefers-reduced-motion`.
-
-### Referências de profissionais (para estudar, não copiar)
-- **Corey Haines** (marketing): página simples e direta, chamada principal muito clara.
-- **Pat Timmons** (marketing): cursor próprio e foto, toque humano sem perder clareza.
-- **Adam Durrant** (marketing): cases apresentados com indicações e resultados.
-Pesquise os sites atuais deles antes de usar como referência e descreva para a Cecília o que está aproveitando de cada um.
-
-### Padrão de qualidade antes de mostrar qualquer coisa
-- Composição equilibrada na primeira dobra, sem buracos, com a foto como protagonista.
-- Escala tipográfica consistente (4 ou 5 tamanhos), alinhamentos limpos, espaçamentos múltiplos de 8.
-- Cores com contraste ≥ 4,5:1 e transições em degradê entre seções, sem "linhas" de cor.
-- Funciona e fica bonito em 390, 820 e 1440 px. Prints das três larguras antes de dizer que está pronto.
-- Se algo parecer genérico ou "de template", refaça antes de mostrar: ela é exigente e vai perceber.
-
-## 13. O que NÃO fazer
+## 12. O que NÃO fazer
 
 - Não recriar os 7 "laboratórios" do site antigo nem dados simulados apresentados como reais.
 - Não transformar o site em currículo (nada de listas longas de cargos e cursos na página).
