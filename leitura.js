@@ -57,17 +57,19 @@ if (header) {
   controls.className = 'mode-choice';
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Modo de visualização');
-  for (const [value, label, icon] of [['dia', 'Dia', '☀'], ['noite', 'Noite', '☾']]) {
+  for (const [value, label, icon] of [['dia', 'Dia', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'], ['noite', 'Noite', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>']]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.value = value;
     button.setAttribute('aria-label', label);
     const mark = document.createElement('span');
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = icon;
+    mark.className = 'mode-icone';
+    mark.innerHTML = icon;
     const wording = document.createElement('span');
     wording.className = 'mode-label';
     wording.textContent = label;
+    button.title = label;
     button.append(mark, wording);
     button.addEventListener('click', () => {
       showMode(value);

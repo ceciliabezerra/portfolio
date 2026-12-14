@@ -1124,3 +1124,54 @@ html .home .case-feature .semana__nota { margin: 10px 0 0; font-size: .8125rem; 
 @media (prefers-reduced-motion: reduce) {
   html .home .feature-pecas .peca, .feature-pecas__selo, .feature-pecas__reacao, .semana__dia--sexta, .semana__faixa { animation: none !important; opacity: 1; }
 }
+
+/* Dia e Noite: só o sol e a lua, sem o nome (dez/2026) */
+html .top .mode-choice .mode-label { display: none; }
+html .top .mode-choice button { min-width: 44px; min-height: 44px; padding: 0 10px; justify-content: center; }
+.mode-icone { display: grid; place-items: center; line-height: 0; }
+.mode-icone svg { display: block; }
+
+/* Todos os projetos: miniaturas em leque (dez/2026) */
+html .project-pagination>.all-projects { gap: .7rem; padding: .55rem 1.1rem .55rem .6rem; min-height: 58px; justify-content: center; }
+.todos-mini { position: relative; flex: none; width: 52px; height: 34px; }
+.todos-mini img {
+  position: absolute; top: 2px; left: 0; width: 30px; height: 30px; object-fit: cover; border-radius: 8px;
+  border: 2px solid var(--onbrand, #fff); box-shadow: 0 2px 6px #0003;
+  transition: transform .35s var(--suave, ease);
+}
+.todos-mini img:nth-child(1) { transform: rotate(-10deg); z-index: 1; }
+.todos-mini img:nth-child(2) { left: 11px; transform: rotate(0deg); z-index: 2; }
+.todos-mini img:nth-child(3) { left: 22px; transform: rotate(10deg); z-index: 3; }
+.all-projects:hover .todos-mini img:nth-child(1), .all-projects:focus-visible .todos-mini img:nth-child(1) { transform: translateX(-5px) rotate(-16deg); }
+.all-projects:hover .todos-mini img:nth-child(3), .all-projects:focus-visible .todos-mini img:nth-child(3) { transform: translateX(5px) rotate(16deg); }
+.all-projects:hover .todos-mini img:nth-child(2), .all-projects:focus-visible .todos-mini img:nth-child(2) { transform: translateY(-3px); }
+.todos-texto { display: grid; line-height: 1.15; text-align: left; }
+.todos-texto > span { font-weight: 750; }
+.todos-texto small { font-size: .74rem; font-weight: 600; opacity: .78; }
+@media (max-width:540px) { .todos-mini { width: 46px; } .todos-mini img { width: 27px; height: 27px; } .todos-mini img:nth-child(2){left:9px} .todos-mini img:nth-child(3){left:18px} }
+@media (prefers-reduced-motion: reduce) { .todos-mini img { transition: none; } }
+
+/* Releases: ícones dos três resultados e ilustração do caminho (dez/2026) */
+.press-evidence .competency-map .resultado { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; padding: 12px 0; }
+.press-evidence .resultado dt, .press-evidence .resultado dd { grid-column: 2; }
+.resultado__icone {
+  grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--tint); color: var(--brand);
+}
+.resultado__icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fluxo-release { display: block; width: 100%; max-width: 300px; margin-top: 18px; fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fluxo-release .fr-doc rect, .fluxo-release .fr-jornal rect:not(.fr-foto) { fill: var(--surface); }
+.fluxo-release .fr-barra { stroke: var(--accent); stroke-width: 7; }
+.fluxo-release .fr-foto { fill: var(--tint); }
+.fluxo-release .fr-trilha { stroke-dasharray: .04 .03; opacity: .6; }
+.fluxo-release .fr-aviao path { fill: var(--brand); stroke: none; }
+.fluxo-release .fr-aviao { transform-box: fill-box; transform-origin: center; offset-path: path("M80 56 C110 20 150 20 176 52"); offset-rotate: auto; animation: fr-voa 3.2s var(--suave, ease) infinite; }
+.fluxo-release .fr-barra { transform-box: fill-box; transform-origin: bottom; animation: fr-cresce 3.2s ease-out infinite; }
+.fluxo-release .fr-barra:nth-of-type(2) { animation-delay: .15s; }
+.fluxo-release .fr-barra:nth-of-type(3) { animation-delay: .3s; }
+.fluxo-release .fr-jornal { transform-box: fill-box; transform-origin: center; animation: fr-chega 3.2s ease-out infinite; }
+@keyframes fr-voa { 0%,15% { offset-distance: 0%; opacity: 0; } 25% { opacity: 1; } 65% { offset-distance: 100%; opacity: 1; } 75%,100% { offset-distance: 100%; opacity: 0; } }
+@keyframes fr-cresce { 0% { transform: scaleY(.2); } 20%,100% { transform: scaleY(1); } }
+@keyframes fr-chega { 0%,62% { transform: scale(1); } 70% { transform: scale(1.05); } 80%,100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fluxo-release * { animation: none !important; } .fluxo-release .fr-aviao { offset-distance: 50%; } }
+@media (max-width:720px) { .fluxo-release { max-width: 240px; } }
