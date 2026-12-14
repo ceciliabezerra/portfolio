@@ -639,3 +639,87 @@ html[data-mode="noite"] .ciclo__ia { fill: var(--theme-on-button); }
   display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 16px;
   background: var(--surface); color: var(--brand);
 }
+
+/* =========================================================
+   Case do WhatsApp (dez/2026): celular com o canal rolando
+   e passos da skill ilustrados e animados
+   ========================================================= */
+.wpp-celular { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+.wpp-celular figcaption { max-width: 34ch; text-align: center; font-size: .875rem; color: var(--soft); }
+.wpp-celular__corpo {
+  width: min(320px, 100%); padding: 10px; border-radius: 44px; background: var(--ink);
+  box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--brand) 60%, transparent);
+  animation: wpp-flutua 6s ease-in-out infinite;
+}
+html[data-mode="noite"] .wpp-celular__corpo { background: #000; outline: 1px solid var(--linha); }
+.wpp-celular__tela { display: flex; flex-direction: column; height: 560px; border-radius: 34px; overflow: hidden; background: #efeae2; }
+html[data-mode="noite"] .wpp-celular__tela { background: #0b141a; }
+.wpp-celular__topo { display: flex; align-items: center; gap: 10px; padding: 22px 16px 12px; background: #075e54; color: #fff; }
+.wpp-celular__topo div { display: flex; flex-direction: column; line-height: 1.25; }
+.wpp-celular__topo strong { font-size: .9375rem; }
+.wpp-celular__topo div span { font-size: .75rem; opacity: .85; }
+.wpp-celular__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #075e54; font-weight: 800; }
+.wpp-celular__feed { position: relative; flex: 1; overflow: hidden; }
+.wpp-celular__feed::after { content: ""; position: absolute; inset: auto 0 0; height: 48px; background: linear-gradient(transparent, #efeae2); pointer-events: none; }
+html[data-mode="noite"] .wpp-celular__feed::after { background: linear-gradient(transparent, #0b141a); }
+.wpp-celular__rolo { display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 0; animation: wpp-rola 36s linear infinite; }
+.wpp-celular:hover .wpp-celular__rolo { animation-play-state: paused; }
+.wpp-post { display: flex; flex-direction: column; gap: 6px; width: 88%; padding: 6px; border-radius: 4px 14px 14px 14px; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .12); }
+html[data-mode="noite"] .wpp-post { background: #202c33; }
+.wpp-post img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.wpp-post p { margin: 0 4px; font-size: .8125rem; line-height: 1.4; color: #111b21; }
+html[data-mode="noite"] .wpp-post p { color: #e9edef; }
+.wpp-post__rodape { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 2px; font-size: .6875rem; color: #667781; }
+.wpp-post__reacoes { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, #667781 14%, transparent); }
+@keyframes wpp-rola { to { transform: translateY(-100%); } }
+@keyframes wpp-flutua { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@media (max-width: 760px) { .wpp-celular__tela { height: 470px; } .wpp-celular__corpo { width: min(290px, 100%); } }
+
+/* Passos da skill: ilustração, conector e um passo aceso por vez */
+html .module-whatsapp .workflow { gap: 20px; }
+html .module-whatsapp .step {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 20px; overflow: visible;
+  border: 1.5px solid var(--linha); border-radius: 22px; background: var(--surface);
+  animation: passo-acende 8s var(--suave) infinite; animation-delay: calc(var(--i, 0) * 2s);
+}
+html .module-whatsapp .step > :not(.passo__arte) { margin-inline: 18px; }
+.passo__arte { display: grid; place-items: center; height: 112px; margin-bottom: 8px; border-radius: 20px 20px 0 0; background: var(--tint); }
+.passo__arte svg { width: 72%; max-width: 160px; height: auto; overflow: visible; }
+@media (min-width: 900px) {
+  html .module-whatsapp .step:not(:last-child)::after {
+    content: ""; position: absolute; top: 56px; right: -21px; width: 22px; border-top: 2.5px dashed var(--brand);
+    animation: fio-corre-h 1.2s linear infinite;
+  }
+}
+@keyframes passo-acende {
+  0%, 22%, 100% { border-color: var(--linha); transform: none; box-shadow: none; }
+  6%, 18% { border-color: var(--brand); transform: translateY(-6px); box-shadow: var(--sombra-suave); }
+}
+@keyframes fio-corre-h { 0% { opacity: .3; } 50% { opacity: 1; } 100% { opacity: .3; } }
+.passo__arte :is(.p-cartao, .p-folha, .p-balao) { fill: var(--surface); stroke: var(--brand); stroke-width: 2.5; }
+.passo__arte .p-cartao--a { opacity: .55; animation: cartao-entra 4s var(--suave) infinite; }
+.passo__arte .p-cartao--b { animation: cartao-entra 4s var(--suave) infinite .25s; }
+.passo__arte :is(.p-linha, .p-topo, .p-grade) { fill: none; stroke: color-mix(in srgb, var(--brand) 40%, var(--linha)); stroke-width: 4; stroke-linecap: round; }
+.passo__arte :is(.p-topo, .p-grade) { stroke-width: 2.5; }
+.passo__arte .p-elo { fill: var(--accent); }
+.passo__arte .p-elo-traco { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.passo__arte .p-dia { fill: color-mix(in srgb, var(--brand) 16%, var(--surface)); }
+.passo__arte .p-dia--sexta { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: sexta-pulsa 2.4s ease-in-out infinite; }
+.passo__arte .p-foto { fill: color-mix(in srgb, var(--brand) 18%, var(--surface)); }
+.passo__arte .p-sol { fill: var(--accent); }
+.passo__arte .p-monte { fill: var(--brand-mid); }
+.passo__arte .p-brilho { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: brilho-gira 3s ease-in-out infinite; }
+.passo__arte .p-barra { fill: color-mix(in srgb, var(--brand) 30%, var(--surface)); transform-box: fill-box; transform-origin: bottom; animation: barra-sobe 3s var(--suave) infinite; }
+.passo__arte .p-barra--forte { fill: var(--brand-mid); animation-delay: .3s; }
+html[data-mode="noite"] .passo__arte .p-monte, html[data-mode="noite"] .passo__arte .p-barra--forte { fill: var(--brand); }
+@keyframes cartao-entra { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -4px); } }
+@keyframes sexta-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes brilho-gira { 0%, 100% { transform: scale(.7) rotate(0); opacity: .6; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes barra-sobe { 0% { transform: scaleY(.2); } 40%, 100% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wpp-celular__corpo, .wpp-celular__rolo, html .module-whatsapp .step, html .module-whatsapp .step::after,
+  .passo__arte * { animation: none !important; }
+  .wpp-celular__feed { overflow-y: auto; }
+  .wpp-celular__rolo[aria-hidden="true"] { display: none; }
+}
