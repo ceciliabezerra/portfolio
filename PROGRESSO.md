@@ -32,8 +32,15 @@ Arquivo lido pela sessão automática diária. Uma fase por dia; ao terminar, at
 
 ## Decisões tomadas na conversa (02/12), além do CLAUDE.md
 - Primeira dobra: sem a tag "Aberta a vagas"; sobretítulo "CRM · LIFECYCLE · IA APLICADA"; botões "Conheça meu trabalho" e "Fale comigo"; sem LinkedIn com seta; sem cartão 90 mil (foi para o case).
-- "5 anos em fintech" e "7+ anos do lado do cliente" ficam no "Sobre mim", não no subtítulo.
+- "5 anos em fintech" e "10+ anos de carreira perto do cliente" ficam no "Sobre mim", não no subtítulo.
 - Produções de conteúdo (blog/SEO, releases, redes, carrosséis, newsletter) ficam como portfólio, com resultados.
 - WhatsApp no contato: manter (link direto wa.me).
 - Graduação concluída: usar nov/2025 (data no certificado de conclusão). Currículo novo (PDF) ainda não existe.
 - Jeito de trabalhar: poucas mensagens; pesquisar sozinha dúvidas de posicionamento; perguntar só o específico, sempre com opções interativas.
+
+## Retorno da Cecília em 14/12/2026 (lote 2)
+- Trajetória refeita: foto em círculo com a legenda girando em volta (para ao passar o mouse), texto na mesma altura da foto, ícones nos quadros, linha do tempo clicável com "Saiba mais", ilustrações nos cartões do método, sobretítulos no lugar das etiquetas, rodapé em pílulas, textos reescritos. Arquivos novos: trajetoria.css e trajetoria.js.
+- "Mais de 10 anos de carreira sempre perto do cliente" (carteira assinada desde 2015).
+- Capa do blog sem faixas laterais; capa de releases com ilustração no alto e texto embaixo, sem sobrepor no hover.
+- Tumb: empresa de gestão de redes sociais (não estúdio), trabalho majoritariamente manual. Saiu do filtro de IA.
+- Newsletter: 7 edições publicadas no LinkedIn (01 a 07), cada uma com link; 08 a 10 ficam como "em breve". As páginas edicao-0N do portfólio nunca existiram, então os links passaram a ir para o LinkedIn.

@@ -516,13 +516,6 @@ html .home .project-card .card-copy .portfolio-proof strong {
 }
 html .home .portfolio-proof { color: var(--soft); }
 
-/* Arte do cartão de releases: no celular cabe inteira, encostada à direita */
-@media (max-width: 480px) {
-  html .home .release-cover .press-art {
-    inset: 0 0 0 auto; width: 62%; height: 100%; object-fit: contain; object-position: 100% 50%; opacity: .55;
-  }
-}
-
 /* Sobre mim: sem a linha de corte; o fundo da seção some e fica só o degradê suave do contêiner */
 html .home .about { border-top: 0; background: transparent; box-shadow: none; }
 html .home .about-shell {
@@ -556,4 +549,33 @@ html .career-lead .career-portrait img {
 @media (max-width: 600px) {
   html .career-lead { grid-template-columns: minmax(0, 1fr); }
   html .career-lead .career-portrait { grid-column: 1; grid-row: auto; justify-self: center; width: 180px; margin-top: 24px; }
+}
+
+/* =========================================================
+   CAPAS DOS CARTÕES (dez/2026, retorno da Cecília)
+   Blog: a imagem ocupa o quadro inteiro, sem faixas nas laterais.
+   Releases: ilustração inteira no alto, texto embaixo, nada se sobrepõe.
+   ========================================================= */
+html .home .editorial-projects :is(#releases, #web) > :is(.card-media, .card-type) { aspect-ratio: 3 / 2; }
+html .home #web .author-project-media > img { object-fit: cover; object-position: 50% 50%; }
+
+html .home .release-cover {
+  container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px;
+  padding: clamp(18px, 3vw, 28px);
+}
+html .home .release-cover .press-art {
+  position: absolute; inset: 7% auto auto 8%; width: 84%; height: 56%;
+  object-fit: contain; object-position: 50% 50%; opacity: 1; transform: none;
+  transition: transform .5s var(--suave);
+}
+html .home .release-cover > span { white-space: nowrap; font-size: .75rem; letter-spacing: .14em; }
+html .home .release-cover > strong {
+  max-width: none; margin: 0; white-space: nowrap;
+  font-size: clamp(1.375rem, 7.2cqi, 2.5rem); line-height: 1.05; letter-spacing: -.04em;
+}
+html .home .release-cover > strong br { display: none; }
+html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { transform: translateY(-6px); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { transform: none; }
 }
