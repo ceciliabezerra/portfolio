@@ -530,7 +530,7 @@ html .home .about-shell {
 }
 /* "Fale comigo" e o link da trajetória não ficam grudados */
 html .home .about-personal .text-link {
-  display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px;
+  display: flex; align-items: center; width: fit-content; min-height: 44px; margin: 16px auto 0;
 }
 
 /* Páginas internas: links soltos com área de toque de 44 px (links dentro de frases ficam como estão) */
