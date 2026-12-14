@@ -723,3 +723,76 @@ html[data-mode="noite"] .passo__arte .p-monte, html[data-mode="noite"] .passo__a
   .wpp-celular__feed { overflow-y: auto; }
   .wpp-celular__rolo[aria-hidden="true"] { display: none; }
 }
+
+/* =========================================================
+   Página de Web/SEO (dez/2026): checagens viram uma trilha
+   ilustrada e os links "Ler no…" viram botões em pílula
+   ========================================================= */
+html .web-page .seo-checks { padding: clamp(20px, 3vw, 32px); }
+.seo-trilha { position: relative; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
+.seo-trilha::before {
+  content: ""; position: absolute; top: 52px; left: 16.6%; right: 16.6%; height: 0;
+  border-top: 2.5px dashed color-mix(in srgb, var(--brand) 45%, transparent);
+}
+.seo-trilha::after {
+  content: ""; position: absolute; top: 46px; left: 16.6%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: trilha-ponto 6s var(--suave) infinite;
+}
+.seo-trilha li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.seo-trilha__arte {
+  position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: 8px; border-radius: 50%;
+  background: var(--surface); border: 2px solid color-mix(in srgb, var(--brand) 24%, var(--linha));
+  animation: trilha-estacao 6s var(--suave) infinite; animation-delay: calc(var(--i) * 2s);
+}
+.seo-trilha__arte > svg { width: 72px; height: 72px; overflow: visible; }
+.seo-trilha li strong { font-size: 1rem; color: var(--ink); }
+.seo-trilha li > span { max-width: 26ch; font-size: .9063rem; line-height: 1.5; color: var(--soft); }
+.seo-trilha__ok {
+  position: absolute; right: -2px; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brand-mid); box-shadow: 0 0 0 3px var(--surface);
+  animation: trilha-ok 6s var(--suave) infinite; animation-delay: calc(var(--i) * 2s);
+}
+html[data-mode="noite"] .seo-trilha__ok { background: var(--brand); }
+.seo-trilha__ok svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.seo-trilha__arte :is(.t-papel) { fill: var(--surface); stroke: var(--brand); stroke-width: 2.5; }
+.seo-trilha__arte :is(.t-linha, .t-barra) { fill: none; stroke: color-mix(in srgb, var(--brand) 35%, var(--linha)); stroke-width: 3.5; stroke-linecap: round; }
+.seo-trilha__arte .t-barra { stroke-width: 2.5; }
+.seo-trilha__arte .t-marca { fill: color-mix(in srgb, var(--accent) 55%, transparent); }
+.seo-trilha__arte .t-elo { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.seo-trilha__arte .t-ponto { fill: var(--brand); }
+.seo-trilha__arte .t-botao { fill: var(--brand-mid); }
+.seo-trilha__arte .t-cursor { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; animation: trilha-clique 3s ease-in-out infinite; }
+.seo-trilha__arte .t-globo { fill: color-mix(in srgb, var(--brand) 12%, var(--surface)); stroke: var(--brand); stroke-width: 2.5; }
+.seo-trilha__arte .t-meridiano { fill: none; stroke: var(--brand); stroke-width: 2; }
+.seo-trilha__arte .t-novo { fill: var(--accent); }
+.seo-trilha__arte .t-novo-traco { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+@keyframes trilha-ponto { 0%, 8% { left: 16.6%; } 33%, 41% { left: 50%; } 66%, 100% { left: 83.4%; } }
+@keyframes trilha-estacao { 0%, 30%, 100% { transform: none; border-color: color-mix(in srgb, var(--brand) 24%, var(--linha)); } 10%, 22% { transform: scale(1.06); border-color: var(--brand); } }
+@keyframes trilha-ok { 0%, 4% { transform: scale(0); } 10%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes trilha-clique { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -2px); } }
+@media (max-width: 720px) {
+  .seo-trilha { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .seo-trilha::before { top: 52px; bottom: 52px; left: 52px; right: auto; height: auto; border-top: 0; border-left: 2.5px dashed color-mix(in srgb, var(--brand) 45%, transparent); }
+  .seo-trilha::after { display: none; }
+  .seo-trilha li { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; align-items: center; text-align: left; }
+  .seo-trilha__arte { grid-row: span 2; margin: 0; }
+  .seo-trilha li strong { align-self: end; }
+  .seo-trilha li > span { align-self: start; }
+}
+
+html .web-page .seo-examples article { display: flex; flex-direction: column; }
+html .web-page .seo-examples a.text-link {
+  display: inline-flex; align-items: center; justify-content: center; align-self: stretch; min-height: 46px; margin: 8px 0 0;
+  padding: 0 18px; border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent); border-radius: 999px;
+  background: transparent; color: var(--brand); font-size: .9375rem; font-weight: 700; text-decoration: none;
+  transition: background-color .25s, border-color .25s, color .25s, transform .3s var(--suave);
+}
+html .web-page .seo-examples article > a.text-link:first-of-type { margin-top: auto; }
+html .web-page .seo-examples a.text-link:hover { border-color: var(--brand-mid); background: var(--brand-mid); color: #fff; transform: translateY(-2px); }
+html[data-mode="noite"] .web-page .seo-examples a.text-link:hover { background: var(--brand); color: var(--theme-on-button); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seo-trilha::after, .seo-trilha__arte, .seo-trilha__ok, .seo-trilha__arte .t-cursor { animation: none !important; }
+  html .web-page .seo-examples a.text-link { transition: none; }
+}
