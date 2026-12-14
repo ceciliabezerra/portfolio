@@ -1192,3 +1192,12 @@ html[data-mode="noite"] .top .nav-principal a.atual { color: var(--onbrand); bac
 html .top .nav-principal a:hover .nav-icone { transform: translateY(-1px) scale(1.08); }
 @media (max-width: 1240px) { html .top .nav-principal a { padding: 0 10px; } html .top .nav-principal a .nav-icone { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-icone, html .top .nav-principal a { transition: none; } }
+
+/* Nomes do menu mais longos: não quebrar linha e trocar pelo menu ☰ mais cedo */
+html .top .nav-principal a { white-space: nowrap; }
+@media (max-width: 1240px) { html .top .nav-principal a { padding: 0 9px; font-size: .8125rem; } }
+@media (max-width: 1200px) {
+  html .top.wrap > .nav-principal { display: none; }
+  html .top.wrap > .mobile-menu { display: block; }
+  html .top.wrap > .resumo-btn { margin-inline-start: auto; }
+}
