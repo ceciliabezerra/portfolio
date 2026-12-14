@@ -6,7 +6,7 @@ if (examples.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogEle
   const close = document.createElement('button');
   close.className = 'zoom-close';
   close.type = 'button';
-  close.textContent = 'Fechar ×';
+  close.innerHTML = 'Fechar <svg class="icone-x" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   const enlarged = document.createElement('img');
   enlarged.alt = '';
   dialog.append(close, enlarged);
@@ -118,7 +118,7 @@ if (carouselCases.length) {
     const viewer = document.createElement('dialog');
     viewer.className = 'carousel-viewer';
     viewer.setAttribute('aria-label', 'Leitura ampliada do carrossel');
-    viewer.innerHTML = '<div class="carousel-viewer-bar"><button type="button" class="viewer-previous" aria-label="Tela anterior">←</button><span class="carousel-viewer-count" aria-live="polite"></span><button type="button" class="viewer-next" aria-label="Próxima tela">→</button><button type="button" class="viewer-close">Fechar ×</button></div><img alt="">';
+    viewer.innerHTML = '<div class="carousel-viewer-bar"><button type="button" class="viewer-previous" aria-label="Tela anterior">←</button><span class="carousel-viewer-count" aria-live="polite"></span><button type="button" class="viewer-next" aria-label="Próxima tela">→</button><button type="button" class="viewer-close">Fechar <svg class="icone-x" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><img alt="">';
     document.body.append(viewer);
     const image = viewer.querySelector('img');
     const previous = viewer.querySelector('.viewer-previous');

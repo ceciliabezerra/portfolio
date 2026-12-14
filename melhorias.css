@@ -1072,3 +1072,10 @@ html .home .sobre-acoes .text-link {
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
 }
 html[data-mode="noite"] .home .sobre-acoes .text-link { color: var(--accent); }
+
+/* Botões de fechar: X desenhado em SVG, sempre no centro (dez/2026) */
+.icone-x { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.resumo__fechar, .linha__fechar { display: grid; place-items: center; padding: 0; line-height: 0; font-size: 0; }
+.zoom-close, .carousel-viewer-bar .viewer-close { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.zoom-close { display: flex; width: fit-content; }
+.zoom-close .icone-x, .viewer-close .icone-x { width: 16px; height: 16px; }
