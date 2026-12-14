@@ -23,7 +23,7 @@
 - Remover os 7 laboratórios demonstrativos com números inventados. No lugar, uma única seção: a régua de CRM interativa (seção 8), marcada como exemplo ilustrativo.
 - Remover os filtros por área e corrigir contagens que não batem ("13 projetos" com 6 cartões).
 - Ordem das seções e foco: CRM e o case do WhatsApp primeiro; SEO e conteúdo como "também faço".
-- Trajetória: datas da seção 2 (meutudo desde ago/2021, cargo atual Analista de Inbound Marketing; Tumb dez/2023–set/2024 em paralelo; Vector; Contax), remover o texto técnico "meta-viewport…" que aparecia na página e cursos "a confirmar".
+- Trajetória: datas da seção 2 (meutudo desde ago/2021, cargo atual Analista de Marketing (atua também em inbound); Tumb dez/2023–set/2024 em paralelo; Vector; Contax), remover o texto técnico "meta-viewport…" que aparecia na página e cursos "a confirmar".
 - Case WhatsApp: período "em menos de um ano"; frase da sexta-feira completa e com a ressalva de correlação; trocar os rótulos SEG/QUA/SEX do funil por nomes de etapas.
 - E-mail ceciliabezerra01@gmail.com em todo lugar; botão de currículo único ("Baixar currículo"); tirar o link do currículo antigo até o novo ficar pronto.
 
@@ -67,7 +67,7 @@ Ela sabe por que alguém cancela, onde o cadastro trava e o que faz voltar.
 
 | Fato | Fonte |
 |---|---|
-| meutudo (fintech de crédito): Customer Success ago/2021–ago/2022; Redatora SEO set/2022–jul/2025; **Analista de Inbound Marketing jul/2025–atual** | LinkedIn |
+| meutudo (fintech de crédito): Customer Success ago/2021–ago/2022; Redatora SEO set/2022–jul/2025; **Analista de Marketing jul/2025–atual** (atua também em inbound; em 2026, estratégias de conteúdo para link building e press release) | LinkedIn |
 | Configura campanhas e jornadas de e-mail na **Insider**, com segmentação, testes A/B, ajuste de sequência e intervalos | LinkedIn |
 | Acompanha aberturas, cliques, CTR, descadastros e cadastros gerados | LinkedIn |
 | Testes A/B em comunicações e no blog/site (pop-ups, mensagens de saída) | LinkedIn |
@@ -114,7 +114,7 @@ Base: `https://cecilia-bezerra-portfolio.ceciliabezerra0001.chatgpt.site/assets/
 | `instagram-editorial-cover-v62.webp` | Redes sociais (Tumb) |
 | `carrosseis/01_link_building-01.webp`, `carrosseis/07_checklist_email-01.webp`, `carrosseis/10_lembranca_de_marca-01.webp` | Carrosséis |
 | `home-newsletter-horizontal-v54.webp`, `newsletter-edicao-01-v17.png` | Newsletter |
-| `curriculo-cecilia-bezerra.pdf` | **Não usar** o antigo: o currículo novo será refeito (cargo atual é Analista de Inbound, não "Redatora Sênior") |
+| `curriculo-cecilia-bezerra.pdf` | **Não usar** o antigo: o currículo novo será refeito (cargo atual é Analista de Marketing, não "Redatora Sênior") |
 
 Se algum arquivo não baixar, peça à Cecília. Nunca deixe espaço vazio sem um placeholder bonito e identificado.
 
