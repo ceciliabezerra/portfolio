@@ -1046,3 +1046,29 @@ html[data-mode="noite"] .gosto__icone { color: var(--accent); }
 .eyebrow--portal .portal-logo { width: 22px; height: 22px; }
 .imprensa__veiculos a, .eco a { display: inline-flex; align-items: center; }
 .da-lista__veiculo, .mais-pub__veiculo { display: inline-flex; align-items: center; }
+
+/* Sobre, v3: menos caixinhas. Fatos profissionais como lista aberta com divisórias;
+   lado pessoal num cartão só, com os gostos como linha de ícones (dez/2026) */
+html .home .sobre-fatos li {
+  border: 0; border-radius: 0; background: none; box-shadow: none; padding: 14px 0;
+  border-top: 1px solid var(--linha);
+}
+html .home .sobre-fatos li:first-child { border-top: 0; }
+@media (min-width: 900px) {
+  html .home .sobre-fatos { gap: 0; }
+  html .home .sobre-fatos li { border-top: 0; padding: 4px 20px; border-left: 1px solid var(--linha); }
+  html .home .sobre-fatos li:first-child { padding-left: 0; border-left: 0; }
+}
+html .home .about-personal {
+  gap: 14px; padding: 18px 20px; border: 1px solid var(--linha); border-radius: 22px; background: var(--surface);
+}
+html .home .about-personal .sobre-pessoal { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html .home .gostos { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 12px; border-top: 1px solid var(--linha); }
+html .home .gosto { min-height: 36px; padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; color: var(--soft); }
+html .home .gosto__icone { width: 28px; height: 28px; border-radius: 9px; }
+html .home .gosto__icone svg { width: 18px; height: 18px; }
+html .home .sobre-acoes .text-link {
+  padding: 0; border: 0; background: none; box-shadow: none; color: var(--brand); font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+html[data-mode="noite"] .home .sobre-acoes .text-link { color: var(--accent); }
