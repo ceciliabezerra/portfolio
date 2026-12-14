@@ -611,3 +611,31 @@ html.js .rv.rv-on {
   transition-delay: calc(var(--rv-i, 0) * 90ms);
 }
 @media (prefers-reduced-motion: reduce) { html.js .rv { opacity: 1; transform: none; transition: none; } }
+
+/* "IA no dia a dia": ciclo semanal animado em volta do Claude */
+.faco-card__arte--fluxo .ciclo { width: 100%; max-width: 380px; height: auto; max-height: 212px; overflow: visible; }
+.ciclo__raio { stroke: color-mix(in srgb, var(--brand) 18%, transparent); stroke-width: 1.5; }
+.ciclo__anel { fill: none; stroke: color-mix(in srgb, var(--brand) 45%, transparent); stroke-width: 2; stroke-dasharray: 4 7; animation: ciclo-gira 12s linear infinite; }
+.ciclo__centro { fill: var(--brand-mid); }
+.ciclo__pulso { fill: var(--brand-mid); opacity: .25; transform-origin: 160px 100px; animation: ciclo-pulsa 2s ease-out infinite; }
+.ciclo__ia { fill: #fff; font: 800 12px var(--body); }
+.ciclo__ia:first-of-type { font-size: 14px; }
+.ciclo__no rect { fill: var(--surface); stroke: var(--linha); stroke-width: 1; animation: ciclo-acende 8s infinite; animation-delay: calc(var(--d) * 1s); }
+.ciclo__no text { fill: var(--ink); font: 700 11.5px var(--body); animation: ciclo-letra 8s infinite; animation-delay: calc(var(--d) * 1s); }
+.ciclo__ponto { fill: var(--accent); }
+html[data-mode="noite"] :is(.ciclo__centro, .ciclo__pulso) { fill: var(--brand); }
+html[data-mode="noite"] .ciclo__ia { fill: var(--theme-on-button); }
+@keyframes ciclo-gira { to { stroke-dashoffset: -110; } }
+@keyframes ciclo-pulsa { from { transform: scale(1); opacity: .3; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes ciclo-acende { 0%, 18% { fill: var(--brand-mid); stroke: var(--brand-mid); } 28%, 100% { fill: var(--surface); stroke: var(--linha); } }
+@keyframes ciclo-letra { 0%, 18% { fill: #fff; } 28%, 100% { fill: var(--ink); } }
+@media (prefers-reduced-motion: reduce) {
+  .ciclo__anel, .ciclo__pulso, .ciclo__no rect, .ciclo__no text { animation: none; }
+  .ciclo__ponto { display: none; }
+}
+
+/* Ícone nos blocos de estratégia das páginas de projeto */
+.strategy > div > .icone {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 16px;
+  background: var(--surface); color: var(--brand);
+}
