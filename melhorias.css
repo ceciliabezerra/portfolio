@@ -579,3 +579,35 @@ html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { 
 @media (prefers-reduced-motion: reduce) {
   html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { transform: none; }
 }
+
+/* =========================================================
+   MENOS TEXTO, MAIS IMAGEM (dez/2026, retorno da Cecília)
+   ========================================================= */
+/* Sobre mim: três fatos com ícone no lugar dos parágrafos */
+.sobre-fatos { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sobre-fatos li {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border: 1px solid var(--linha); border-radius: 20px; background: var(--surface);
+  color: var(--soft); font-size: .9688rem; line-height: 1.45; text-align: left;
+}
+.sobre-fatos strong { display: block; color: var(--ink); font-size: 1.0625rem; }
+.sobre-fatos__icone {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--tint); color: var(--brand);
+}
+html .home .sobre-pessoal { display: flex; align-items: center; gap: 14px; margin: 0; text-align: left; }
+html .home .about-personal { margin-top: 24px; }
+@media (min-width: 900px) { .sobre-fatos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sobre-fatos li { flex-direction: column; align-items: flex-start; } }
+
+/* Imprensa: ícone de jornal */
+html .home .imprensa h2 { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.imprensa__icone { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tint); color: var(--brand); }
+
+/* Animação ao rolar: aparece de baixo, um item depois do outro */
+html.js .rv { opacity: 0; transform: translateY(24px); }
+html.js .rv.rv-on {
+  opacity: 1; transform: none;
+  transition: opacity .7s var(--suave), transform .7s var(--suave);
+  transition-delay: calc(var(--rv-i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) { html.js .rv { opacity: 1; transform: none; transition: none; } }

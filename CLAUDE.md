@@ -80,7 +80,7 @@ Ela sabe por que alguém cancela, onde o cadastro trava e o que faz voltar.
 | Releases que viraram matéria: VEJA, Extra, Mobilidade Sampa, Amazônia Press, Economia S/A, Portal !YOBA (links na seção 7) | portfólio antigo |
 | Link building: A Crítica, Jornal Contábil, Midiamax, HPG | portfólio antigo |
 | Vector: backoffice (ago/2017–abr/2021) e vendas (jun/2016–jul/2017); Contax: agente de retenção (jan/2015–mar/2016) | LinkedIn |
-| Tumb: empresa de gestão de redes sociais cofundada (trabalho majoritariamente manual, com pouco uso de IA), dez/2023–set/2024, em paralelo (Tia Cuca Sobremesas, Aurora Bianca Estética) | currículo |
+| tumb. (escrita assim, minúscula e com ponto final): empresa de gestão de redes sociais cofundada (trabalho majoritariamente manual, com pouco uso de IA), dez/2023–set/2024, em paralelo (Tia Cuca Sobremesas, Aurora Bianca Estética) | currículo |
 | Autoral: newsletter "Entre dados e decisões" no LinkedIn; 12 carrosséis no LinkedIn | portfólio antigo |
 | Formação: Tecnóloga em Marketing, UNIASSELVI (abr/2024–abr/2026) | LinkedIn |
 | Fortaleza/CE · inglês intermediário | currículo |

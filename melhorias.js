@@ -227,3 +227,54 @@
     else antigo();
   });
 })();
+
+/* Animação ao rolar e números que contam até o valor (dez/2026) */
+(function () {
+  'use strict';
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calmo || !('IntersectionObserver' in window)) return;
+
+  var grupos = [
+    '.home .faco-card', '.home .regua__etapa', '.home .imprensa__veiculos li', '.sobre-fatos li',
+    '.career .career-grid .panel', '.career .method > div',
+    '.module-content .panel', '.case .piece-media', '.web-work-card'
+  ];
+  var vistos = new IntersectionObserver(function (itens) {
+    itens.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('rv-on'); vistos.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  grupos.forEach(function (sel) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // já visível: não esconde
+      el.classList.add('rv'); el.style.setProperty('--rv-i', String(i % 4)); vistos.observe(el);
+    });
+  });
+
+  /* Números: 1.000+, 6 veículos, 7 edições, 12 carrosséis, 20 mil → 90 mil */
+  var formato = function (n, mil) { return mil ? n.toLocaleString('pt-BR') : String(n); };
+  var contar = function (el) {
+    var original = el.textContent;
+    var partes = original.split(/(\d[\d.]*)/);
+    var alvos = [];
+    partes.forEach(function (p, i) { if (/^\d[\d.]*$/.test(p)) alvos.push({ i: i, valor: Number(p.replace(/\./g, '')), mil: p.indexOf('.') > -1 }); });
+    if (!alvos.length) return;
+    el.setAttribute('aria-label', original);
+    var inicio = null, duracao = 1200;
+    var quadro = function (t) {
+      if (inicio == null) inicio = t;
+      var k = Math.min(1, (t - inicio) / duracao); k = 1 - Math.pow(1 - k, 3);
+      var copia = partes.slice();
+      alvos.forEach(function (a) { copia[a.i] = formato(Math.round(a.valor * k), a.mil); });
+      el.textContent = copia.join('');
+      if (k < 1) requestAnimationFrame(quadro); else el.textContent = original;
+    };
+    requestAnimationFrame(quadro);
+  };
+  var numeros = new IntersectionObserver(function (itens) {
+    itens.forEach(function (e) { if (e.isIntersecting) { contar(e.target); numeros.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  [].slice.call(document.querySelectorAll('.home .portfolio-proof strong, .career .destaque-num strong, .sobre-fatos strong'))
+    .forEach(function (el) { if (/\d/.test(el.textContent)) numeros.observe(el); });
+})();
