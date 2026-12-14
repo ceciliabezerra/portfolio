@@ -326,3 +326,14 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   secoes.forEach(s => obs.observe(s));
 })();
+
+/* Ferramentas: anima as telas quando o card aparece */
+(function () {
+  var cards = document.querySelectorAll('.ferr');
+  if (!cards.length) return;
+  if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('visivel'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+  }, { threshold: .3 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
