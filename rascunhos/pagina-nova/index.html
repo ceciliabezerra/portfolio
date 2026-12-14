@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR" data-modo="dia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cecília Bezerra · Analista de CRM & Lifecycle</title>
+  <meta name="description" content="Analista de CRM & Lifecycle em fintech, com IA aplicada. Jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, ativação e retenção.">
+  <meta name="theme-color" content="#fbf7f9">
+
+  <link rel="icon" href="assets/marca/monograma-cb.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/marca/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+
+  <!-- Aplica o modo Dia/Noite salvo pelo visitante antes de desenhar a página (evita piscar) -->
+  <script>
+    try {
+      var m = localStorage.getItem('modo');
+      if (m === 'dia' || m === 'noite') document.documentElement.setAttribute('data-modo', m);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="assets/img/retrato-cecilia.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div class="progresso" aria-hidden="true"><span></span></div>
+
+  <!-- ================= MENU ================= -->
+  <header class="topo">
+    <div class="topo__barra">
+      <a class="logo" href="#inicio" aria-label="Cecília Bezerra, voltar ao início">
+        <span class="logo__txt" aria-hidden="true">Cecília Be<span class="logo__l" style="--i:0">z</span><span class="logo__l" style="--i:1">e</span><span class="logo__l" style="--i:2">r</span><span class="logo__l" style="--i:3">r</span><span class="logo__l" style="--i:4">a</span><span class="logo__ponto"></span></span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Seções da página">
+        <ul class="menu__links">
+          <li><a href="#o-que-faco">O que faço</a></li>
+          <li><a href="#regua">Régua de CRM</a></li>
+          <li><a href="#case">Case</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div class="menu__acoes">
+          <button type="button" class="btn btn--suave btn--p" data-abrir-resumo>Resumo em 30 s</button>
+          <a class="btn btn--cheio btn--p" href="assets/curriculo.pdf" download>Currículo</a>
+        </div>
+      </nav>
+
+      <div class="topo__direita">
+        <div class="modo" role="group" aria-label="Modo de cor">
+          <span class="modo__ind" aria-hidden="true"></span>
+          <button type="button" class="modo__op" data-modo-btn="dia" aria-pressed="true">
+            <span aria-hidden="true">☀</span><span class="modo__txt">Dia</span>
+          </button>
+          <button type="button" class="modo__op" data-modo-btn="noite" aria-pressed="false">
+            <span aria-hidden="true">☾</span><span class="modo__txt">Noite</span>
+          </button>
+        </div>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================= PRIMEIRA DOBRA ================= -->
+    <section class="dobra" id="inicio" aria-labelledby="titulo">
+      <div class="dobra__brilho" aria-hidden="true"></div>
+
+      <div class="dobra__texto">
+        <p class="selo entra" style="--atraso:0s"><span class="selo__ponto" aria-hidden="true"></span>Aberta a vagas de CRM &amp; Lifecycle</p>
+
+        <h1 class="titulo entra" id="titulo" style="--atraso:0s">
+          <span class="sr">A mensagem certa, para a pessoa certa, na hora certa, pelo canal certo.</span>
+          <span aria-hidden="true">A mensagem certa,</span>
+          <span class="giro" aria-hidden="true">
+            <span class="giro__item ativo">para a pessoa certa.</span>
+            <span class="giro__item">na hora certa.</span>
+            <span class="giro__item">pelo canal certo.</span>
+          </span>
+        </h1>
+
+        <p class="subtitulo entra" style="--atraso:.2s">Sou a Cecília, analista de CRM. Desenho jornadas de e-mail, push e WhatsApp que transformam atenção em cadastro, com dados, teste e IA. Cinco anos em fintech.</p>
+
+        <div class="dobra__botoes entra" style="--atraso:.3s">
+          <a class="btn btn--escuro" href="#regua">Testar uma régua</a>
+          <a class="btn btn--linha" href="#case">Ver o case</a>
+          <a class="link-discreto" href="https://www.linkedin.com/in/cecilia-bezerra-marketing/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="dobra__foto entra" style="--atraso:.15s">
+        <div class="foto">
+          <div class="foto__orbita" aria-hidden="true">
+            <span class="anel anel--1"></span>
+            <span class="anel anel--2"></span>
+          </div>
+          <div class="foto__arco" aria-hidden="true"></div>
+          <img class="foto__img" src="assets/img/retrato-cecilia.webp" width="860" height="860"
+               alt="Retrato em preto e branco de Cecília Bezerra, sorrindo, no seu espaço de trabalho"
+               fetchpriority="high">
+
+          <!-- Cartão do canal de WhatsApp: "pessoas chegando" -->
+          <div class="canal" data-canal>
+            <p class="sr">Canal de WhatsApp: de 20 mil para 90 mil seguidores orgânicos em menos de um ano.</p>
+            <div aria-hidden="true">
+              <p class="canal__rotulo">Canal de WhatsApp</p>
+              <div class="canal__pessoas">
+                <span class="pessoa" style="--i:0"></span><span class="pessoa" style="--i:1"></span><span class="pessoa" style="--i:2"></span><span class="pessoa" style="--i:3"></span><span class="pessoa" style="--i:4"></span><span class="pessoa" style="--i:5"></span><span class="pessoa" style="--i:6"></span>
+                <span class="canal__mais">+</span>
+              </div>
+              <p class="canal__num"><span class="canal__de">20 mil</span> <span class="canal__seta">→</span> <strong><span data-contador>90</span> mil</strong><span class="canal__ponto"></span></p>
+              <p class="canal__legenda">seguidores orgânicos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RESUMO EM 30 S ================= -->
+  <div class="resumo" id="resumo" hidden>
+    <div class="resumo__fundo" data-fechar-resumo></div>
+    <aside class="resumo__painel" role="dialog" aria-modal="true" aria-labelledby="resumo-titulo" tabindex="-1">
+      <div class="resumo__topo">
+        <p class="rotulo">Resumo em 30 segundos</p>
+        <button type="button" class="resumo__fechar" data-fechar-resumo aria-label="Fechar resumo">×</button>
+      </div>
+      <h2 class="resumo__titulo" id="resumo-titulo">Analista de CRM &amp; Lifecycle, pronta para pleno</h2>
+      <ul class="resumo__lista">
+        <li><strong>5 anos em fintech</strong>, de Customer Success a CRM</li>
+        <li><strong>Insider</strong>: jornadas de e-mail, segmentação e teste A/B</li>
+        <li><strong>WhatsApp</strong>: de 20 mil para 90 mil seguidores em menos de 1 ano</li>
+        <li><strong>IA aplicada</strong>: skill no Claude para planejar e analisar</li>
+        <li>Fortaleza · presencial ou remoto · CLT</li>
+      </ul>
+      <div class="resumo__acoes">
+        <button type="button" class="btn btn--cheio" data-copiar="ceciliabezerra01@gmail.com">Copiar e-mail</button>
+        <a class="btn btn--linha" href="assets/curriculo.pdf" download>Baixar currículo (PDF)</a>
+      </div>
+      <p class="resumo__aviso" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

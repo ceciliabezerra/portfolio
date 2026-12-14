@@ -1,0 +1,1074 @@
+/* =========================================================
+   MELHORIAS (dez/2026) sobre a base do site antigo
+   Carregado por último. Tudo o que muda o visual da base está aqui,
+   separado por item, para dar para comparar e desfazer.
+   Cores: sempre pelas variáveis da paleta (paletas.css).
+   ========================================================= */
+
+/* ---------- Atalhos de cor (nomes do briefing → variáveis da base) ---------- */
+:root {
+  --bg: var(--theme-page); --surface: var(--theme-panel); --ink: var(--theme-text); --soft: var(--theme-muted);
+  --linha: var(--theme-border); --tint: var(--theme-soft); --brand: var(--theme-link); --brand2: var(--brand-deep);
+  --accent: var(--brand-action); --onbrand: var(--theme-on-button);
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --suave: cubic-bezier(.2, .7, .2, 1);
+  --absorve: cubic-bezier(.65, 0, .35, 1);
+  --sombra-suave: 0 24px 56px -28px color-mix(in srgb, var(--brand2) 45%, transparent);
+}
+
+/* ---------- Tipografia: uma família só, sem serifa ---------- */
+html body, html body :is(button, input, select, textarea) { font-family: var(--body); }
+html body :is(h1, h2, h3) { letter-spacing: -.035em; }
+html .home h1 em, html .home h2 em { font-style: normal; font-weight: 800; color: var(--brand); }
+html .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Barra de progresso ---------- */
+.progresso { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
+.progresso span { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* =========================================================
+   MENU
+   ========================================================= */
+html .top.wrap {
+  gap: 8px; min-height: 64px; padding: 8px 8px 8px 24px;
+  transition: min-height .35s var(--suave), padding .35s var(--suave), box-shadow .35s, top .35s var(--suave);
+}
+html .top.wrap.encolhido {
+  top: 8px; min-height: 56px; padding-block: 4px;
+  box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--brand2) 55%, transparent);
+}
+html .top.wrap > .logo { order: 0; }
+html .top.wrap > .nav-principal { order: 1; margin-inline-start: auto; }
+html .top.wrap > .resumo-btn { order: 2; }
+html .top.wrap > .mode-choice { order: 3; margin-inline-start: 0; }
+html .top.wrap > .mobile-menu { order: 4; }
+
+/* Logo animado "Cecília Bezerra" → "Cecília Be." (animação Absorver) */
+html .top .logo {
+  display: inline-flex; align-items: center; gap: 0; min-height: 44px; flex: none;
+  color: var(--ink); text-decoration: none;
+}
+.logo__txt { font-weight: 800; font-size: 1.25rem; letter-spacing: -.045em; line-height: 1.1; white-space: nowrap; }
+.logo__l {
+  display: inline-block; overflow: hidden; vertical-align: bottom; max-width: .66em;
+  /* ao voltar ao topo, as letras reabrem da esquerda para a direita */
+  transition: max-width .42s var(--absorve) calc(var(--i) * .06s), opacity .42s var(--absorve) calc(var(--i) * .06s);
+}
+.logo__ponto {
+  display: inline-block; width: .3em; height: .3em; margin-left: .04em; border-radius: 50%;
+  background: var(--accent); transform: scale(0); transition: transform .35s var(--absorve);
+}
+/* estado "Be.": o ponto surge e z-e-r-r-a se recolhem da direita para a esquerda */
+.logo.be .logo__l { max-width: 0; opacity: 0; transition-delay: calc(var(--inicio, 1.3s) + (4 - var(--i)) * .12s); }
+.logo.be .logo__ponto { transform: scale(1); transition-delay: var(--ponto, .7s); }
+
+/* Links das seções (computador) */
+.nav-principal { display: flex; gap: 4px; }
+html .top .nav-principal a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px;
+  font-size: .9375rem; font-weight: 600; color: var(--soft); text-decoration: none; transition: color .2s, background-color .2s;
+}
+html .top .nav-principal a:hover { color: var(--ink); background: var(--tint); }
+
+/* Botão "Resumo em 30 s" */
+.resumo-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 999px; background: var(--tint); color: var(--brand);
+  font: 700 .875rem/1 var(--body); white-space: nowrap; cursor: pointer;
+  transition: transform .35s var(--suave), box-shadow .35s var(--suave);
+}
+.resumo-btn:hover { transform: translateY(-2px); box-shadow: var(--sombra-suave); }
+.resumo-btn--menu { width: 100%; min-height: 48px; margin-top: 8px; }
+
+/* Seletor Dia/Noite: um controle só, com indicador que desliza */
+html .top .mode-choice {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 3px;
+  border: 1px solid var(--linha); background: var(--surface);
+}
+html .top .mode-choice::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 999px; background: var(--brand2);
+  transition: transform .4s var(--suave), background-color .3s;
+}
+html[data-mode="noite"] .top .mode-choice::before { transform: translateX(100%); background: var(--brand); }
+html .top .mode-choice button {
+  position: relative; z-index: 1; min-height: 38px; padding: 0 12px; gap: 6px;
+  background: none !important; color: var(--soft); font-weight: 700; font-size: .8125rem; transition: color .3s;
+}
+html .top .mode-choice button[aria-pressed="true"] { color: #fff; }
+html[data-mode="noite"] .top .mode-choice button[aria-pressed="true"] { color: var(--onbrand); }
+
+/* Menu compacto ☰: só em tablet e celular */
+html .top.wrap > .mobile-menu { display: none; }
+@media (max-width: 1080px) {
+  html .top.wrap > .nav-principal { display: none; }
+  html .top.wrap > .mobile-menu { display: block; }
+  html .top.wrap > .resumo-btn { margin-inline-start: auto; }
+}
+@media (max-width: 640px) {
+  html .top.wrap { padding: 6px 6px 6px 16px; gap: 6px; }
+  html .top.wrap > .resumo-btn { display: none; }
+  html .top.wrap > .mode-choice { margin-inline-start: auto; }
+  html .top .mode-choice .mode-label { display: none; }
+  html .top .mode-choice button { padding: 0 9px; min-width: 44px; min-height: 44px; }
+  .logo__txt { font-size: 1.125rem; }
+}
+@media (min-width: 641px) { .resumo-btn--menu { display: none; } }
+
+/* =========================================================
+   PRIMEIRA DOBRA
+   ========================================================= */
+html .home .hero-final .hero-layout {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 120px);
+  min-height: min(calc(100svh - 120px), 720px);
+  align-items: center;
+}
+html .home .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+
+/* Sobretítulo: competências, discreto (substitui o selo "Aberta a vagas") */
+.sobretitulo { margin: 0; font-size: .8125rem; font-weight: 700; letter-spacing: .14em; color: var(--brand); }
+
+/* Título com a expressão que alterna */
+html .home .hero-copy { container-type: inline-size; }
+html .home .hero-final h1 {
+  max-width: none; margin: 0; width: 100%;
+  /* o tamanho acompanha a largura da coluna: a expressão mais longa sempre cabe numa linha */
+  font-size: clamp(2.25rem, 10.6cqi, 4.125rem); font-weight: 800; line-height: 1.06; letter-spacing: -.035em;
+  color: var(--ink);
+}
+html .home .hero-final h1 .pt { margin-left: -.07em; }
+.giro__item { white-space: nowrap; }
+.giro { display: grid; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; color: var(--brand); }
+.giro__item { grid-area: 1 / 1; transform: translateY(105%); opacity: 0; transition: transform .5s var(--suave), opacity .5s var(--suave); }
+.giro__item.ativo { transform: none; opacity: 1; }
+.giro__item.saindo { transform: translateY(-105%); opacity: 0; }
+
+html .home .hero-final .intro {
+  max-width: 44ch; margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; color: var(--soft);
+}
+
+/* Botões */
+html .home .hero-final .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 0; }
+html .home .hero-final .hero-actions .button {
+  min-height: 52px; margin: 0; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent;
+  font-size: 1rem; font-weight: 700; box-shadow: none;
+  transition: transform .35s var(--suave), box-shadow .35s var(--suave), border-color .3s;
+}
+html .home .hero-final .hero-actions .button:not(.secondary-action) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+html .home .hero-final .hero-actions .button.secondary-action { background: transparent !important; color: var(--ink) !important; border-color: var(--linha) !important; font-weight: 600; }
+html .home .hero-final .hero-actions .button:hover { transform: translateY(-2px); box-shadow: var(--sombra-suave); }
+html .home .hero-final .hero-actions .button.secondary-action:hover { border-color: var(--brand) !important; }
+html .home .hero-final .hero-linkedin {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 8px;
+  color: var(--soft); font-size: .9375rem; font-weight: 600; text-decoration: none;
+}
+html .home .hero-final .hero-linkedin:hover { color: var(--brand); }
+
+/* ---------- Foto em arco com anéis de vidro (refinados) ---------- */
+html .home .hero-final .portrait {
+  position: relative; width: 100%; max-width: 440px; justify-self: center; padding: 0; margin: 0;
+  aspect-ratio: 1 / 1.08; isolation: isolate;
+}
+/* brilho suave que se funde ao fundo */
+html .home .hero-final .portrait-frame::after { display: none; }
+.portrait-arco {
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: 50% 50% 32% 32% / 40% 40% 24% 24%;
+  background: linear-gradient(170deg, var(--brand-mid), var(--brand2));
+  transform: translate(12px, 12px); opacity: .85;
+  box-shadow: 0 40px 80px -40px var(--brand2);
+}
+html .home .hero-final .portrait-frame {
+  position: relative; z-index: 1; height: 100%; aspect-ratio: auto;
+  border-radius: 50% 50% 32% 32% / 40% 40% 24% 24%; border: 0; background: var(--tint);
+  box-shadow: 0 32px 64px -32px color-mix(in srgb, var(--brand2) 60%, transparent);
+}
+html .home .hero-final .portrait-frame img { object-position: 50% 28%; filter: grayscale(1); }
+/* os dois anéis da base passam a girar devagar (26 s por volta) */
+html .home .hero-final .portrait::before {
+  inset: -7% -10% -5%; z-index: -1; opacity: .55;
+  border-radius: 46%;
+  animation: orbita-a 26s linear infinite;
+}
+html .home .hero-final .portrait::after {
+  inset: -12% -4% -10%; z-index: -1; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 26%, transparent);
+  animation: orbita-b 26s linear infinite;
+}
+@keyframes orbita-a { from { transform: rotate(-15deg); } to { transform: rotate(345deg); } }
+@keyframes orbita-b { from { transform: rotate(32deg) scaleX(.92); } to { transform: rotate(392deg) scaleX(.92); } }
+html .home .hero::before {
+  inset: -10% -20% 10% 40%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 90%, transparent), transparent);
+}
+
+/* ---------- Cartão do canal no case do WhatsApp: "pessoas chegando" (20 mil → 90 mil) ----------
+   Fica na seção do case (não mais sobre a foto). Roda ao aparecer na tela e ao passar o mouse. */
+.canal {
+  display: inline-block; width: min(100%, 400px); margin: 16px 0 24px; padding: 24px 24px 20px; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--linha); box-shadow: var(--sombra-suave);
+}
+html .home .canal p { margin: 0; }
+.canal__rotulo { font-size: .8125rem; font-weight: 700; color: var(--soft); }
+.canal__pessoas { display: flex; align-items: center; height: 44px; margin: 12px 0; }
+.pessoa {
+  position: relative; flex: none; width: 40px; height: 40px; margin-left: -10px; border-radius: 50%;
+  border: 2px solid var(--surface); overflow: hidden;
+  background: color-mix(in srgb, var(--brand-mid) calc(30% + var(--i) * 10%), var(--tint));
+}
+.pessoa:first-child { margin-left: 0; }
+.pessoa:nth-child(3n) { background: color-mix(in srgb, var(--accent) 60%, var(--tint)); }
+.pessoa::before, .pessoa::after { content: ""; position: absolute; left: 50%; border-radius: 50%; background: color-mix(in srgb, #fff 78%, transparent); transform: translateX(-50%); }
+.pessoa::before { top: 7px; width: 13px; height: 13px; }
+.pessoa::after { top: 23px; width: 26px; height: 20px; }
+.canal__mais {
+  display: grid; place-items: center; width: 40px; height: 40px; margin-left: 6px; border-radius: 50%;
+  background: var(--tint); color: var(--brand); font-weight: 800; font-size: 1.125rem;
+}
+.canal__num { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.canal__de { color: var(--soft); font-weight: 700; }
+.canal__seta { color: var(--brand); }
+.canal__ponto { display: inline-block; width: .3em; height: .3em; margin-left: .06em; border-radius: 50%; background: var(--accent); }
+.canal__legenda { margin-top: 4px; font-size: .875rem; color: var(--soft); }
+/* cada pessoa chega da direita, o número sobe, o ponto pinga no fim */
+.canal.tocando .pessoa { animation: chega .5s var(--suave) both; animation-delay: calc(var(--i) * .19s); }
+.canal.tocando .canal__mais { animation: chega .5s var(--suave) 1.33s both; }
+.canal.tocando .canal__ponto { animation: pinga .6s var(--suave) 1.6s both; }
+@keyframes chega { from { transform: translateX(40px) scale(.4); opacity: 0; } }
+@keyframes pinga { 0% { transform: scale(0); } 60% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+/* ---------- Entrada em sequência: título → foto → botões ---------- */
+html.js .home .entra { opacity: 0; transform: translateY(22px); }
+html.js.pronto .home .entra {
+  opacity: 1; transform: none;
+  transition: opacity .8s var(--suave) var(--atraso, 0s), transform .8s var(--suave) var(--atraso, 0s);
+}
+/* a base animava a cópia da primeira dobra; a entrada agora é esta */
+html .home .hero-copy > * { animation: none; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1080px) {
+  html .home .hero-final .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); min-height: 0; gap: 56px; }
+  }
+
+/* ---------- Celular: uma coluna, foto acima do título ---------- */
+@media (max-width: 720px) {
+  html .home .hero-final .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 32px 72px; }
+  html .home .hero-final .hero-layout { padding-top: 24px; gap: 48px; }
+  html .home .hero-final .portrait { order: -1; width: min(66%, 260px); justify-self: center; }
+  .canal { padding: 20px 20px 16px; }
+  .canal__pessoas { height: 36px; margin: 8px 0; }
+  .pessoa, .canal__mais { width: 34px; height: 34px; }
+  .pessoa::before { top: 6px; width: 11px; height: 11px; }
+  .pessoa::after { top: 19px; width: 22px; height: 17px; }
+  html .home .hero-copy { gap: 20px; }
+  html .home .hero-final .hero-actions { width: 100%; }
+  html .home .hero-final .hero-actions .button { flex: 1 1 auto; justify-content: center; }
+}
+
+/* =========================================================
+   VIDRO (estilo iOS): só onde há algo atrás para o vidro mostrar
+   ========================================================= */
+:root {
+  --vidro: color-mix(in srgb, var(--surface) 66%, transparent);
+  --vidro-borda: color-mix(in srgb, #fff 70%, transparent);
+  --vidro-brilho: inset 0 1px 0 color-mix(in srgb, #fff 75%, transparent);
+}
+html[data-mode="noite"] { --vidro: color-mix(in srgb, var(--surface) 58%, transparent); --vidro-borda: rgb(255 255 255 / .1); --vidro-brilho: inset 0 1px 0 rgb(255 255 255 / .08); }
+html :is(.top, .top .mobile-menu > nav, .back-to-top, .mode-choice) {
+  background: var(--vidro) !important; border-color: var(--vidro-borda) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--vidro-brilho), 0 16px 40px -28px color-mix(in srgb, var(--brand2) 60%, transparent);
+}
+html .home .hero-final .hero-actions .button.secondary-action {
+  background: var(--vidro) !important; border-color: var(--vidro-borda) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--vidro-brilho);
+}
+.resumo__fundo { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgb(20 10 18 / .32) !important; }
+.resumo__painel {
+  background: color-mix(in srgb, var(--surface) 86%, transparent) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+  border-left: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho);
+}
+
+/* =========================================================
+   O QUE EU FAÇO · 3 cartões com ilustração de tela
+   ========================================================= */
+html .home .faco { padding-block: clamp(56px, 8vw, 104px) 0; }
+.faco__cabeca { max-width: 40rem; margin-bottom: 32px; }
+html .home .faco h2, html .home .producoes-heading h2 {
+  margin: 0; font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.035em; color: var(--ink);
+}
+.faco__cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.faco-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 24px;
+  border: 1px solid var(--linha); background: var(--surface);
+  transition: transform .35s var(--suave), box-shadow .35s var(--suave);
+}
+.faco-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-suave); }
+.faco-card__arte {
+  position: relative; height: 232px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--brand-mid) 22%, var(--tint)), var(--tint));
+}
+.faco-card__texto { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+html .home .faco-card h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink); }
+html .home .faco-card p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--soft); }
+/* celular com post de WhatsApp (peça real) */
+.celular { align-self: end; width: 168px; height: 204px; padding: 12px 10px 0; border-radius: 26px 26px 0 0; background: #0b141a; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 20px 40px -20px #000a; }
+.celular__topo { width: 40%; height: 6px; margin: 0 auto; border-radius: 4px; background: #ffffff33; }
+.celular__post { padding: 6px; border-radius: 10px; background: #1f2c34; }
+.celular__post img { width: 100%; height: 84px; object-fit: cover; border-radius: 7px; }
+.celular__post span { display: block; margin-top: 6px; font-size: 9px; line-height: 1.35; color: #e9edef; }
+.celular__resposta { align-self: flex-end; padding: 5px 9px; border-radius: 10px; background: #005c4b; font-size: 9px; color: #e9edef; }
+/* e-mail "Falta só 1 passo" */
+.email { width: 228px; border-radius: 14px; background: #fff; box-shadow: 0 16px 32px -16px #0005; overflow: hidden; color: #222; }
+.email__topo { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 10px; color: #555; }
+.email__topo b { color: #222; }
+.email__corpo { display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.email__corpo i { display: block; height: 7px; width: 85%; border-radius: 4px; background: #e8e8e8; }
+.email__corpo i.curta { width: 55%; }
+.email__botao { align-self: flex-start; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: #6b2e56; color: #fff; font-size: 10px; font-weight: 700; }
+/* fluxo da skill no Claude */
+.fluxo { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 280px; padding: 16px; }
+.fluxo span { padding: 8px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; box-shadow: 0 6px 16px -10px #0004; }
+.fluxo .fluxo__ia { background: var(--brand-mid); color: #fff; }
+html[data-mode="noite"] .fluxo .fluxo__ia { background: var(--brand); color: var(--theme-on-button); }
+@media (max-width: 1080px) {
+  .faco__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faco-card:last-child { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .faco__cartoes { grid-template-columns: minmax(0, 1fr); }
+  .faco-card:last-child { grid-column: auto; }
+}
+
+/* =========================================================
+   PRODUÇÕES DE CONTEÚDO (cartões da base, com o resultado de cada uma)
+   ========================================================= */
+html .home .producoes-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 32px; }
+html .home .producoes-heading .eyebrow { color: var(--brand); }
+html .home .producoes-heading > p { max-width: 36ch; margin: 0; color: var(--soft); }
+/* número ímpar de cartões: o último ocupa a linha toda, com imagem ao lado do texto */
+@media (min-width: 761px) {
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch;
+  }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-media { height: 100%; aspect-ratio: auto; }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-media img { width: 100%; height: 100%; object-fit: cover; }
+  html .home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-copy { justify-content: center; padding: clamp(24px, 4vw, 48px); }
+}
+
+/* =========================================================
+   RELEASES QUE VIRARAM MATÉRIA (nomes em texto, sem logos)
+   ========================================================= */
+html .home .imprensa { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: clamp(48px, 7vw, 88px); text-align: center; }
+html .home .imprensa h2 { margin: 0; font-size: .9375rem; font-weight: 700; letter-spacing: 0; color: var(--soft); }
+.imprensa__veiculos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(20px, 4vw, 44px); margin: 0; padding: 0; list-style: none; }
+html .home .imprensa__veiculos a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none;
+  font-size: clamp(1.125rem, 2.2vw, 1.625rem); font-weight: 800; letter-spacing: -.02em; transition: color .2s;
+}
+html .home .imprensa__veiculos a:hover { color: var(--brand); }
+
+/* Sobre: a frase do diferencial abre a seção */
+html .home .about-destaque { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; font-weight: 600; color: var(--ink); }
+
+/* =========================================================
+   RÉGUA DE CRM (exemplo ilustrativo) · substitui os 7 laboratórios
+   ========================================================= */
+html .home .regua {
+  display: flex; flex-direction: column; gap: 32px;
+  margin-block: clamp(48px, 7vw, 96px); padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px);
+  border-radius: 32px; background: var(--tint);
+}
+.regua__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.regua__titulo { max-width: 34rem; }
+html .home .regua h2 { margin: 0; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; color: var(--ink); }
+.regua__controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.regua__momentos { display: flex; flex-wrap: wrap; gap: 8px; }
+.regua__momentos button, .regua__play {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 700 .875rem/1 var(--body); transition: background-color .3s, color .3s, transform .35s var(--suave);
+}
+.regua__momentos button { border: 1.5px solid var(--brand); background: var(--surface); color: var(--brand); }
+.regua__momentos button[aria-pressed="true"] { background: var(--brand); color: var(--onbrand); }
+html[data-mode="noite"] .regua__momentos button[aria-pressed="true"] { color: var(--theme-on-button); }
+.regua__play { border: 0; background: var(--ink); color: var(--bg); }
+.regua__play:hover, .regua__momentos button:hover { transform: translateY(-2px); }
+.regua__etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: etapa; }
+.regua__etapa {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px;
+  border-radius: 20px; border: 1px solid var(--linha); background: var(--surface); color: var(--ink);
+  transition: transform .45s var(--suave), background-color .45s, color .45s, opacity .45s, box-shadow .45s;
+}
+/* linha que liga as etapas */
+.regua__etapa:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -13px; width: 14px; height: 2px; background: var(--linha);
+}
+.regua__quando { font-size: .8125rem; font-weight: 700; color: var(--brand); }
+.regua__etapa strong { font-size: 1.0625rem; line-height: 1.3; }
+.regua__porque { font-size: .875rem; color: var(--soft); }
+.regua__etapa.ativa {
+  transform: translateY(-6px); background: var(--brand-mid); border-color: var(--brand-mid); color: #fff;
+  box-shadow: 0 20px 40px -20px var(--brand2);
+}
+html[data-mode="noite"] .regua__etapa.ativa { background: var(--brand); color: var(--theme-on-button); }
+.regua__etapa.ativa :is(.regua__quando, .regua__porque) { color: inherit; opacity: .9; }
+.regua__etapa.futura { opacity: .45; }
+.regua__rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+html .home .regua__rodape p { margin: 0; font-size: .875rem; color: var(--soft); }
+.regua__metrica strong { color: var(--ink); }
+.regua__aviso { font-style: normal; }
+@media (max-width: 1080px) {
+  .regua__etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regua__etapa::after { display: none; }
+}
+@media (max-width: 560px) {
+  .regua__etapas { grid-template-columns: minmax(0, 1fr); }
+  .regua__controles, .regua__momentos { width: 100%; }
+  .regua__momentos button { flex: 1 1 auto; }
+  .regua__play { width: 100%; min-height: 48px; }
+}
+
+/* =========================================================
+   RESUMO EM 30 S (painel lateral)
+   ========================================================= */
+.resumo { position: fixed; inset: 0; z-index: 80; }
+.resumo[hidden] { display: none !important; }
+.resumo__fundo { position: absolute; inset: 0; background: rgb(0 0 0 / .4); opacity: 0; transition: opacity .3s; }
+.resumo__painel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px; padding: 32px;
+  background: var(--surface); color: var(--ink); outline: none; font-family: var(--body);
+  transform: translateX(100%); transition: transform .45s var(--suave);
+}
+.resumo.aberto .resumo__fundo { opacity: 1; }
+.resumo.aberto .resumo__painel { transform: none; }
+.resumo__topo { display: flex; justify-content: space-between; align-items: center; }
+.resumo__rotulo { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--brand); }
+.resumo__fechar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: none; color: var(--ink); font-size: 1.375rem; cursor: pointer; }
+.resumo__painel h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.03em; }
+.resumo__lista { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; color: var(--soft); }
+.resumo__lista strong { color: var(--ink); }
+.resumo__acoes { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.resumo__copiar, .resumo__link {
+  display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 52px; border-radius: 16px;
+  font: 700 1rem/1 var(--body); text-decoration: none; cursor: pointer;
+}
+.resumo__copiar { border: 0; background: var(--brand-mid); color: var(--onbrand); }
+html[data-mode="noite"] .resumo__copiar { background: var(--brand); }
+.resumo__link { border: 1.5px solid var(--linha); color: var(--ink); font-weight: 600; }
+.resumo__email { margin: 0; text-align: center; font-size: .875rem; color: var(--soft); }
+/* o botão já mostra "E-mail copiado ✓"; o aviso fica só para leitores de tela */
+.resumo__aviso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* =========================================================
+   Movimento reduzido: tudo parado, conteúdo final visível
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html .home *, html .home *::before, html .home *::after { animation: none !important; transition: none !important; }
+  html.js .home .entra { opacity: 1; transform: none; }
+}
+
+/* Páginas internas (sem o botão Resumo): no tablet e celular o seletor vai para a direita */
+@media (max-width: 1080px) {
+  html .top.wrap:not(:has(> .resumo-btn)) > .mode-choice { margin-inline-start: auto; }
+}
+
+/* Títulos: o espaçamento negativo da base foi calibrado para a Inter e espreme a Plus Jakarta Sans */
+html body :is(h1, h2, h3):not(.logo__txt) { letter-spacing: -.035em !important; }
+
+/* =========================================================
+   FASE 2 (parte 2) · botões, selos, rótulos, arte, degradê e toque
+   ========================================================= */
+
+/* Botão do case: pílula escura, igual ao botão principal da primeira dobra */
+html .home .case-feature .button {
+  min-height: 52px; margin-top: 24px; padding: 0 26px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg);
+  font-size: 1rem; font-weight: 700; box-shadow: none;
+  transition: transform .35s var(--suave), box-shadow .35s var(--suave);
+}
+html .home .case-feature .button:hover { transform: translateY(-2px); box-shadow: var(--sombra-suave); background: var(--ink); color: var(--bg); }
+
+/* Chamadas dos cartões de conteúdo: pílula de contorno fino, texto na cor de destaque */
+html .home .project-card .card-copy > strong {
+  min-height: 44px; margin-top: auto; padding: 0 20px; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent);
+  background: transparent; color: var(--brand); box-shadow: none;
+  font-size: .9375rem; font-weight: 700; text-decoration: none;
+  transition: border-color .25s, background-color .25s;
+}
+html .home .project-card:is(:hover, :focus-visible) .card-copy > strong {
+  border-color: var(--brand); background: var(--tint); color: var(--brand);
+}
+html .home .project-card .card-copy > p + strong,
+html .home .project-card .card-copy > strong:last-child { margin-top: auto; }
+html .home .project-card .card-copy > p:last-of-type { margin-bottom: 20px; }
+
+/* Selos de resultado mais leves: só o número na cor de destaque, sem pílula */
+html .home .project-card .card-copy .portfolio-proof strong {
+  display: inline; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; color: var(--brand);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+}
+html .home .portfolio-proof { color: var(--soft); }
+
+/* Sobre mim: sem a linha de corte; o fundo da seção some e fica só o degradê suave do contêiner */
+html .home .about { border-top: 0; background: transparent; box-shadow: none; }
+html .home .about-shell {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--tint) 22%, var(--tint) 78%, var(--bg) 100%);
+}
+/* "Fale comigo" e o link da trajetória não ficam grudados */
+html .home .about-personal .text-link {
+  display: flex; align-items: center; width: fit-content; min-height: 44px; margin: 16px auto 0;
+}
+
+/* Páginas internas: links soltos com área de toque de 44 px (links dentro de frases ficam como estão) */
+html :is(.career .panel, .career-timeline li) > a,
+html .module-bottom a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+html .module-bottom { gap: 4px 24px; }
+
+/* Trajetória: foto em círculo, ao lado do texto sem sobrepor (celular: abaixo, centralizada) */
+html .career-lead {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 260px);
+  column-gap: clamp(24px, 5vw, 64px); align-items: start; padding-right: 0; min-height: 0;
+}
+html .career-lead > :not(.career-portrait) { grid-column: 1; }
+html .career-lead .career-portrait {
+  position: static; grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 100%; margin: 0;
+}
+html .career-lead .career-portrait img {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%;
+  border: 0; box-shadow: 0 0 0 6px var(--tint), 0 24px 48px -28px color-mix(in srgb, var(--brand2) 55%, transparent);
+}
+@media (max-width: 600px) {
+  html .career-lead { grid-template-columns: minmax(0, 1fr); }
+  html .career-lead .career-portrait { grid-column: 1; grid-row: auto; justify-self: center; width: 180px; margin-top: 24px; }
+}
+
+/* =========================================================
+   CAPAS DOS CARTÕES (dez/2026, retorno da Cecília)
+   Blog: a imagem ocupa o quadro inteiro, sem faixas nas laterais.
+   Releases: ilustração inteira no alto, texto embaixo, nada se sobrepõe.
+   ========================================================= */
+html .home .editorial-projects :is(#releases, #web) > :is(.card-media, .card-type) { aspect-ratio: 3 / 2; }
+html .home #web .author-project-media > img { object-fit: cover; object-position: 50% 50%; }
+
+html .home .release-cover {
+  container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px;
+  padding: clamp(18px, 3vw, 28px);
+}
+html .home .release-cover .press-art {
+  position: absolute; inset: 7% auto auto 8%; width: 84%; height: 56%;
+  object-fit: contain; object-position: 50% 50%; opacity: 1; transform: none;
+  transition: transform .5s var(--suave);
+}
+html .home .release-cover > span { white-space: nowrap; font-size: .75rem; letter-spacing: .14em; }
+html .home .release-cover > strong {
+  max-width: none; margin: 0; white-space: nowrap;
+  font-size: clamp(1.375rem, 7.2cqi, 2.5rem); line-height: 1.05; letter-spacing: -.04em;
+}
+html .home .release-cover > strong br { display: none; }
+html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { transform: translateY(-6px); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html .home .project-card:is(:hover, :focus-visible) .release-cover .press-art { transform: none; }
+}
+
+/* =========================================================
+   MENOS TEXTO, MAIS IMAGEM (dez/2026, retorno da Cecília)
+   ========================================================= */
+/* Sobre mim: três fatos com ícone no lugar dos parágrafos */
+.sobre-fatos { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sobre-fatos li {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border: 1px solid var(--linha); border-radius: 20px; background: var(--surface);
+  color: var(--soft); font-size: .9688rem; line-height: 1.45; text-align: left;
+}
+.sobre-fatos strong { display: block; color: var(--ink); font-size: 1.0625rem; }
+.sobre-fatos__icone {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--tint); color: var(--brand);
+}
+html .home .sobre-pessoal { display: flex; align-items: center; gap: 14px; margin: 0; text-align: left; }
+html .home .about-personal { margin-top: 24px; }
+@media (min-width: 900px) { .sobre-fatos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sobre-fatos li { flex-direction: column; align-items: flex-start; } }
+
+/* Imprensa: ícone de jornal */
+html .home .imprensa h2 { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.imprensa__icone { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tint); color: var(--brand); }
+
+/* Animação ao rolar: aparece de baixo, um item depois do outro */
+html.js .rv { opacity: 0; transform: translateY(24px); }
+html.js .rv.rv-on {
+  opacity: 1; transform: none;
+  transition: opacity .7s var(--suave), transform .7s var(--suave);
+  transition-delay: calc(var(--rv-i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) { html.js .rv { opacity: 1; transform: none; transition: none; } }
+
+/* "IA no dia a dia": ciclo semanal animado em volta do Claude */
+.faco-card__arte--fluxo .ciclo { width: 100%; max-width: 380px; height: auto; max-height: 212px; overflow: visible; }
+.ciclo__raio { stroke: color-mix(in srgb, var(--brand) 18%, transparent); stroke-width: 1.5; }
+.ciclo__anel { fill: none; stroke: color-mix(in srgb, var(--brand) 45%, transparent); stroke-width: 2; stroke-dasharray: 4 7; animation: ciclo-gira 12s linear infinite; }
+.ciclo__centro { fill: var(--brand-mid); }
+.ciclo__pulso { fill: var(--brand-mid); opacity: .25; transform-origin: 160px 100px; animation: ciclo-pulsa 2s ease-out infinite; }
+.ciclo__ia { fill: #fff; font: 800 12px var(--body); }
+.ciclo__ia:first-of-type { font-size: 14px; }
+.ciclo__no rect { fill: var(--surface); stroke: var(--linha); stroke-width: 1; animation: ciclo-acende 8s infinite; animation-delay: calc(var(--d) * 1s); }
+.ciclo__no text { fill: var(--ink); font: 700 11.5px var(--body); animation: ciclo-letra 8s infinite; animation-delay: calc(var(--d) * 1s); }
+.ciclo__ponto { fill: var(--accent); }
+html[data-mode="noite"] :is(.ciclo__centro, .ciclo__pulso) { fill: var(--brand); }
+html[data-mode="noite"] .ciclo__ia { fill: var(--theme-on-button); }
+@keyframes ciclo-gira { to { stroke-dashoffset: -110; } }
+@keyframes ciclo-pulsa { from { transform: scale(1); opacity: .3; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes ciclo-acende { 0%, 18% { fill: var(--brand-mid); stroke: var(--brand-mid); } 28%, 100% { fill: var(--surface); stroke: var(--linha); } }
+@keyframes ciclo-letra { 0%, 18% { fill: #fff; } 28%, 100% { fill: var(--ink); } }
+@media (prefers-reduced-motion: reduce) {
+  .ciclo__anel, .ciclo__pulso, .ciclo__no rect, .ciclo__no text { animation: none; }
+  .ciclo__ponto { display: none; }
+}
+
+/* Ícone nos blocos de estratégia das páginas de projeto */
+.strategy > div > .icone {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 16px;
+  background: var(--surface); color: var(--brand);
+}
+
+/* =========================================================
+   Case do WhatsApp (dez/2026): celular com o canal rolando
+   e passos da skill ilustrados e animados
+   ========================================================= */
+.wpp-celular { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+.wpp-celular figcaption { max-width: 34ch; text-align: center; font-size: .875rem; color: var(--soft); }
+.wpp-celular__corpo {
+  width: min(320px, 100%); padding: 10px; border-radius: 44px; background: var(--ink);
+  box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--brand) 60%, transparent);
+  animation: wpp-flutua 6s ease-in-out infinite;
+}
+html[data-mode="noite"] .wpp-celular__corpo { background: #000; outline: 1px solid var(--linha); }
+.wpp-celular__tela { display: flex; flex-direction: column; height: 560px; border-radius: 34px; overflow: hidden; background: #efeae2; }
+html[data-mode="noite"] .wpp-celular__tela { background: #0b141a; }
+.wpp-celular__topo { display: flex; align-items: center; gap: 10px; padding: 22px 16px 12px; background: #075e54; color: #fff; }
+.wpp-celular__topo div { display: flex; flex-direction: column; line-height: 1.25; }
+.wpp-celular__topo strong { font-size: .9375rem; }
+.wpp-celular__topo div span { font-size: .75rem; opacity: .85; }
+.wpp-celular__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #075e54; font-weight: 800; }
+.wpp-celular__feed { position: relative; flex: 1; overflow: hidden; }
+.wpp-celular__feed::after { content: ""; position: absolute; inset: auto 0 0; height: 48px; background: linear-gradient(transparent, #efeae2); pointer-events: none; }
+html[data-mode="noite"] .wpp-celular__feed::after { background: linear-gradient(transparent, #0b141a); }
+.wpp-celular__rolo { display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 0; animation: wpp-rola 36s linear infinite; }
+.wpp-celular:hover .wpp-celular__rolo { animation-play-state: paused; }
+.wpp-post { display: flex; flex-direction: column; gap: 6px; width: 88%; padding: 6px; border-radius: 4px 14px 14px 14px; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .12); }
+html[data-mode="noite"] .wpp-post { background: #202c33; }
+.wpp-post img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.wpp-post p { margin: 0 4px; font-size: .8125rem; line-height: 1.4; color: #111b21; }
+html[data-mode="noite"] .wpp-post p { color: #e9edef; }
+.wpp-post__rodape { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 2px; font-size: .6875rem; color: #667781; }
+.wpp-post__reacoes { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, #667781 14%, transparent); }
+@keyframes wpp-rola { to { transform: translateY(-100%); } }
+@keyframes wpp-flutua { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@media (max-width: 760px) { .wpp-celular__tela { height: 470px; } .wpp-celular__corpo { width: min(290px, 100%); } }
+
+/* Passos da skill: ilustração, conector e um passo aceso por vez */
+html .module-whatsapp .workflow { gap: 20px; }
+html .module-whatsapp .step {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 20px; overflow: visible;
+  border: 1.5px solid var(--linha); border-radius: 22px; background: var(--surface);
+  animation: passo-acende 8s var(--suave) infinite; animation-delay: calc(var(--i, 0) * 2s);
+}
+html .module-whatsapp .step > :not(.passo__arte) { margin-inline: 18px; }
+.passo__arte { display: grid; place-items: center; height: 112px; margin-bottom: 8px; border-radius: 20px 20px 0 0; background: var(--tint); }
+.passo__arte svg { width: 72%; max-width: 160px; height: auto; overflow: visible; }
+@media (min-width: 900px) {
+  html .module-whatsapp .step:not(:last-child)::after {
+    content: ""; position: absolute; top: 56px; right: -21px; width: 22px; border-top: 2.5px dashed var(--brand);
+    animation: fio-corre-h 1.2s linear infinite;
+  }
+}
+@keyframes passo-acende {
+  0%, 22%, 100% { border-color: var(--linha); transform: none; box-shadow: none; }
+  6%, 18% { border-color: var(--brand); transform: translateY(-6px); box-shadow: var(--sombra-suave); }
+}
+@keyframes fio-corre-h { 0% { opacity: .3; } 50% { opacity: 1; } 100% { opacity: .3; } }
+.passo__arte :is(.p-cartao, .p-folha, .p-balao) { fill: var(--surface); stroke: var(--brand); stroke-width: 2.5; }
+.passo__arte .p-cartao--a { opacity: .55; animation: cartao-entra 4s var(--suave) infinite; }
+.passo__arte .p-cartao--b { animation: cartao-entra 4s var(--suave) infinite .25s; }
+.passo__arte :is(.p-linha, .p-topo, .p-grade) { fill: none; stroke: color-mix(in srgb, var(--brand) 40%, var(--linha)); stroke-width: 4; stroke-linecap: round; }
+.passo__arte :is(.p-topo, .p-grade) { stroke-width: 2.5; }
+.passo__arte .p-elo { fill: var(--accent); }
+.passo__arte .p-elo-traco { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.passo__arte .p-dia { fill: color-mix(in srgb, var(--brand) 16%, var(--surface)); }
+.passo__arte .p-dia--sexta { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: sexta-pulsa 2.4s ease-in-out infinite; }
+.passo__arte .p-foto { fill: color-mix(in srgb, var(--brand) 18%, var(--surface)); }
+.passo__arte .p-sol { fill: var(--accent); }
+.passo__arte .p-monte { fill: var(--brand-mid); }
+.passo__arte .p-brilho { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: brilho-gira 3s ease-in-out infinite; }
+.passo__arte .p-barra { fill: color-mix(in srgb, var(--brand) 30%, var(--surface)); transform-box: fill-box; transform-origin: bottom; animation: barra-sobe 3s var(--suave) infinite; }
+.passo__arte .p-barra--forte { fill: var(--brand-mid); animation-delay: .3s; }
+html[data-mode="noite"] .passo__arte .p-monte, html[data-mode="noite"] .passo__arte .p-barra--forte { fill: var(--brand); }
+@keyframes cartao-entra { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -4px); } }
+@keyframes sexta-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes brilho-gira { 0%, 100% { transform: scale(.7) rotate(0); opacity: .6; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes barra-sobe { 0% { transform: scaleY(.2); } 40%, 100% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wpp-celular__corpo, .wpp-celular__rolo, html .module-whatsapp .step, html .module-whatsapp .step::after,
+  .passo__arte * { animation: none !important; }
+  .wpp-celular__feed { overflow-y: auto; }
+  .wpp-celular__rolo[aria-hidden="true"] { display: none; }
+}
+
+/* =========================================================
+   Página de Web/SEO (dez/2026): checagens viram uma trilha
+   ilustrada e os links "Ler no…" viram botões em pílula
+   ========================================================= */
+html .web-page .seo-checks { padding: clamp(20px, 3vw, 32px); }
+.seo-trilha { position: relative; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
+.seo-trilha::before {
+  content: ""; position: absolute; top: 52px; left: 16.6%; right: 16.6%; height: 0;
+  border-top: 2.5px dashed color-mix(in srgb, var(--brand) 45%, transparent);
+}
+.seo-trilha::after {
+  content: ""; position: absolute; top: 46px; left: 16.6%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: trilha-ponto 6s var(--suave) infinite;
+}
+.seo-trilha li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.seo-trilha__arte {
+  position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: 8px; border-radius: 50%;
+  background: var(--surface); border: 2px solid color-mix(in srgb, var(--brand) 24%, var(--linha));
+  animation: trilha-estacao 6s var(--suave) infinite; animation-delay: calc(var(--i) * 2s);
+}
+.seo-trilha__arte > svg { width: 72px; height: 72px; overflow: visible; }
+.seo-trilha li strong { font-size: 1rem; color: var(--ink); }
+.seo-trilha li > span { max-width: 26ch; font-size: .9063rem; line-height: 1.5; color: var(--soft); }
+.seo-trilha__ok {
+  position: absolute; right: -2px; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brand-mid); box-shadow: 0 0 0 3px var(--surface);
+  animation: trilha-ok 6s var(--suave) infinite; animation-delay: calc(var(--i) * 2s);
+}
+html[data-mode="noite"] .seo-trilha__ok { background: var(--brand); }
+.seo-trilha__ok svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.seo-trilha__arte :is(.t-papel) { fill: var(--surface); stroke: var(--brand); stroke-width: 2.5; }
+.seo-trilha__arte :is(.t-linha, .t-barra) { fill: none; stroke: color-mix(in srgb, var(--brand) 35%, var(--linha)); stroke-width: 3.5; stroke-linecap: round; }
+.seo-trilha__arte .t-barra { stroke-width: 2.5; }
+.seo-trilha__arte .t-marca { fill: color-mix(in srgb, var(--accent) 55%, transparent); }
+.seo-trilha__arte .t-elo { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.seo-trilha__arte .t-ponto { fill: var(--brand); }
+.seo-trilha__arte .t-botao { fill: var(--brand-mid); }
+.seo-trilha__arte .t-cursor { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; animation: trilha-clique 3s ease-in-out infinite; }
+.seo-trilha__arte .t-globo { fill: color-mix(in srgb, var(--brand) 12%, var(--surface)); stroke: var(--brand); stroke-width: 2.5; }
+.seo-trilha__arte .t-meridiano { fill: none; stroke: var(--brand); stroke-width: 2; }
+.seo-trilha__arte .t-novo { fill: var(--accent); }
+.seo-trilha__arte .t-novo-traco { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+@keyframes trilha-ponto { 0%, 8% { left: 16.6%; } 33%, 41% { left: 50%; } 66%, 100% { left: 83.4%; } }
+@keyframes trilha-estacao { 0%, 30%, 100% { transform: none; border-color: color-mix(in srgb, var(--brand) 24%, var(--linha)); } 10%, 22% { transform: scale(1.06); border-color: var(--brand); } }
+@keyframes trilha-ok { 0%, 4% { transform: scale(0); } 10%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes trilha-clique { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -2px); } }
+@media (max-width: 720px) {
+  .seo-trilha { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .seo-trilha::before { top: 52px; bottom: 52px; left: 52px; right: auto; height: auto; border-top: 0; border-left: 2.5px dashed color-mix(in srgb, var(--brand) 45%, transparent); }
+  .seo-trilha::after { display: none; }
+  .seo-trilha li { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; align-items: center; text-align: left; }
+  .seo-trilha__arte { grid-row: span 2; margin: 0; }
+  .seo-trilha li strong { align-self: end; }
+  .seo-trilha li > span { align-self: start; }
+}
+
+html .web-page .seo-examples article { display: flex; flex-direction: column; }
+html .web-page .seo-examples a.text-link {
+  display: inline-flex; align-items: center; justify-content: center; align-self: stretch; min-height: 46px; margin: 8px 0 0;
+  padding: 0 18px; border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent); border-radius: 999px;
+  background: transparent; color: var(--brand); font-size: .9375rem; font-weight: 700; text-decoration: none;
+  transition: background-color .25s, border-color .25s, color .25s, transform .3s var(--suave);
+}
+html .web-page .seo-examples article > a.text-link:first-of-type { margin-top: auto; }
+html .web-page .seo-examples a.text-link:hover { border-color: var(--brand-mid); background: var(--brand-mid); color: #fff; transform: translateY(-2px); }
+html[data-mode="noite"] .web-page .seo-examples a.text-link:hover { background: var(--brand); color: var(--theme-on-button); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seo-trilha::after, .seo-trilha__arte, .seo-trilha__ok, .seo-trilha__arte .t-cursor { animation: none !important; }
+  html .web-page .seo-examples a.text-link { transition: none; }
+}
+
+/* =========================================================
+   Página inicial (dez/2026): artes dos cartões "O que eu faço" animadas
+   Celular: o post chega, alguém toca em Encaminhar e as reações sobem.
+   E-mail: chega, o cursor clica no botão e o cadastro se conclui.
+   ========================================================= */
+.celular { position: relative; }
+.celular__post { animation: post-chega 7s var(--suave) infinite; }
+.celular__resposta { position: relative; animation: botao-toque 7s var(--suave) infinite; }
+.celular__toque {
+  position: absolute; right: 26px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid #fff; opacity: 0; animation: toque-onda 7s ease-out infinite;
+}
+@keyframes post-chega { 0% { transform: translateY(30px); opacity: 0; } 10%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes botao-toque { 0%, 36%, 46%, 100% { transform: none; } 40% { transform: scale(.88); } }
+@keyframes toque-onda { 0%, 37% { transform: scale(.4); opacity: 0; } 40% { opacity: .9; } 52%, 100% { transform: scale(1.8); opacity: 0; } }
+
+.faco-card__arte--email { perspective: 600px; }
+.email { animation: email-chega 7s var(--suave) infinite; }
+.email__corpo i { background: linear-gradient(90deg, #e8e8e8 30%, #f5f5f5 50%, #e8e8e8 70%); background-size: 200% 100%; animation: linha-brilha 2.4s linear infinite; }
+.email__botao { animation: email-botao 7s var(--suave) infinite; }
+.email__cursor {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: 0;
+  fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round;
+  animation: cursor-vai 7s var(--suave) infinite;
+}
+.email__ok {
+  position: absolute; left: 50%; bottom: 22px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px;
+  border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 10px 24px -12px #0006; transform: translate(-50%, 20px); opacity: 0;
+  animation: ok-aparece 7s var(--suave) infinite;
+}
+.email__ok svg { width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: #1f9d55; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes email-chega { 0% { transform: translateY(-26px) rotateX(18deg); opacity: 0; } 12%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes linha-brilha { to { background-position: -200% 0; } }
+@keyframes email-botao { 0%, 44%, 54%, 100% { transform: none; } 48% { transform: scale(.9); } }
+@keyframes cursor-vai { 0%, 14% { transform: translate(90px, 70px); opacity: 0; } 22% { opacity: 1; } 44% { transform: translate(-58px, 32px); } 48% { transform: translate(-58px, 32px) scale(.85); } 54%, 80% { transform: translate(-58px, 32px); opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes ok-aparece { 0%, 52% { transform: translate(-50%, 20px); opacity: 0; } 60%, 88% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, 0); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .celular__post, .celular__resposta, .email, .email__corpo i, .email__botao { animation: none !important; }
+  .celular__toque, .email__cursor, .email__ok { display: none; }
+  .celular__reacoes { transform: none !important; opacity: 1 !important; }
+}
+
+/* Sobre: linha pessoal num cartão, com os três gatos (dez/2026) */
+html .home .sobre-pessoal {
+  display: flex; align-items: center; gap: 16px; margin: 4px 0 0; padding: 14px 18px;
+  border: 1px solid var(--linha); border-radius: 20px; background: var(--surface);
+  font-size: .9688rem; line-height: 1.5; color: var(--soft); text-align: left;
+}
+.sobre-gatos { flex: none; display: grid; place-items: center; width: 92px; height: 52px; border-radius: 16px; background: var(--tint); }
+.sobre-gatos svg { width: 78px; height: auto; overflow: visible; }
+.gato { transform-box: fill-box; transform-origin: 50% 100%; animation: gato-balanca 4s ease-in-out infinite; animation-delay: calc(var(--g) * .35s); }
+.gato__cabeca { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.gato--preto .gato__cabeca, .gato--frajola .gato__cabeca { fill: #221d24; }
+.gato--tigrado .gato__cabeca { fill: #fbf4e8; }
+.gato__listra { fill: none; stroke: #d9a86a; stroke-width: 2; stroke-linecap: round; }
+.gato__branco { fill: #fff; }
+.gato--preto .gato__olho { fill: #f2c14e; }
+.gato--frajola .gato__olho { fill: #9ccf7a; }
+.gato--tigrado .gato__olho { fill: #3a2a1e; }
+.gato__nariz { fill: #e48aa0; }
+.gato__olho { transform-box: fill-box; transform-origin: center; animation: gato-pisca 5s infinite; animation-delay: calc(var(--g) * .8s); }
+@keyframes gato-balanca { 0%, 100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 5deg; } }
+@keyframes gato-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .gato, .gato__olho { animation: none; } }
+
+/* Celular da página inicial, v2: o post chega, recebe reações, alguém encaminha
+   e o contador de seguidores do canal sobe de 20 mil para 90 mil */
+@property --seg { syntax: "<integer>"; initial-value: 90; inherits: false; }
+.celular__canal { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #ffffff1a; }
+.celular__avatar { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #075e54; font-size: 10px; font-weight: 800; }
+.celular__nome { display: flex; flex-direction: column; font-size: 9px; font-weight: 700; line-height: 1.2; color: #e9edef; }
+.celular__nome small { font-size: 8px; font-weight: 500; color: #8696a0; }
+.celular__contador { font-weight: 800; color: #25d366; font-size: 0; counter-reset: seg var(--seg); animation: seguidores 7s var(--suave) infinite; }
+.celular__contador::after { content: counter(seg); font-size: 8px; }
+html .home .celular__post img { height: 70px; }
+.celular__post { position: relative; margin-bottom: 6px; }
+.celular__reacoes {
+  position: absolute; left: 8px; bottom: -10px; padding: 2px 6px; border-radius: 999px; background: #1f2c34; border: 1.5px solid #0b141a;
+  font-size: 9px; line-height: 1.3; transform: scale(0); transform-origin: left center; animation: reacoes-entram 7s var(--suave) infinite;
+}
+@keyframes reacoes-entram { 0%, 16% { transform: scale(0); } 22%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes seguidores { 0%, 46% { --seg: 20; } 80%, 100% { --seg: 90; } }
+@media (prefers-reduced-motion: reduce) { .celular__contador { animation: none; } }
+
+/* Régua de CRM: ícone do canal em cada etapa, que pula quando a etapa acende (dez/2026) */
+.regua__play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.regua__icone {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 14px;
+  background: var(--tint); color: var(--brand); transition: background-color .45s, color .45s, transform .45s var(--suave);
+}
+.regua__etapa:hover .regua__icone { transform: rotate(-8deg) scale(1.06); }
+.regua__etapa.ativa .regua__icone { background: #ffffff26; color: #fff; animation: icone-pula .7s var(--suave); }
+html[data-mode="noite"] .regua__etapa.ativa .regua__icone { color: var(--theme-on-button); }
+.regua__etapa:not(:last-child)::after { top: 42px; height: 0; border-top: 2px dashed color-mix(in srgb, var(--brand) 40%, var(--linha)); background: none; }
+@keyframes icone-pula { 0% { transform: scale(.7) rotate(-12deg); } 60% { transform: scale(1.15) rotate(6deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .regua__icone { transition: none; animation: none !important; } }
+
+/* =========================================================
+   Releases (dez/2026): "um release, vários portais" animado
+   e lista de outros releases publicados
+   ========================================================= */
+.eco { margin-block: clamp(40px, 6vw, 72px); text-align: center; }
+html .eco h2 { margin: 6px auto 24px; max-width: 26ch; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.15; letter-spacing: -.03em; color: var(--ink); }
+.eco__mapa { position: relative; width: min(100%, 620px); aspect-ratio: 4 / 3; margin: 0 auto; }
+.eco__linhas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eco__raio { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0; animation: eco-raio 8s var(--suave) infinite; animation-delay: calc(var(--n) * .5s); }
+.eco__centro {
+  position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; flex-direction: column; gap: 8px; width: min(62%, 280px); padding: 18px 20px;
+  transform: translate(-50%, -50%); border-radius: 22px; background: var(--brand-mid); color: #fff; text-align: left;
+  box-shadow: 0 24px 48px -24px var(--brand2); animation: eco-centro 8s var(--suave) infinite;
+}
+html[data-mode="noite"] .eco__centro { background: var(--brand); color: var(--theme-on-button); }
+.eco__centro strong { font-size: 1.0625rem; line-height: 1.3; }
+.eco__selo { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #ffffff2b; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+.eco__veiculos { list-style: none; margin: 0; padding: 0; }
+.eco__veiculos li { position: absolute; z-index: 2; transform: translate(-50%, -50%); animation: eco-chip 8s var(--suave) infinite; animation-delay: calc(var(--n) * .5s + .3s); }
+.eco__veiculos li:nth-child(1) { left: 50%; top: 7%; }
+.eco__veiculos li:nth-child(2) { left: 88%; top: 32%; }
+.eco__veiculos li:nth-child(3) { left: 79.5%; top: 87%; }
+.eco__veiculos li:nth-child(4) { left: 20.5%; top: 87%; }
+.eco__veiculos li:nth-child(5) { left: 12%; top: 32%; }
+.eco__veiculos a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--brand) 35%, var(--linha)); color: var(--ink);
+  font-size: .9375rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px -16px #0006;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.eco__veiculos a:hover { background: var(--accent); border-color: var(--accent); color: #2a1020; }
+.eco__nota { max-width: 52ch; margin: 20px auto 0; font-size: .9375rem; color: var(--soft); }
+@keyframes eco-raio { 0%, 4% { opacity: 0; stroke-dashoffset: 40; } 10%, 88% { opacity: .8; stroke-dashoffset: 0; } 100% { opacity: 0; } }
+@keyframes eco-chip { 0%, 6% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 12%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.9); } }
+@keyframes eco-centro { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 4% { transform: translate(-50%, -50%) scale(1.04); } 8% { transform: translate(-50%, -50%) scale(1); } }
+@media (max-width: 600px) {
+  .eco__mapa { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .eco__linhas { display: none; }
+  .eco__centro { position: static; transform: none; width: 100%; animation: none; }
+  .eco__veiculos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .eco__veiculos li { position: static; transform: none; opacity: 1; animation: eco-chip-celular 8s var(--suave) infinite; animation-delay: calc(var(--n) * .4s); }
+  @keyframes eco-chip-celular { 0%, 4% { transform: scale(.8); opacity: .3; } 10%, 100% { transform: none; opacity: 1; } }
+}
+
+.mais-pub__titulo-secao { margin: 40px 0 12px; font-size: 1.125rem; color: var(--ink); }
+.mais-pub { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mais-pub a {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-height: 56px; padding: 12px 18px;
+  border: 1px solid var(--linha); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .25s, transform .3s var(--suave), box-shadow .3s;
+}
+.mais-pub a:hover { border-color: var(--brand); transform: translateX(4px); box-shadow: var(--sombra-suave); }
+.mais-pub__veiculo { font-size: .8125rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
+.mais-pub__titulo { font-size: .9688rem; font-weight: 600; line-height: 1.4; }
+.mais-pub__data { font-size: .8125rem; color: var(--soft); white-space: nowrap; }
+@media (max-width: 640px) { .mais-pub a { grid-template-columns: minmax(0, 1fr) auto; } .mais-pub__titulo { grid-column: 1 / -1; grid-row: 2; } }
+
+/* =========================================================
+   Web/SEO (dez/2026): portais por autoridade do domínio
+   ========================================================= */
+.da-legenda { margin: 4px 0 14px; font-size: .9063rem; color: var(--soft); }
+.da-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.da-lista a {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 9rem; align-items: center; gap: 6px 18px; min-height: 60px; padding: 12px 18px;
+  border: 1px solid var(--linha); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .25s, transform .3s var(--suave), box-shadow .3s;
+}
+.da-lista a:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--sombra-suave); }
+.da-lista__veiculo { font-size: .875rem; font-weight: 800; color: var(--brand); }
+.da-lista__titulo { font-size: .9375rem; line-height: 1.4; }
+.da-lista__medida { display: flex; align-items: center; gap: 10px; }
+.da-lista__barra { position: relative; flex: 1; height: 8px; border-radius: 999px; background: var(--tint); overflow: hidden; }
+.da-lista__barra::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--da) * 1%); border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-mid), var(--accent)); transform-origin: left; animation: da-enche 1.4s var(--suave) both; animation-delay: calc(var(--k) * 90ms + .2s);
+}
+.da-lista__medida b { min-width: 2ch; font-size: 1rem; color: var(--ink); }
+@keyframes da-enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.da-mais { margin-top: 10px; }
+.da-mais > summary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; margin-bottom: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent); border-radius: 999px; color: var(--brand); font-weight: 700; cursor: pointer; list-style: none;
+}
+.da-mais > summary::-webkit-details-marker { display: none; }
+.da-mais > summary:hover { background: var(--tint); border-color: var(--brand); }
+.da-mais[open] > summary span { font-size: 0; }
+.da-mais[open] > summary span::after { content: "Ver menos"; font-size: 1rem; }
+.lb-organico { display: flex; align-items: flex-start; gap: 14px; margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: var(--tint); }
+.lb-organico__icone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--surface); color: var(--brand); }
+.lb-organico p { margin: 0; font-size: .9688rem; line-height: 1.55; color: var(--soft); }
+.lb-organico strong { color: var(--ink); }
+.lb-organico a { color: var(--brand); font-weight: 700; }
+@media (max-width: 720px) {
+  .da-lista a { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+  .da-lista__titulo { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__raio, .eco__centro, .eco__veiculos li, .da-lista__barra::after { animation: none !important; opacity: 1 !important; }
+  .eco__raio { stroke-dashoffset: 0; }
+  .mais-pub a, .da-lista a { transition: none; }
+}
+
+/* Sobre: "Fale comigo" junto da parte profissional; gostos com ícones (dez/2026) */
+html .home .sobre-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
+html .home .about-copy .sobre-acoes .about-contact { margin: 0; width: auto; min-width: 12rem; }
+html .home .sobre-acoes .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+html .home .about-personal { display: grid; gap: 12px; align-content: start; margin-top: 0; }
+html .home .sobre-pessoal__texto p { margin: 0; }
+html .home .sobre-pessoal__titulo { font-size: .75rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+html[data-mode="noite"] .home .sobre-pessoal__titulo { color: var(--accent); }
+.gostos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gosto {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px;
+  border: 1px solid var(--linha); border-radius: 16px; background: var(--surface);
+  font-size: .9063rem; line-height: 1.3; color: var(--ink);
+}
+.gosto__icone { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--tint); color: var(--brand); }
+html[data-mode="noite"] .gosto__icone { color: var(--accent); }
+.gosto__icone svg { animation: gosto-mexe 4.5s ease-in-out infinite; }
+.gosto:nth-child(2) .gosto__icone svg { animation-delay: .6s; }
+.gosto:nth-child(3) .gosto__icone svg { animation-delay: 1.2s; }
+.gosto:nth-child(4) .gosto__icone svg { animation-delay: 1.8s; }
+@keyframes gosto-mexe { 0%, 80%, 100% { transform: none; } 86% { transform: translateY(-2px) rotate(-6deg); } 92% { transform: translateY(0) rotate(4deg); } }
+@media (max-width: 599px) { html .home .sobre-acoes { flex-direction: column; align-items: stretch; } html .home .about-copy .sobre-acoes .about-contact { width: 100%; max-width: none; justify-content: center; } html .home .sobre-acoes .text-link { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .gosto__icone svg { animation: none; } }
+
+/* Celular da página inicial, v3: logo da meutudo no avatar e, no lugar de "Encaminhar",
+   o aviso de novos seguidores aparece quando o contador sobe (dez/2026) */
+.celular__avatar, .wpp-celular__avatar { overflow: hidden; background: #fff; }
+.celular__avatar svg, .wpp-celular__avatar svg { width: 100%; height: 100%; display: block; }
+.celular__resposta, .celular__toque { display: none; }
+.celular__novos {
+  align-self: center; display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 4px 9px 4px 6px;
+  border-radius: 999px; background: #1f2c34; color: #e9edef; font-size: 9px; font-weight: 700; white-space: nowrap;
+  opacity: 0; transform: translateY(8px); animation: novos-aparece 7s var(--suave) infinite;
+}
+.celular__novos svg { width: 13px; height: 13px; fill: none; stroke: #25d366; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes novos-aparece { 0%, 42% { opacity: 0; transform: translateY(8px); } 50%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .celular__novos { animation: none; opacity: 1; transform: none; } }
+
+/* Logos dos portais (favicon de cada veículo) ao lado do nome (dez/2026) */
+.portal-logo {
+  display: inline-block; flex: none; width: 20px; height: 20px; margin-right: 7px; vertical-align: -4px;
+  border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--linha); object-fit: contain;
+}
+.eyebrow--portal { display: flex; align-items: center; }
+.eyebrow--portal .portal-logo { width: 22px; height: 22px; }
+.imprensa__veiculos a, .eco a { display: inline-flex; align-items: center; }
+.da-lista__veiculo, .mais-pub__veiculo { display: inline-flex; align-items: center; }
+
+/* Sobre, v3: menos caixinhas. Fatos profissionais como lista aberta com divisórias;
+   lado pessoal num cartão só, com os gostos como linha de ícones (dez/2026) */
+html .home .sobre-fatos li {
+  border: 0; border-radius: 0; background: none; box-shadow: none; padding: 14px 0;
+  border-top: 1px solid var(--linha);
+}
+html .home .sobre-fatos li:first-child { border-top: 0; }
+@media (min-width: 900px) {
+  html .home .sobre-fatos { gap: 0; }
+  html .home .sobre-fatos li { border-top: 0; padding: 4px 20px; border-left: 1px solid var(--linha); }
+  html .home .sobre-fatos li:first-child { padding-left: 0; border-left: 0; }
+}
+html .home .about-personal {
+  gap: 14px; padding: 18px 20px; border: 1px solid var(--linha); border-radius: 22px; background: var(--surface);
+}
+html .home .about-personal .sobre-pessoal { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html .home .gostos { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 12px; border-top: 1px solid var(--linha); }
+html .home .gosto { min-height: 36px; padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; color: var(--soft); }
+html .home .gosto__icone { width: 28px; height: 28px; border-radius: 9px; }
+html .home .gosto__icone svg { width: 18px; height: 18px; }
+html .home .sobre-acoes .text-link {
+  padding: 0; border: 0; background: none; box-shadow: none; color: var(--brand); font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+html[data-mode="noite"] .home .sobre-acoes .text-link { color: var(--accent); }
