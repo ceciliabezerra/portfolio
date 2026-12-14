@@ -121,6 +121,26 @@
         ['+2 dias · e-mail', 'Oferta do mês', 'Só para quem clicou'],
         ['Depois', 'Planilha da semana', 'Ajusta a próxima rodada']] }
     };
+    var ICO = {
+      raio: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+      sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+      email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+      whats: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10c0 3 2 5 5 5"/>',
+      porta: '<path d="M14 3H6v18h8"/><path d="M14 12h7M18 9l3 3-3 3"/>',
+      presente: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/>',
+      grafico: '<path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="1"/><rect x="11" y="8" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/>'
+    };
+    function icone(e) {
+      var q = (e[0] + ' ' + e[1]).toLowerCase(), k = 'raio';
+      if (q.indexOf('whatsapp') > -1) k = 'whats';
+      else if (q.indexOf('e-mail') > -1) k = 'email';
+      else if (q.indexOf('push') > -1) k = 'sino';
+      else if (q.indexOf('sai da') > -1) k = 'porta';
+      else if (q.indexOf('brindes') > -1) k = 'presente';
+      else if (q.indexOf('planilha') > -1) k = 'grafico';
+      return '<span class="regua__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg></span>';
+    }
+    var PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Ver acontecer</span>';
     var lista = regua.querySelector('[data-regua-etapas]');
     var metrica = regua.querySelector('[data-regua-metrica]');
     var play = regua.querySelector('[data-regua-play]');
@@ -137,20 +157,21 @@
     }
     function parar() {
       if (timer) { clearInterval(timer); timer = null; }
-      play.textContent = '▶ Ver acontecer';
+      play.innerHTML = PLAY;
       play.setAttribute('aria-pressed', 'false');
     }
     function mostrar(chave) {
       parar(); ativa = -1;
       var d = J[chave];
       lista.innerHTML = d.etapas.map(function (e) {
-        return '<li class="regua__etapa"><span class="regua__quando">' + e[0] + '</span><strong>' + e[1] + '</strong><span class="regua__porque">' + e[2] + '</span></li>';
+        return '<li class="regua__etapa">' + icone(e) + '<span class="regua__quando">' + e[0] + '</span><strong>' + e[1] + '</strong><span class="regua__porque">' + e[2] + '</span></li>';
       }).join('');
       metrica.textContent = d.metrica;
       botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-momento') === chave)); });
       pintar();
     }
     botoes.forEach(function (b) { b.addEventListener('click', function () { mostrar(b.getAttribute('data-momento')); }); });
+    mostrar('cadastro');
     play.setAttribute('aria-pressed', 'false');
     play.addEventListener('click', function () {
       if (timer) { parar(); return; }
