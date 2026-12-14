@@ -236,13 +236,15 @@
 
   var grupos = [
     '.home .faco-card', '.home .regua__etapa', '.home .imprensa__veiculos li', '.sobre-fatos li',
-    '.career .career-grid .panel', '.career .method > div',
+    '.career .career-grid .panel', '.career .method > div', '.cursos .curso', '.formacao-academica',
     '.module-content .panel', '.case .piece-media', '.web-work-card'
   ];
   var vistos = new IntersectionObserver(function (itens) {
     itens.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.classList.add('rv-on'); vistos.unobserve(e.target);
+      var alvo = e.target; alvo.classList.add('rv-on'); vistos.unobserve(alvo);
+      // depois de aparecer, devolve o hover e as transições próprias do elemento
+      setTimeout(function () { alvo.classList.remove('rv', 'rv-on'); alvo.style.removeProperty('--rv-i'); }, 1200);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   grupos.forEach(function (sel) {
