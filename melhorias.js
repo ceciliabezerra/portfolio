@@ -301,3 +301,11 @@
   [].slice.call(document.querySelectorAll('.home .portfolio-proof strong, .career .destaque-num strong, .sobre-fatos strong'))
     .forEach(function (el) { if (/\d/.test(el.textContent)) numeros.observe(el); });
 })();
+
+/* Logos dos portais: se a imagem não carregar, some sem deixar ícone quebrado */
+(function () {
+  document.querySelectorAll('img.portal-logo').forEach(function (i) {
+    function tira() { i.remove(); }
+    if (i.complete && !i.naturalWidth) tira(); else i.addEventListener('error', tira);
+  });
+})();

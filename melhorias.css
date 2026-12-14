@@ -1036,3 +1036,13 @@ html[data-mode="noite"] .gosto__icone { color: var(--accent); }
 .celular__novos svg { width: 13px; height: 13px; fill: none; stroke: #25d366; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes novos-aparece { 0%, 42% { opacity: 0; transform: translateY(8px); } 50%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .celular__novos { animation: none; opacity: 1; transform: none; } }
+
+/* Logos dos portais (favicon de cada veículo) ao lado do nome (dez/2026) */
+.portal-logo {
+  display: inline-block; flex: none; width: 20px; height: 20px; margin-right: 7px; vertical-align: -4px;
+  border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--linha); object-fit: contain;
+}
+.eyebrow--portal { display: flex; align-items: center; }
+.eyebrow--portal .portal-logo { width: 22px; height: 22px; }
+.imprensa__veiculos a, .eco a { display: inline-flex; align-items: center; }
+.da-lista__veiculo, .mais-pub__veiculo { display: inline-flex; align-items: center; }
