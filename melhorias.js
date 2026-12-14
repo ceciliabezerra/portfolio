@@ -309,3 +309,20 @@
     if (i.complete && !i.naturalWidth) tira(); else i.addEventListener('error', tira);
   });
 })();
+
+/* Menu do topo: destaca a seção que está na tela (só na página inicial) */
+(function () {
+  const links = Array.from(document.querySelectorAll('.nav-principal a[data-secao]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const secoes = links.map(a => document.getElementById(a.dataset.secao)).filter(Boolean);
+  if (!secoes.length) return;
+  const marcar = id => links.forEach(a => {
+    const sim = a.dataset.secao === id;
+    a.classList.toggle('atual', sim);
+    if (sim) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) marcar(e.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secoes.forEach(s => obs.observe(s));
+})();
