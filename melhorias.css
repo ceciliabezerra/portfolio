@@ -796,3 +796,53 @@ html[data-mode="noite"] .web-page .seo-examples a.text-link:hover { background: 
   .seo-trilha::after, .seo-trilha__arte, .seo-trilha__ok, .seo-trilha__arte .t-cursor { animation: none !important; }
   html .web-page .seo-examples a.text-link { transition: none; }
 }
+
+/* =========================================================
+   Página inicial (dez/2026): artes dos cartões "O que eu faço" animadas
+   Celular: o post chega, alguém toca em Encaminhar e as reações sobem.
+   E-mail: chega, o cursor clica no botão e o cadastro se conclui.
+   ========================================================= */
+.celular { position: relative; }
+.celular__post { animation: post-chega 7s var(--suave) infinite; }
+.celular__resposta { position: relative; animation: botao-toque 7s var(--suave) infinite; }
+.celular__toque {
+  position: absolute; right: 26px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid #fff; opacity: 0; animation: toque-onda 7s ease-out infinite;
+}
+.celular__reacao {
+  position: absolute; right: 18px; bottom: 34px; font-size: 16px; opacity: 0;
+  animation: reacao-sobe 7s ease-out infinite; animation-delay: calc(var(--r) * .25s);
+}
+.celular__reacao[style*="--r:1"] { right: 44px; }
+.celular__reacao[style*="--r:2"] { right: 70px; }
+@keyframes post-chega { 0% { transform: translateY(30px); opacity: 0; } 10%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes botao-toque { 0%, 36%, 46%, 100% { transform: none; } 40% { transform: scale(.88); } }
+@keyframes toque-onda { 0%, 37% { transform: scale(.4); opacity: 0; } 40% { opacity: .9; } 52%, 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes reacao-sobe { 0%, 44% { transform: translateY(0) scale(.4); opacity: 0; } 50% { opacity: 1; transform: translateY(-14px) scale(1); } 80%, 100% { transform: translateY(-90px) scale(1.1); opacity: 0; } }
+
+.faco-card__arte--email { perspective: 600px; }
+.email { animation: email-chega 7s var(--suave) infinite; }
+.email__corpo i { background: linear-gradient(90deg, #e8e8e8 30%, #f5f5f5 50%, #e8e8e8 70%); background-size: 200% 100%; animation: linha-brilha 2.4s linear infinite; }
+.email__botao { animation: email-botao 7s var(--suave) infinite; }
+.email__cursor {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: 0;
+  fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round;
+  animation: cursor-vai 7s var(--suave) infinite;
+}
+.email__ok {
+  position: absolute; left: 50%; bottom: 22px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px;
+  border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 10px 24px -12px #0006; transform: translate(-50%, 20px); opacity: 0;
+  animation: ok-aparece 7s var(--suave) infinite;
+}
+.email__ok svg { width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: #1f9d55; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes email-chega { 0% { transform: translateY(-26px) rotateX(18deg); opacity: 0; } 12%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes linha-brilha { to { background-position: -200% 0; } }
+@keyframes email-botao { 0%, 44%, 54%, 100% { transform: none; } 48% { transform: scale(.9); } }
+@keyframes cursor-vai { 0%, 14% { transform: translate(90px, 70px); opacity: 0; } 22% { opacity: 1; } 44% { transform: translate(-58px, 32px); } 48% { transform: translate(-58px, 32px) scale(.85); } 54%, 80% { transform: translate(-58px, 32px); opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes ok-aparece { 0%, 52% { transform: translate(-50%, 20px); opacity: 0; } 60%, 88% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, 0); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .celular__post, .celular__resposta, .email, .email__corpo i, .email__botao { animation: none !important; }
+  .celular__toque, .celular__reacao, .email__cursor, .email__ok { display: none; }
+}
