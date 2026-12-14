@@ -291,3 +291,45 @@ html .career .formacao-academica p { margin: 0; font-size: .9375rem; line-height
 
 /* Descrição curta de cada curso (dez/2026) */
 html .career .curso__descricao { position: relative; z-index: 1; margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
+
+/* Cartões de método animados (dez/2026)
+   Diagnóstico: a lupa percorre a jornada e para no ponto que trava.
+   Decisão: as opções entram, a escolhida sobe e recebe o check.
+   Aprendizado: as colunas crescem e a linha de tendência se desenha. */
+.metodo__arte .a-trilha { stroke-dasharray: 1; animation: traca 7s var(--suave) infinite; }
+.metodo__arte :is(.a-lente, .a-cabo) { animation: lupa-anda 7s var(--suave) infinite; }
+.metodo__arte .a-no--alerta { transform-box: fill-box; transform-origin: center; animation: alerta-pulsa 7s ease-in-out infinite; }
+@keyframes traca { 0% { stroke-dashoffset: 1; } 30%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes lupa-anda {
+  0%, 8% { transform: translate(-128px, 14px); }
+  28% { transform: translate(-64px, -24px); }
+  46%, 92% { transform: translate(0, 0); }
+  100% { transform: translate(-128px, 14px); }
+}
+@keyframes alerta-pulsa { 0%, 46% { transform: scale(1); } 52% { transform: scale(1.45); } 58%, 100% { transform: scale(1); } }
+
+.metodo__arte .a-cartao, .metodo__arte .a-barra { transform-box: fill-box; transform-origin: 50% 100%; }
+.metodo__arte .a-cartao:not(.a-cartao--ativo) { animation: opcao-entra 7s var(--suave) infinite; }
+.metodo__arte .a-cartao--ativo, .metodo__arte .a-barra--clara { animation: escolhida-sobe 7s var(--suave) infinite; }
+.metodo__arte .a-check { transform-box: fill-box; transform-origin: center; animation: check-aparece 7s var(--suave) infinite; }
+.metodo__arte .a-check-traco { stroke-dasharray: 1; animation: check-traca 7s var(--suave) infinite; }
+@keyframes opcao-entra { 0% { opacity: 0; transform: translateY(14px); } 14%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes escolhida-sobe { 0%, 20% { transform: translateY(14px); } 34%, 92% { transform: translateY(-4px); } 100% { transform: translateY(14px); } }
+@keyframes check-aparece { 0%, 34% { transform: translateY(-4px) scale(0); } 42% { transform: translateY(-4px) scale(1.2); } 48%, 92% { transform: translateY(-4px) scale(1); } 100% { transform: translateY(-4px) scale(0); } }
+@keyframes check-traca { 0%, 42% { stroke-dashoffset: 1; transform: translateY(-4px); } 54%, 92% { stroke-dashoffset: 0; transform: translateY(-4px); } 100% { stroke-dashoffset: 1; transform: translateY(-4px); } }
+
+.metodo__arte .a-coluna { transform-box: fill-box; transform-origin: 50% 100%; animation: coluna-cresce 7s var(--suave) infinite; }
+.metodo__arte .a-coluna:nth-of-type(2) { animation-delay: .15s; }
+.metodo__arte .a-coluna:nth-of-type(3) { animation-delay: .3s; }
+.metodo__arte .a-coluna:nth-of-type(4) { animation-delay: .45s; }
+.metodo__arte .a-coluna:nth-of-type(5) { animation-delay: .6s; }
+.metodo__arte .a-tendencia:not(.a-seta) { stroke-dasharray: 1; animation: tendencia 7s var(--suave) infinite; }
+.metodo__arte .a-seta { animation: seta-aparece 7s var(--suave) infinite; }
+@keyframes coluna-cresce { 0% { transform: scaleY(0); } 22%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes tendencia { 0%, 24% { stroke-dashoffset: 1; } 50%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes seta-aparece { 0%, 48% { opacity: 0; } 54%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .metodo__arte :is(.a-trilha, .a-lente, .a-cabo, .a-no--alerta, .a-cartao, .a-barra--clara, .a-check, .a-check-traco, .a-coluna, .a-tendencia, .a-seta) { animation: none !important; }
+  .metodo__arte .a-trilha, .metodo__arte .a-tendencia, .metodo__arte .a-check-traco { stroke-dashoffset: 0; }
+}
