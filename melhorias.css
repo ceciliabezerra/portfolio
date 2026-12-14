@@ -846,3 +846,25 @@ html[data-mode="noite"] .web-page .seo-examples a.text-link:hover { background: 
   .celular__post, .celular__resposta, .email, .email__corpo i, .email__botao { animation: none !important; }
   .celular__toque, .celular__reacao, .email__cursor, .email__ok { display: none; }
 }
+
+/* Sobre: linha pessoal num cartão, com os três gatos (dez/2026) */
+html .home .sobre-pessoal {
+  display: flex; align-items: center; gap: 16px; margin: 4px 0 0; padding: 14px 18px;
+  border: 1px solid var(--linha); border-radius: 20px; background: var(--surface);
+  font-size: .9688rem; line-height: 1.5; color: var(--soft); text-align: left;
+}
+.sobre-gatos { flex: none; display: grid; place-items: center; width: 92px; height: 52px; border-radius: 16px; background: var(--tint); }
+.sobre-gatos svg { width: 78px; height: auto; overflow: visible; }
+.gato { transform-box: fill-box; transform-origin: 50% 100%; animation: gato-balanca 4s ease-in-out infinite; animation-delay: calc(var(--g) * .35s); }
+.gato__cabeca { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.gato__cabeca--a { fill: var(--brand-mid); }
+.gato__cabeca--b { fill: var(--accent); }
+.gato__cabeca--c { fill: var(--surface); }
+html[data-mode="noite"] .gato__cabeca--a { fill: var(--brand); }
+.gato__olho, .gato__nariz { fill: var(--ink); }
+.gato__cabeca--a ~ .gato__olho { fill: #fff; }
+html[data-mode="noite"] .gato__cabeca--c ~ .gato__olho, html[data-mode="noite"] .gato__cabeca--c ~ .gato__nariz { fill: var(--ink); }
+.gato__olho { transform-box: fill-box; transform-origin: center; animation: gato-pisca 5s infinite; animation-delay: calc(var(--g) * .8s); }
+@keyframes gato-balanca { 0%, 100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 5deg; } }
+@keyframes gato-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .gato, .gato__olho { animation: none; } }
