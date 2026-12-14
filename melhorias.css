@@ -894,3 +894,106 @@ html[data-mode="noite"] .regua__etapa.ativa .regua__icone { color: var(--theme-o
 .regua__etapa:not(:last-child)::after { top: 42px; height: 0; border-top: 2px dashed color-mix(in srgb, var(--brand) 40%, var(--linha)); background: none; }
 @keyframes icone-pula { 0% { transform: scale(.7) rotate(-12deg); } 60% { transform: scale(1.15) rotate(6deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .regua__icone { transition: none; animation: none !important; } }
+
+/* =========================================================
+   Releases (dez/2026): "um release, vários portais" animado
+   e lista de outros releases publicados
+   ========================================================= */
+.eco { margin-block: clamp(40px, 6vw, 72px); text-align: center; }
+html .eco h2 { margin: 6px auto 24px; max-width: 26ch; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.15; letter-spacing: -.03em; color: var(--ink); }
+.eco__mapa { position: relative; width: min(100%, 620px); aspect-ratio: 4 / 3; margin: 0 auto; }
+.eco__linhas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eco__raio { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0; animation: eco-raio 8s var(--suave) infinite; animation-delay: calc(var(--n) * .5s); }
+.eco__centro {
+  position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; flex-direction: column; gap: 8px; width: min(62%, 280px); padding: 18px 20px;
+  transform: translate(-50%, -50%); border-radius: 22px; background: var(--brand-mid); color: #fff; text-align: left;
+  box-shadow: 0 24px 48px -24px var(--brand2); animation: eco-centro 8s var(--suave) infinite;
+}
+html[data-mode="noite"] .eco__centro { background: var(--brand); color: var(--theme-on-button); }
+.eco__centro strong { font-size: 1.0625rem; line-height: 1.3; }
+.eco__selo { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #ffffff2b; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+.eco__veiculos { list-style: none; margin: 0; padding: 0; }
+.eco__veiculos li { position: absolute; z-index: 2; transform: translate(-50%, -50%); animation: eco-chip 8s var(--suave) infinite; animation-delay: calc(var(--n) * .5s + .3s); }
+.eco__veiculos li:nth-child(1) { left: 50%; top: 7%; }
+.eco__veiculos li:nth-child(2) { left: 88%; top: 32%; }
+.eco__veiculos li:nth-child(3) { left: 79.5%; top: 87%; }
+.eco__veiculos li:nth-child(4) { left: 20.5%; top: 87%; }
+.eco__veiculos li:nth-child(5) { left: 12%; top: 32%; }
+.eco__veiculos a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--brand) 35%, var(--linha)); color: var(--ink);
+  font-size: .9375rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px -16px #0006;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.eco__veiculos a:hover { background: var(--accent); border-color: var(--accent); color: #2a1020; }
+.eco__nota { max-width: 52ch; margin: 20px auto 0; font-size: .9375rem; color: var(--soft); }
+@keyframes eco-raio { 0%, 4% { opacity: 0; stroke-dashoffset: 40; } 10%, 88% { opacity: .8; stroke-dashoffset: 0; } 100% { opacity: 0; } }
+@keyframes eco-chip { 0%, 6% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 12%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.9); } }
+@keyframes eco-centro { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 4% { transform: translate(-50%, -50%) scale(1.04); } 8% { transform: translate(-50%, -50%) scale(1); } }
+@media (max-width: 600px) {
+  .eco__mapa { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .eco__linhas { display: none; }
+  .eco__centro { position: static; transform: none; width: 100%; animation: none; }
+  .eco__veiculos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .eco__veiculos li { position: static; transform: none; opacity: 1; animation: eco-chip-celular 8s var(--suave) infinite; animation-delay: calc(var(--n) * .4s); }
+  @keyframes eco-chip-celular { 0%, 4% { transform: scale(.8); opacity: .3; } 10%, 100% { transform: none; opacity: 1; } }
+}
+
+.mais-pub__titulo-secao { margin: 40px 0 12px; font-size: 1.125rem; color: var(--ink); }
+.mais-pub { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mais-pub a {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-height: 56px; padding: 12px 18px;
+  border: 1px solid var(--linha); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .25s, transform .3s var(--suave), box-shadow .3s;
+}
+.mais-pub a:hover { border-color: var(--brand); transform: translateX(4px); box-shadow: var(--sombra-suave); }
+.mais-pub__veiculo { font-size: .8125rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
+.mais-pub__titulo { font-size: .9688rem; font-weight: 600; line-height: 1.4; }
+.mais-pub__data { font-size: .8125rem; color: var(--soft); white-space: nowrap; }
+@media (max-width: 640px) { .mais-pub a { grid-template-columns: minmax(0, 1fr) auto; } .mais-pub__titulo { grid-column: 1 / -1; grid-row: 2; } }
+
+/* =========================================================
+   Web/SEO (dez/2026): portais por autoridade do domínio
+   ========================================================= */
+.da-legenda { margin: 4px 0 14px; font-size: .9063rem; color: var(--soft); }
+.da-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.da-lista a {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 9rem; align-items: center; gap: 6px 18px; min-height: 60px; padding: 12px 18px;
+  border: 1px solid var(--linha); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .25s, transform .3s var(--suave), box-shadow .3s;
+}
+.da-lista a:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--sombra-suave); }
+.da-lista__veiculo { font-size: .875rem; font-weight: 800; color: var(--brand); }
+.da-lista__titulo { font-size: .9375rem; line-height: 1.4; }
+.da-lista__medida { display: flex; align-items: center; gap: 10px; }
+.da-lista__barra { position: relative; flex: 1; height: 8px; border-radius: 999px; background: var(--tint); overflow: hidden; }
+.da-lista__barra::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--da) * 1%); border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-mid), var(--accent)); transform-origin: left; animation: da-enche 1.4s var(--suave) both; animation-delay: calc(var(--k) * 90ms + .2s);
+}
+.da-lista__medida b { min-width: 2ch; font-size: 1rem; color: var(--ink); }
+@keyframes da-enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.da-mais { margin-top: 10px; }
+.da-mais > summary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; margin-bottom: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent); border-radius: 999px; color: var(--brand); font-weight: 700; cursor: pointer; list-style: none;
+}
+.da-mais > summary::-webkit-details-marker { display: none; }
+.da-mais > summary:hover { background: var(--tint); border-color: var(--brand); }
+.da-mais[open] > summary span { font-size: 0; }
+.da-mais[open] > summary span::after { content: "Ver menos"; font-size: 1rem; }
+.lb-organico { display: flex; align-items: flex-start; gap: 14px; margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: var(--tint); }
+.lb-organico__icone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--surface); color: var(--brand); }
+.lb-organico p { margin: 0; font-size: .9688rem; line-height: 1.55; color: var(--soft); }
+.lb-organico strong { color: var(--ink); }
+.lb-organico a { color: var(--brand); font-weight: 700; }
+@media (max-width: 720px) {
+  .da-lista a { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+  .da-lista__titulo { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__raio, .eco__centro, .eco__veiculos li, .da-lista__barra::after { animation: none !important; opacity: 1 !important; }
+  .eco__raio { stroke-dashoffset: 0; }
+  .mais-pub a, .da-lista a { transition: none; }
+}
