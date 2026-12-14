@@ -532,3 +532,10 @@ html .home .about-shell {
 html .home .about-personal .text-link {
   display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px;
 }
+
+/* Páginas internas: links soltos com área de toque de 44 px (links dentro de frases ficam como estão) */
+html :is(.career .panel, .career-timeline li) > a,
+html .module-bottom a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+html .module-bottom { gap: 4px 24px; }
