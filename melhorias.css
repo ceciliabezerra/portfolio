@@ -1793,3 +1793,19 @@ html body.home .case-texto .semana__dia { min-height: 38px; border-radius: 10px;
 html body.home .case-texto .semana__nota { margin-top: 10px; }
 html body.home .case-texto > .button { align-self: flex-start; margin: 4px 0 0; }
 @media (max-width: 860px) { html body.home .case-texto { max-width: none; } }
+
+/* Resumo em 30 segundos v2: frase de valor, itens com ícone e disponibilidade em selos */
+.resumo__painel { gap: 18px; }
+html body .resumo__painel h2 { font-size: clamp(1.6rem, 5vw, 1.9rem); line-height: 1.12; }
+.resumo__sub { margin: -6px 0 0; color: var(--soft); font-size: .98rem; line-height: 1.5; }
+html body .resumo__lista { list-style: none; padding: 0; gap: 10px; }
+.resumo__lista li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--tint); }
+.resumo__lista li > span:last-child { display: grid; gap: 2px; font-size: .9rem; line-height: 1.45; color: var(--soft); }
+.resumo__lista li strong { font-size: .98rem; color: var(--ink); }
+.resumo__ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--surface); color: var(--brand2); }
+html[data-mode="noite"] .resumo__ico { color: var(--brand); }
+.resumo__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.resumo__chips li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: .82rem; font-weight: 600; color: var(--ink); }
+.resumo__chips li:first-child { background: var(--brand2); border-color: var(--brand2); color: #fff; }
+html[data-mode="noite"] .resumo__chips li:first-child { background: var(--brand); border-color: var(--brand); color: var(--onbrand); }
+@media (max-width: 599px) { .resumo__painel { padding: 24px 20px; } }
