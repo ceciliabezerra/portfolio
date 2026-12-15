@@ -1425,3 +1425,15 @@ html .newsletter-index li small {
   html .newsletter-index li > a, html .newsletter-index li:not(:has(a)) { grid-template-columns: 30px minmax(0,1fr) auto; gap: 10px; font-size: .9rem; }
   html .newsletter-index li > a::before, html .newsletter-index li:not(:has(a))::before { width: 30px; height: 30px; }
 }
+
+/* ===== Case WhatsApp: topo sem buracos entre título, botão e número ===== */
+@media (min-width: 721px) {
+  html .case-opening-with-result:has(.whatsapp-lead-figure) {
+    grid-template-rows: auto auto auto auto 1fr; row-gap: 0; align-content: center;
+  }
+  html .case-opening-with-result:has(.whatsapp-lead-figure) > .whatsapp-lead-figure { grid-row: 1 / -1; }
+  html .case-opening-with-result:has(.whatsapp-lead-figure) > .case-topline { grid-row: 1; margin-bottom: .6rem; }
+  html .case-opening-with-result:has(.whatsapp-lead-figure) > .case-summary { grid-row: 2; }
+  html .case-opening-with-result:has(.whatsapp-lead-figure) > .project-context { grid-row: 3; margin-top: 1.5rem; }
+  html .case-opening-with-result:has(.whatsapp-lead-figure) > .case-result { grid-row: 4; margin: 1rem 0 0; }
+}
