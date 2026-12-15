@@ -58,6 +58,16 @@ if (carouselCases.length) {
     const next = card.querySelector('[data-step="1"]');
     const count = card.querySelector('.carousel-count');
     const dots = [...card.querySelectorAll('[data-slide]')];
+    const controls = card.querySelector('.carousel-controls');
+    let pips = [];
+    if (controls && !dots.length && slides.length > 1) {
+      const bar = document.createElement('div');
+      bar.className = 'carousel-pips';
+      bar.setAttribute('aria-hidden', 'true');
+      slides.forEach(() => bar.append(document.createElement('span')));
+      controls.querySelector('.carousel-navigation').after(bar);
+      pips = [...bar.children];
+    }
     const currentIndex = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
     const updateControls = () => {
       const index = currentIndex();
@@ -65,6 +75,7 @@ if (carouselCases.length) {
       next.disabled = index >= slides.length - 1;
       count.textContent = `Tela ${index + 1} de ${slides.length}`;
       dots.forEach((dot, position) => dot.setAttribute('aria-pressed', String(position === index)));
+      pips.forEach((pip, position) => pip.classList.toggle('ativo', position === index));
     };
     const move = (step) => {
       const index = Math.max(0, Math.min(slides.length - 1, currentIndex() + step));
