@@ -1779,3 +1779,17 @@ html body.home .regua__topo { display: grid; gap: 16px; justify-content: stretch
 html body.home .regua__titulo { max-width: 46rem; }
 html body.home .regua__titulo .eyebrow { margin-bottom: .4rem; }
 html body.home #regua-titulo { max-width: none; }
+
+/* Case WhatsApp na home: coluna de texto alinhada, dois cartões do mesmo tamanho */
+html body.home .case-feature { align-items: center; }
+html body.home .case-texto { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
+html body.home .case-texto > .eyebrow { margin: 0; }
+html body.home .case-texto > h2 { margin: 0 0 4px; }
+html body.home .case-texto .canal { display: block; width: 100%; margin: 0; padding: 20px 22px 18px; }
+html body.home .case-texto .semana { margin: 0; padding: 20px 22px; border-radius: 24px; background: var(--surface); border: 1px solid var(--linha); box-shadow: var(--sombra-suave); }
+html body.home .case-texto .semana .canal__rotulo { margin: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--soft); }
+html body.home .case-feature .case-texto .semana__titulo { margin: 0 0 14px; font-size: .95rem; }
+html body.home .case-texto .semana__dia { min-height: 38px; border-radius: 10px; font-size: .75rem; }
+html body.home .case-texto .semana__nota { margin-top: 10px; }
+html body.home .case-texto > .button { align-self: flex-start; margin: 4px 0 0; }
+@media (max-width: 860px) { html body.home .case-texto { max-width: none; } }
