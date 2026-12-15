@@ -26,11 +26,11 @@ function exportPortfolioText(name, text, status) {
 }
 
 bindSteps('data-friday', 'friday-detail', {
-  quinta: 'Com a sequência regular de publicações, o espaço da postagem mais recente mudava em menos tempo.',
-  sexta: 'Decisão: usar a última publicação de sexta para o CTA de cadastro. O indicador acompanhado era cadastro associado ao link.',
-  sabado: 'Hipótese: com menor rotatividade, o CTA de sexta permanecia ao alcance de quem abria o canal.',
-  domingo: 'A publicação seguia como a mais recente. A avaliação considerava cliques e cadastros, além de reações.',
-  segunda: 'A sequência editorial retomava o ritmo. A observação orientou a agenda seguinte, sem provar causalidade.'
+  quinta: 'Com publicações em sequência, o post mais recente saía do topo em pouco tempo.',
+  sexta: 'A última publicação de sexta levava a chamada de cadastro. O indicador era o cadastro feito pelo link.',
+  sabado: 'Com menos publicações no fim de semana, a chamada de sexta continuava à vista de quem abria o canal.',
+  domingo: 'O mesmo post seguia no topo. Eu avaliava cliques e cadastros, não só reações.',
+  segunda: 'O ritmo normal voltava, e o que observei orientava o calendário da semana seguinte.'
 });
 bindSteps('data-skill', 'skill-node-detail', {
   curadoria:'Escolha semanal de links e pautas de serviço conforme as dúvidas da audiência.',

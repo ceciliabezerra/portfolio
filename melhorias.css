@@ -1437,3 +1437,98 @@ html .newsletter-index li small {
   html .case-opening-with-result:has(.whatsapp-lead-figure) > .project-context { grid-row: 3; margin-top: 1.5rem; }
   html .case-opening-with-result:has(.whatsapp-lead-figure) > .case-result { grid-row: 4; margin: 1rem 0 0; }
 }
+
+/* ===== Case WhatsApp: seção da sexta-feira ===== */
+html .module-whatsapp .sexta h2 { max-width: 22ch; }
+.sexta__lead { max-width: 62ch; margin: .6rem 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--soft); }
+.sexta__passos { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; counter-reset: passo; }
+.sexta__passos li { position: relative; padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--linha); color: var(--ink); }
+.sexta__passos li b { display: block; margin: 12px 0 4px; font-size: 1.05rem; }
+.sexta__passos li p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--soft); }
+.sexta__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--tint); color: var(--brand2); }
+.sexta__ico svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sexta__passos li.sexta__passo--destaque { background: var(--brand2); border-color: var(--brand2); color: #fff; box-shadow: 0 10px 26px color-mix(in srgb, var(--brand2) 28%, transparent); }
+.sexta__passos li.sexta__passo--destaque p { color: rgba(255,255,255,.88); }
+.sexta__passos li.sexta__passo--destaque .sexta__ico { background: rgba(255,255,255,.16); color: #fff; }
+.sexta__passos li + li::before { content: ""; position: absolute; left: -12px; top: 42px; width: 10px; height: 2px; background: var(--linha); }
+
+.sexta__grade { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 14px; margin-top: 14px; }
+.sexta__semana, .sexta__valor { padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--linha); color: var(--ink); min-width: 0; }
+.sexta__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.sexta__topo h3, .sexta__valor h3 { margin: 0; font-size: 1.05rem; }
+.sexta__tag { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--soft); }
+
+.sexta__gantt { margin-top: 18px; }
+.sexta__cab, .sexta__linha { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+.sexta__dia { text-align: center; font-size: .78rem; font-weight: 700; color: var(--soft); padding-bottom: 6px; border-bottom: 1px solid var(--linha); }
+.sexta__dia--fds { color: var(--brand2); border-bottom-color: var(--brand2); }
+.sexta__linha { margin-top: 10px; align-items: stretch; }
+.sexta__posts { grid-row: 1; display: flex; flex-direction: column; gap: 4px; padding: 6px 4px; border-radius: 10px; background: var(--tint); }
+.sexta__posts i { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.sexta__posts i:nth-child(2) { width: 75%; } .sexta__posts i:nth-child(3) { width: 55%; }
+.sexta__longo { grid-row: 1; grid-column: 5 / 8; display: flex; align-items: center; padding: 8px 12px; border-radius: 10px; background: linear-gradient(90deg, var(--brand2), color-mix(in srgb, var(--brand2) 70%, var(--brand))); color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.25; }
+.sexta__legenda { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: .88rem; line-height: 1.45; color: var(--ink); }
+.sexta__legenda li { display: flex; gap: 10px; align-items: baseline; }
+.sexta__leg { flex: none; width: 14px; height: 8px; border-radius: 4px; transform: translateY(-1px); }
+.sexta__leg--curto { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.sexta__leg--longo { background: var(--brand2); }
+.sexta__nota { margin: 12px 0 0; font-size: .75rem; color: var(--soft); }
+
+.sexta__valor ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.sexta__valor li { padding-left: 14px; border-left: 3px solid var(--brand2); font-size: .92rem; line-height: 1.45; color: var(--soft); }
+.sexta__valor li b { display: block; color: var(--ink); font-size: .95rem; }
+
+html[data-mode="noite"] .sexta__passos li.sexta__passo--destaque,
+html[data-mode="noite"] .sexta__longo { background: var(--brand); border-color: var(--brand); color: var(--onbrand, #1a1a1a); }
+html[data-mode="noite"] .sexta__passos li.sexta__passo--destaque p { color: inherit; opacity: .85; }
+html[data-mode="noite"] .sexta__passos li.sexta__passo--destaque .sexta__ico { background: rgba(0,0,0,.12); color: inherit; }
+html[data-mode="noite"] .sexta__dia--fds { color: var(--brand); border-bottom-color: var(--brand); }
+html[data-mode="noite"] .sexta__leg--longo { background: var(--brand); }
+
+@media (max-width: 860px) {
+  .sexta__passos, .sexta__grade { grid-template-columns: minmax(0,1fr); }
+  .sexta__passos li + li::before { left: 42px; top: -12px; width: 2px; height: 10px; }
+}
+@media (max-width: 480px) {
+  .sexta__semana, .sexta__valor, .sexta__passos li { padding: 16px; }
+  .sexta__cab, .sexta__linha { gap: 4px; }
+  .sexta__dia { font-size: .7rem; }
+  .sexta__longo { font-size: .72rem; padding: 6px 8px; }
+}
+
+/* ===== Case WhatsApp: métricas por etapa ===== */
+html .module-whatsapp .funil h2 { max-width: 24ch; }
+.funil__lead { max-width: 62ch; margin: .6rem 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--soft); }
+.funil__trilha { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; position: relative; }
+.funil__trilha::before { content: ""; position: absolute; left: 6%; right: 6%; top: 42px; height: 2px; background: linear-gradient(90deg, var(--linha), var(--brand2), var(--linha)); z-index: 0; }
+.funil__etapa { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--linha); color: var(--ink); min-width: 0; transition: transform .2s ease, box-shadow .2s ease; }
+.funil__etapa:hover { transform: translateY(-3px); box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 10%, transparent); }
+.funil__cab { display: flex; align-items: center; gap: 10px; }
+.funil__ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: var(--tint); color: var(--brand2); flex: none; }
+.funil__ico svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.funil__n { font: 700 .75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--soft); letter-spacing: .05em; }
+.funil__selo { margin-left: auto; font-size: .68rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; white-space: nowrap; }
+.funil__etapa h3 { margin: 14px 0 4px; font-size: 1.1rem; }
+.funil__etapa > p { margin: 0 0 14px; font-size: .92rem; line-height: 1.45; color: var(--soft); }
+.funil__metricas { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.funil__metricas li { font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--tint); color: var(--ink); }
+.funil__etapa--destaque { background: var(--brand2); border-color: var(--brand2); color: #fff; box-shadow: 0 12px 30px color-mix(in srgb, var(--brand2) 30%, transparent); }
+.funil__etapa--destaque > p, .funil__etapa--destaque .funil__n { color: rgba(255,255,255,.85); }
+.funil__etapa--destaque .funil__ico { background: rgba(255,255,255,.16); color: #fff; }
+.funil__etapa--destaque .funil__metricas li { background: rgba(255,255,255,.16); color: #fff; }
+.funil__etapa--destaque .funil__metricas li.funil__kr { background: #fff; color: var(--brand2); }
+.funil__ciclo { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--tint); color: var(--ink); font-size: .92rem; font-weight: 600; }
+.funil__ciclo span { display: grid; place-items: center; color: var(--brand2); }
+.funil__ciclo svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html[data-mode="noite"] .funil__etapa--destaque { background: var(--brand); border-color: var(--brand); color: var(--onbrand); }
+html[data-mode="noite"] .funil__etapa--destaque > p, html[data-mode="noite"] .funil__etapa--destaque .funil__n { color: inherit; opacity: .85; }
+html[data-mode="noite"] .funil__etapa--destaque :is(.funil__ico, .funil__selo, .funil__metricas li) { background: rgba(0,0,0,.14); color: inherit; }
+html[data-mode="noite"] .funil__etapa--destaque .funil__metricas li.funil__kr { background: var(--onbrand); color: var(--brand); }
+html[data-mode="noite"] .funil__ciclo span { color: var(--brand); }
+@media (max-width: 960px) { .funil__trilha { grid-template-columns: repeat(2, minmax(0,1fr)); } .funil__trilha::before { display: none; } }
+@media (max-width: 560px) {
+  .funil__trilha { grid-template-columns: minmax(0,1fr); }
+  .funil__trilha::before { display: block; left: 42px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; background: linear-gradient(180deg, var(--linha), var(--brand2), var(--linha)); }
+  .funil__etapa { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .funil__etapa { transition: none; } .funil__etapa:hover { transform: none; } }
