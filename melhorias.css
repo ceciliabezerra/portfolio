@@ -1738,3 +1738,10 @@ html[data-mode="noite"] .skill-ciclo .ciclo::before { background: linear-gradien
   html[data-mode="noite"] .funil__trilha::before { background: linear-gradient(180deg, var(--linha), var(--brand), var(--linha)); }
   html[data-mode="noite"] .skill-ciclo .ciclo::before { background: linear-gradient(180deg, var(--linha), var(--brand)); }
 }
+
+/* Painéis: aviso de privacidade */
+html body .ferramentas__topo p.ferramentas__aviso { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--tint); border: 1px solid color-mix(in srgb, var(--brand2) 18%, var(--linha)); color: var(--soft); font-size: .9rem; line-height: 1.55; }
+.ferramentas__aviso svg { flex: none; margin-top: 1px; color: var(--brand2); }
+.ferramentas__aviso strong { display: block; color: var(--ink); margin-bottom: 2px; }
+html[data-mode="noite"] .ferramentas__aviso svg { color: var(--brand); }
+html[data-mode="noite"] body .ferramentas__topo p.ferramentas__aviso { border-color: color-mix(in srgb, var(--brand) 22%, var(--linha)); }
