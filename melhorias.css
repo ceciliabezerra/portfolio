@@ -1886,3 +1886,47 @@ html body.home .regua__titulo > p:not(.eyebrow) { margin: 10px 0 0; color: var(-
   html body.home .imprensa__veiculos li + li::before { display: none; }
   html body.home .imprensa h2 { flex-direction: column; gap: 8px; }
 }
+
+/* Revisão no celular, 15/12: vãos, peças do case dentro da tela, régua compacta, selos lado a lado */
+html body .consultoria__selos li { display: inline-flex; }
+@media (max-width: 600px) {
+  html body.home #inicio { min-height: 0; padding-bottom: 0; }
+  html body.home #inicio .hero-layout { min-height: 0; padding-bottom: 8px; }
+  html body.home #o-que-faco { padding-top: 32px; }
+  html .home .feature-pecas .peca { width: 46%; }
+  html .home .feature-pecas .peca--b { width: 54%; }
+  html body.home .case-feature .button { width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) {
+  .regua__etapas { gap: 8px; }
+  html body .regua__etapa { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; }
+  html body .regua__etapa .regua__icone { grid-row: 1 / span 3; margin: 0; align-self: center; }
+  html body .regua__etapa > :not(.regua__icone) { grid-column: 2; }
+  html body .regua__etapa.ativa { transform: none; }
+}
+/* Botões dos cards alinhados com o texto; newsletter sem vão; imprensa mais perto */
+html body.home .project-card .card-copy > strong { align-self: flex-start; margin-inline: 0; }
+html body.home #trabalhos { padding-bottom: clamp(28px, 4vw, 48px); }
+@media (min-width: 761px) {
+  html body.home .editorial-projects > .project-card:last-child:nth-child(odd) > .card-copy > strong:last-child { margin-top: 20px; }
+}
+html body.home .imprensa { padding-top: clamp(8px, 1.6vw, 20px); }
+@media (max-width: 600px) { .consultoria__selos { gap: 6px; } html body .consultoria__selos li { padding: 7px 12px; font-size: .8125rem; gap: 6px; } }
+/* Trajetória: menos vão entre as seções e antes do rodapé */
+html body.portfolio-module .career-lead { padding-bottom: 16px; }
+html body.portfolio-module .career-section { margin-top: clamp(56px, 6vw, 72px); }
+html body.portfolio-module .module-main { padding-bottom: 24px; }
+html body.portfolio-module footer.module-bottom { margin-top: 40px; }
+/* Case WhatsApp: respiro entre o aprendizado e o que o projeto mostra */
+html body .licao .licao__tit { margin-top: clamp(32px, 4vw, 48px); margin-bottom: 16px; }
+/* Páginas de projeto: menos vão entre a navegação final e o contato */
+html body.project-page .project-pagination { margin-bottom: 0; }
+html body.project-page main > .wrap.case { padding-bottom: clamp(32px, 4vw, 48px); }
+/* Carrosséis: filtros como pílulas soltas e o filtro escolhido bem marcado */
+html body .carousel-filters { display: flex; flex-wrap: wrap; gap: 8px; background: none !important; padding: 0; }
+html body .carousel-filters button { flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--linha); color: var(--ink); }
+html body .carousel-filters button[aria-pressed="true"] { background: var(--theme-button) !important; border-color: var(--theme-button) !important; color: var(--theme-on-button) !important; }
+html body .carousel-filters button:not([aria-pressed="true"]):hover { border-color: var(--brand); color: var(--brand); }
+@media (max-width: 720px) { html body .carousel-filters { display: none; } }
+/* Títulos pequenos com duas linhas: entrelinha confortável */
+html body.project-page main h3, html body .licao .licao__tit { line-height: 1.25; }
