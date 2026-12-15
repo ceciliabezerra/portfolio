@@ -1724,3 +1724,17 @@ html body .home .mundinho__orbita::before { inset: 22px; }
   html body .home .mundinho { min-height: 400px; padding: 112px 0; }
   html body .home .about-copy .mundinho__texto { max-width: 56%; font-size: .94rem; }
 }
+
+/* Modo escuro: ícones e linhas que usavam o roxo escuro ganham o tom claro da marca */
+html[data-mode="noite"] :is(.sexta__ico, .funil__ico, .skill-decide__ico, .ciclo__ico, .licao__ico) { color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, var(--surface)); }
+html[data-mode="noite"] :is(.newsletter-index li > a::before, .newsletter-index li:not(:has(a))::before) { color: var(--brand); }
+html[data-mode="noite"] .newsletter-index li small, html[data-mode="noite"] .newsletter-index li > a:hover::after { color: var(--brand); }
+html[data-mode="noite"] .newsletter-index li > a:hover { border-color: var(--brand); }
+html[data-mode="noite"] .estrategia-refs a:hover { color: var(--brand); }
+html[data-mode="noite"] .sexta__valor li { border-left-color: var(--brand); }
+html[data-mode="noite"] .funil__trilha::before { background: linear-gradient(90deg, var(--linha), var(--brand), var(--linha)); }
+html[data-mode="noite"] .skill-ciclo .ciclo::before { background: linear-gradient(90deg, var(--linha), var(--brand)); }
+@media (max-width: 960px) {
+  html[data-mode="noite"] .funil__trilha::before { background: linear-gradient(180deg, var(--linha), var(--brand), var(--linha)); }
+  html[data-mode="noite"] .skill-ciclo .ciclo::before { background: linear-gradient(180deg, var(--linha), var(--brand)); }
+}
