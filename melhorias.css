@@ -1849,3 +1849,35 @@ html body:not(.home) .footer .eyebrow { color: var(--theme-link); }             
 html .piece-copy blockquote { background: var(--theme-soft); color: var(--theme-text); } /* trecho da copy ficava claro sobre branco no modo escuro */
 html select option { background: var(--surface); color: var(--ink); }            /* lista do filtro de temas no modo escuro */
 html .edition-copy .eyebrow, html .entries article:first-child .eyebrow { color: var(--theme-link); } /* rótulo amarelo sobre fundo claro */
+
+/* Faixa "Releases que escrevi viraram matéria em" (dez/2026): rótulo com ícone ao lado, nomes numa linha só, menos vão */
+html body.home .imprensa { gap: 14px; padding-block: clamp(28px, 4vw, 44px); }
+html body.home .imprensa h2 { flex-direction: row; gap: 10px; font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+html body.home .imprensa__icone { width: 36px; height: 36px; }
+html body.home .imprensa__icone svg { width: 19px; height: 19px; }
+html body.home .imprensa__veiculos { gap: 4px 0; max-width: 72rem; }
+html body.home .imprensa__veiculos li { display: inline-flex; align-items: center; }
+html body.home .imprensa__veiculos li + li::before { content: ""; width: 5px; height: 5px; margin-inline: clamp(12px, 1.8vw, 22px); border-radius: 50%; background: color-mix(in srgb, var(--brand) 45%, transparent); }
+html body.home .imprensa__veiculos a { font-size: clamp(1rem, 1.55vw, 1.25rem); color: var(--ink); opacity: .78; }
+html body.home .imprensa__veiculos a:hover { opacity: 1; color: var(--brand); }
+
+/* Cabeçalho dos capítulos (01, 02, 03): número grande vazado e título maior, alinhados */
+.capitulo__n {
+  font-family: inherit; font-weight: 800; font-size: clamp(2.75rem, 5.5vw, 4rem); line-height: .9; letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 1.6px var(--brand2); align-self: center;
+}
+html[data-mode="noite"] .capitulo__n { -webkit-text-stroke-color: var(--brand); }
+html body.home .capitulo__nome { font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.15; letter-spacing: -.03em; }
+html body.home .capitulo__desc { margin-top: 4px; font-size: 1rem; }
+html body.home .capitulo__cab { align-items: center; column-gap: clamp(14px, 2vw, 24px); }
+
+/* Vãos da página inicial, a partir dos prints de 15/12 */
+/* Case WhatsApp: começa logo abaixo do cabeçalho do capítulo, e as peças acompanham o texto ao rolar */
+html body.home .case-feature { align-items: start; padding-block: clamp(12px, 2vw, 24px) clamp(32px, 5vw, 56px); }
+@media (min-width: 900px) {
+  html body.home .case-feature .feature-pecas { position: sticky; top: 104px; align-self: start; margin-top: clamp(24px, 3vw, 40px); }
+}
+/* Experimente: menos vão acima, título curto numa linha e explicação embaixo */
+html body.home .regua { margin-top: clamp(8px, 2vw, 24px); }
+html body.home #regua-titulo { text-wrap: pretty; }
+html body.home .regua__titulo > p:not(.eyebrow) { margin: 10px 0 0; color: var(--soft); }
