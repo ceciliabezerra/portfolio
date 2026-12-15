@@ -358,3 +358,10 @@ html .career .cert__descricao { margin: 0; font-size: .9375rem; line-height: 1.5
 html .career .cert__data { margin: 2px 0 0; font-size: .8125rem; font-weight: 700; color: var(--brand); }
 @media (max-width: 700px) { .certificacoes { grid-template-columns: minmax(0, 1fr); gap: 12px; } .cert { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .cert { transition: none; } }
+/* Cursos: com 5 cartões, a última linha divide o espaço em vez de deixar um buraco */
+@media (min-width: 901px) {
+  .cursos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .curso { grid-column: span 2; }
+  .curso:nth-child(3n+1):nth-last-child(2), .curso:nth-child(3n+2):last-child { grid-column: span 3; }
+}
+@media (min-width: 481px) and (max-width: 900px) { .curso:nth-child(odd):last-child { grid-column: 1 / -1; } }
