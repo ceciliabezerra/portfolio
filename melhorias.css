@@ -1606,3 +1606,20 @@ html[data-mode="noite"] .licao__fatores li span { color: #1b1b1f; background: va
 html[data-mode="noite"] .licao__btn { background: var(--brand); color: var(--onbrand); }
 html[data-mode="noite"] .licao__link { color: var(--brand); }
 @media (max-width: 760px) { .licao__provas { grid-template-columns: minmax(0,1fr); } }
+
+/* ===== Web: quatro formas de aquisição orgânica ===== */
+.formas { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.formas li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--linha); color: var(--ink); transition: transform .2s ease, border-color .2s ease; }
+.formas li:hover { transform: translateX(3px); border-color: var(--brand2); }
+.formas__ico { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 15px; background: var(--tint); color: var(--brand2); }
+.formas svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.formas h3 { margin: 2px 0 2px; font-size: 1.02rem; color: var(--ink); }
+.formas li p { margin: 0; font-size: .88rem; line-height: 1.4; color: var(--soft); }
+.formas p.formas__fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; }
+.formas__fluxo span { font-size: .75rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--tint); color: var(--ink); }
+.formas__fluxo span:last-child { background: var(--brand2); color: #fff; }
+.formas__seta { color: var(--soft); flex: none; }
+html[data-mode="noite"] .formas__ico { color: var(--brand); }
+html[data-mode="noite"] .formas__fluxo span:last-child { background: var(--brand); color: var(--onbrand); }
+html[data-mode="noite"] .formas li:hover { border-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .formas li { transition: none; } .formas li:hover { transform: none; } }
