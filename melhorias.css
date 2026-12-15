@@ -1881,3 +1881,8 @@ html body.home .case-feature { align-items: start; padding-block: clamp(12px, 2v
 html body.home .regua { margin-top: clamp(8px, 2vw, 24px); }
 html body.home #regua-titulo { text-wrap: pretty; }
 html body.home .regua__titulo > p:not(.eyebrow) { margin: 10px 0 0; color: var(--soft); }
+@media (max-width: 600px) {
+  html body.home .imprensa__veiculos { gap: 2px 18px; }
+  html body.home .imprensa__veiculos li + li::before { display: none; }
+  html body.home .imprensa h2 { flex-direction: column; gap: 8px; }
+}
