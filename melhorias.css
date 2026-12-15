@@ -1714,3 +1714,13 @@ html[data-mode="noite"] .mundinho__orbita::before { border-color: color-mix(in s
   .orbita__item--gato svg { width: 24px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .mundinho__orbita { animation: none; } }
+
+/* Mundinho v2: sem quadro branco, texto estreito no centro e mais respiro */
+html body .home .about-personal { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible; }
+html body .home .mundinho { min-height: 380px; padding: 110px 0; }
+html body .home .about-copy .mundinho__texto { max-width: min(48%, 30ch); font-size: 1rem; line-height: 1.6; color: var(--soft); }
+html body .home .mundinho__orbita::before { inset: 22px; }
+@media (max-width: 599px) {
+  html body .home .mundinho { min-height: 400px; padding: 112px 0; }
+  html body .home .about-copy .mundinho__texto { max-width: 56%; font-size: .94rem; }
+}
