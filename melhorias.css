@@ -1196,7 +1196,7 @@ html .top .nav-principal a:hover .nav-icone { transform: translateY(-1px) scale(
 /* Nomes do menu mais longos: não quebrar linha e trocar pelo menu ☰ mais cedo */
 html .top .nav-principal a { white-space: nowrap; }
 @media (max-width: 1240px) { html .top .nav-principal a { padding: 0 9px; font-size: .8125rem; } }
-@media (max-width: 1200px) {
+@media (max-width: 1120px) {
   html .top.wrap > .nav-principal { display: none; }
   html .top.wrap > .mobile-menu { display: block; }
   html .top.wrap > .resumo-btn { margin-inline-start: auto; }
@@ -1809,3 +1809,43 @@ html[data-mode="noite"] .resumo__ico { color: var(--brand); }
 .resumo__chips li:first-child { background: var(--brand2); border-color: var(--brand2); color: #fff; }
 html[data-mode="noite"] .resumo__chips li:first-child { background: var(--brand); border-color: var(--brand); color: var(--onbrand); }
 @media (max-width: 599px) { .resumo__painel { padding: 24px 20px; } }
+
+/* Menu do topo v3 (dez/2026): só texto, nomes curtos iguais aos capítulos, sublinhado mostra onde você está */
+html .top .nav-principal { gap: 0; padding: 0; border: 0; background: none; }
+html .top .nav-principal a {
+  position: relative; min-height: 44px; padding: 0 12px; border-radius: 0;
+  font-size: .9rem; font-weight: 600; letter-spacing: -.005em; color: var(--soft);
+  background: none !important; box-shadow: none !important;
+}
+html .top .nav-principal a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 7px; height: 2px; border-radius: 2px;
+  background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--suave, ease);
+}
+html .top .nav-principal a:hover { color: var(--ink); }
+html .top .nav-principal a:hover::after { transform: scaleX(.35); }
+html .top .nav-principal a.atual, html[data-mode="noite"] .top .nav-principal a.atual { color: var(--brand); }
+html .top .nav-principal a.atual::after { transform: scaleX(1); }
+html .top .nav-principal a:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; border-radius: 8px; }
+@media (max-width: 1240px) { html .top .nav-principal a { padding: 0 9px; font-size: .85rem; } html .top .nav-principal a::after { left: 9px; right: 9px; } }
+@media (prefers-reduced-motion: reduce) { html .top .nav-principal a::after { transition: none; } }
+/* Menu ☰: item da página atual em destaque */
+.mobile-menu nav a.atual { color: var(--brand); font-weight: 700; }
+
+/* Escala de títulos única para todas as páginas (dez/2026)
+   Página: 34 a 52 px. Seção: 28 a 40 px, igual à página inicial. */
+:root { --t-pagina: clamp(2.125rem, 4.4vw, 3.25rem); --t-secao: clamp(1.75rem, 3.4vw, 2.5rem); --title-page: var(--t-pagina); --title-section: var(--t-secao); }
+html body.project-page main h1, html body.portfolio-module main h1 {
+  font-size: var(--t-pagina) !important; line-height: 1.1 !important; letter-spacing: -.045em; text-wrap: balance;
+}
+html body.project-page main h2:not(.sr-only):not(.case-compare h2),
+html body.portfolio-module main h2:not(.sr-only):not(.linha__dialogo h2),
+html .contact-intro h2 {
+  font-size: var(--t-secao) !important; line-height: 1.18 !important; letter-spacing: -.035em; text-wrap: balance;
+}
+html body.project-page .case-compare h2 { font-size: clamp(1.25rem, 2vw, 1.5rem) !important; line-height: 1.2; }
+
+/* Contraste (dez/2026): pontos achados na revisão dos dois modos */
+html body:not(.home) .footer .eyebrow { color: var(--theme-link); }              /* "CONTATO" amarelo sobre branco nas páginas de projeto */
+html .piece-copy blockquote { background: var(--theme-soft); color: var(--theme-text); } /* trecho da copy ficava claro sobre branco no modo escuro */
+html select option { background: var(--surface); color: var(--ink); }            /* lista do filtro de temas no modo escuro */
+html .edition-copy .eyebrow, html .entries article:first-child .eyebrow { color: var(--theme-link); } /* rótulo amarelo sobre fundo claro */
