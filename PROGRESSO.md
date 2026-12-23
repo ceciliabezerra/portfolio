@@ -44,3 +44,10 @@ Arquivo lido pela sessão automática diária. Uma fase por dia; ao terminar, at
 - Capa do blog sem faixas laterais; capa de releases com ilustração no alto e texto embaixo, sem sobrepor no hover.
 - Tumb: empresa de gestão de redes sociais (não estúdio), trabalho majoritariamente manual. Saiu do filtro de IA.
 - Newsletter: 7 edições publicadas no LinkedIn (01 a 07), cada uma com link; 08 a 10 ficam como "em breve". As páginas edicao-0N do portfólio nunca existiram, então os links passaram a ir para o LinkedIn.
+
+## 23/12/2026 · Case do LinkedIn e revisão (branch claude/case-linkedin-revisao, não publicado)
+- Página nova `projetos/planejamento-linkedin/` com o case aprovado no Claude Design (canvas "Portfólio · Planejamento do LinkedIn"). Arquivos: plano-linkedin.css, plano-linkedin.js, assets/plano-linkedin/. Movimento quando cada bloco aparece na tela (também no celular), contagem dos números, peças que trocam o tema ao tocar, carrossel de trechos com deslizar. Funciona em Dia e Noite e respeita "reduzir movimento".
+- Cartão na inicial (Produções de conteúdo) e link "LinkedIn" no mapa do capítulo 02; navegação entre projetos: Newsletter → Planejamento → WhatsApp.
+- Topo mais enxuto no celular em todas as páginas (menu mais perto do topo; inicial e Trajetória com o título cerca de 60 a 100 px mais acima).
+- Blog e SEO no celular: "O que verifico depois da publicação" corrigido (texto caía embaixo do ícone, cortado pela linha).
+- Conferido em 390, 820 e 1440 px: sem rolagem lateral e sem texto sobreposto nas 9 páginas.
