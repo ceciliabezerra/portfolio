@@ -1930,3 +1930,17 @@ html body .carousel-filters button:not([aria-pressed="true"]):hover { border-col
 @media (max-width: 720px) { html body .carousel-filters { display: none; } }
 /* Títulos pequenos com duas linhas: entrelinha confortável */
 html body.project-page main h3, html body .licao .licao__tit { line-height: 1.25; }
+
+/* =========================================================
+   REVISÃO 23/12/2026
+   ========================================================= */
+/* Cartão do case de planejamento do LinkedIn: três peças em leque */
+html .home .project-cards > #planejamento-linkedin > .plano-card__media { position: relative; background: var(--tint); }
+html .home .plano-card__mancha { position: absolute; right: 8%; top: 10%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #f6d9a4; }
+html .home .project-cards > #planejamento-linkedin > .plano-card__media > img { position: absolute; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 14px 30px rgba(36, 23, 32, .2); transition: transform .5s var(--suave); }
+html .home #planejamento-linkedin .plano-card__media > img:nth-of-type(1) { left: 6%; top: 12%; width: 56%; transform: rotate(-5deg); z-index: 2; }
+html .home #planejamento-linkedin .plano-card__media > img:nth-of-type(2) { left: 16%; top: 50%; width: 50%; transform: rotate(3deg); z-index: 1; }
+html .home #planejamento-linkedin .plano-card__media > img:nth-of-type(3) { right: 7%; top: 16%; width: 27%; transform: rotate(6deg); z-index: 3; }
+html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(1) { transform: rotate(-2deg) translateY(-6px); }
+html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(3) { transform: rotate(2deg) translateY(-8px); }
+@media (prefers-reduced-motion: reduce) { html .home #planejamento-linkedin .plano-card__media > img { transition: none; } }
