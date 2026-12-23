@@ -1952,3 +1952,12 @@ html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(3) 
   html body.home .hero-final .portrait { width: min(200px, 54vw); margin-inline: auto; justify-self: center; }
   html body main.module-main { padding-top: 2px; }
 }
+
+/* Blog e SEO: "O que verifico depois da publicação" no celular (o texto caía embaixo do ícone, cortado pela linha) */
+@media (max-width: 720px) {
+  html .web-page .seo-checks .seo-trilha li { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; text-align: left; }
+  html .web-page .seo-checks .seo-trilha__arte { grid-column: 1; grid-row: 1 / span 2; }
+  html .web-page .seo-checks .seo-trilha li strong { grid-column: 2; grid-row: 1; align-self: end; justify-self: start; }
+  html .web-page .seo-checks .seo-trilha li > span { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; }
+}
+@media (min-width: 721px) { html .web-page .seo-checks .seo-trilha li { align-items: center; } }
