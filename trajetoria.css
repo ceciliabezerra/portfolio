@@ -224,7 +224,8 @@ html[data-mode="noite"] .module-bottom a:hover { background: var(--brand); color
 /* ---------- Celular ---------- */
 @media (max-width: 720px) {
   html .career-lead { grid-template-columns: minmax(0, 1fr); row-gap: 32px; text-align: left; }
-  html .career-lead .career-portrait { order: -1; width: min(78%, 300px); justify-self: center; }
+  html .career-lead .career-portrait { order: -1; width: min(66%, 250px); justify-self: center; }
+  html body section.career-lead.lead { padding-top: 0; row-gap: 20px; } /* topo mais enxuto no celular (23/12) */
   html .career .method > div > :not(.metodo__arte) { margin-inline: 20px; }
   html .module-bottom a { flex: 1 1 auto; justify-content: center; }
 }

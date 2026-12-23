@@ -1944,3 +1944,11 @@ html .home #planejamento-linkedin .plano-card__media > img:nth-of-type(3) { righ
 html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(1) { transform: rotate(-2deg) translateY(-6px); }
 html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(3) { transform: rotate(2deg) translateY(-8px); }
 @media (prefers-reduced-motion: reduce) { html .home #planejamento-linkedin .plano-card__media > img { transition: none; } }
+
+/* Topo mais enxuto no celular (pedido da Cecília em 23/12): o conteúdo começa mais em cima */
+@media (max-width: 640px) {
+  html body .top.wrap { top: .5rem; margin-block: .5rem .45rem; min-height: 56px; }
+  html body.home .hero-final .hero-layout { padding-top: 6px; gap: 22px; }
+  html body.home .hero-final .portrait { width: min(200px, 54vw); margin-inline: auto; justify-self: center; }
+  html body main.module-main { padding-top: 2px; }
+}
