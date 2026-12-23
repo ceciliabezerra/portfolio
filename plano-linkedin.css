@@ -152,7 +152,8 @@
 .pl-nota h3 { font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
 .pl-nota p { font-size: 15px; line-height: 1.6; color: var(--soft); }
 .pl-nota .pl-nota__fonte { margin-top: auto; padding-top: 6px; font-size: 12px; }
-.pl-nota__fonte a { color: var(--brand); display: inline-flex; align-items: center; min-height: 32px; }
+.pl-nota .pl-nota__fonte { line-height: 2.2; }
+.pl-nota__fonte a { color: var(--brand); padding-block: 8px; }
 
 /* Onde está agora */
 .pl-agora { background: var(--brand2); color: #fff; border-radius: 32px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
