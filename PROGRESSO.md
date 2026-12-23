@@ -51,3 +51,4 @@ Arquivo lido pela sessão automática diária. Uma fase por dia; ao terminar, at
 - Topo mais enxuto no celular em todas as páginas (menu mais perto do topo; inicial e Trajetória com o título cerca de 60 a 100 px mais acima).
 - Blog e SEO no celular: "O que verifico depois da publicação" corrigido (texto caía embaixo do ícone, cortado pela linha).
 - Conferido em 390, 820 e 1440 px: sem rolagem lateral e sem texto sobreposto nas 9 páginas.
+- 23/12 manhã: página do case atualizada com a versão aprovada às 10h14 (lupa ilustrada no topo, blocos 01 a 06 como seções com selo de decisão, gráfico vertical no computador, calendário em 12 colunas, carrossel de um trecho centralizado, conclusões em 2 colunas, fontes na escala do site).

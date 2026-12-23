@@ -52,7 +52,6 @@
       var i = +btn.getAttribute('data-peca'), t = temas[i];
       pecas.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       if (!painel) return;
-      painel.querySelector('[data-det="img"]').src = t.img;
       ['tipo', 'data', 'titulo', 'ideia'].forEach(function (k) { painel.querySelector('[data-det="' + k + '"]').textContent = t[k]; });
       painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
       var r = painel.getBoundingClientRect(), h = window.innerHeight;
