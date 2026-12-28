@@ -639,10 +639,9 @@ blockquote{margin:.8rem 0 0;padding:.62rem .9rem;border-radius:.75rem;background
 @media(prefers-reduced-motion:no-preference){
  .home .portrait::before{transform:translate(var(--portrait-x,0px),calc(var(--portrait-y,0px) + var(--portrait-scroll,0px))) rotate(calc(-15deg + var(--portrait-angle,0deg) + var(--portrait-press,0deg)));transition:transform .5s cubic-bezier(.2,.65,.3,1);pointer-events:none}
  .home .portrait::after{transform:translate(calc(var(--portrait-x,0px) * -.65),calc(var(--portrait-y,0px) * -.65 - var(--portrait-scroll,0px))) rotate(calc(32deg - var(--portrait-angle,0deg) - var(--portrait-press,0deg)));transition:transform .65s cubic-bezier(.2,.65,.3,1)}
- .motion-reveal{animation:fluid-reveal .6s cubic-bezier(.2,.65,.3,1)}
  .mobile-menu[open]>nav,.nav-group[open]>.nav-submenu{animation:glass-open .22s ease-out}
 }
-@keyframes fluid-reveal{from{opacity:.72;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
 
 @media (prefers-reduced-motion: no-preference) {
   .home .project-card.project-arrive {

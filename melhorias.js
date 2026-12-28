@@ -260,7 +260,8 @@
     '.career .career-grid .panel', '.career .method > div', '.cursos .curso', '.formacao-academica',
     '.module-content .panel', '.case .piece-media', '.web-work-card',
     // nas páginas de case, como no Planejamento do LinkedIn: cada bloco entra ao rolar
-    '.funil__etapa', '.case .step', '.marca-case', '.marca-acoes li', '.releases-page .resultado'
+    '.funil__etapa', '.case .step', '.marca-case', '.marca-acoes li', '.releases-page .resultado',
+    '.piece', '.editorial', '.contact-card', '.entries article', '.seo-examples article', '.carousel-case', '.press-story'
   ];
   var vistos = new IntersectionObserver(function (itens) {
     itens.forEach(function (e) {
@@ -270,12 +271,37 @@
       setTimeout(function () { alvo.classList.remove('rv', 'rv-on'); alvo.style.removeProperty('--rv-i'); }, 1200);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  var marcar = function (el, i) {
+    if (el.classList.contains('rv') || el.closest('.rv') || el.closest('details')) return;
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) { // dentro de área que rola ou recorta: não esconde
+      var st = getComputedStyle(p); if (st.overflowX !== 'visible' || st.overflowY !== 'visible') return;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // já visível: não esconde
+    el.classList.add('rv'); el.style.setProperty('--rv-i', String(i % 4)); vistos.observe(el);
+  };
   grupos.forEach(function (sel) {
-    [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // já visível: não esconde
-      el.classList.add('rv'); el.style.setProperty('--rv-i', String(i % 4)); vistos.observe(el);
-    });
+    [].slice.call(document.querySelectorAll(sel)).forEach(marcar);
   });
+
+  /* Como no Planejamento do LinkedIn: em todas as páginas, cada bloco entra ao rolar.
+     Seção com cartões já animados acima: entram o título e os textos dela; seção sem: entra inteira. */
+  if (!document.querySelector('.plano')) {
+    var itens = grupos.join(',');
+    [].slice.call(document.querySelectorAll('main section')).forEach(function (sec) {
+      if (sec.parentElement.closest('main section')) return; // só as seções de primeiro nível
+      if (sec.querySelector('.carousel-track, .wpp-celular')) {
+        // carrossel e celular animado têm movimento próprio: só o cabeçalho entra
+        [].slice.call(sec.children).forEach(function (f, i) { if (!f.querySelector('.carousel-track, .wpp-celular') && !f.matches('.carousel-case, .wpp-celular')) marcar(f, i); });
+        return;
+      }
+      if (sec.querySelector(itens)) {
+        [].slice.call(sec.children).forEach(function (f, i) { if (!f.matches(itens) && !f.querySelector(itens)) marcar(f, i); });
+      } else if (sec.offsetHeight > window.innerHeight * 1.4) {
+        // seção alta demais para entrar inteira: entram as partes, uma depois da outra
+        [].slice.call(sec.children).forEach(marcar);
+      } else marcar(sec, 0);
+    });
+  }
 
   /* Números: 1.000+, 6 veículos, 7 edições, 12 carrosséis, 20 mil → 90 mil */
   var formato = function (n, mil) { return mil ? n.toLocaleString('pt-BR') : String(n); };

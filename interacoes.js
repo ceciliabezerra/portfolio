@@ -259,14 +259,7 @@ document.addEventListener('click', event => { contactHelp.forEach(item => { if (
 
 // Reveal once, gently, while keeping all content usable without JavaScript.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('motion-reveal');
-      revealObserver.unobserve(entry.target);
-    });
-  }, {threshold:.08});
-  document.querySelectorAll('.piece,.editorial,.contact-card,.entries article,.seo-examples article,.carousel-case,.press-story').forEach(el => revealObserver.observe(el));
+  // Peças, edições, cartões e releases entram ao rolar pelo melhorias.js (um mecanismo só para o site todo).
 
   const projectCards = document.querySelectorAll('.home .project-cards > .project-card');
   if (projectCards.length) {

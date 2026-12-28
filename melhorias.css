@@ -1861,8 +1861,9 @@ html body.home .imprensa__veiculos a:hover { opacity: 1; color: var(--brand); }
 
 /* Número grande vazado (capítulos da inicial e seções numeradas dos cases): uma definição só */
 .capitulo__n, .num-vazado {
-  font-family: inherit; font-weight: 800; font-size: clamp(2.75rem, 5.5vw, 4rem); line-height: .9; letter-spacing: -.05em;
-  color: transparent; -webkit-text-stroke: 1.6px var(--brand2); align-self: center;
+  font-family: inherit; font-weight: 800; font-size: clamp(2.75rem, 5.5vw, 4rem); line-height: .9; letter-spacing: .03em;
+  /* o contorno é pintado primeiro e o miolo, na cor do fundo, cobre as linhas das partes da letra que se sobrepõem */
+  --num-fundo: var(--bg); color: var(--num-fundo); -webkit-text-stroke: 3px var(--brand2); paint-order: stroke fill; align-self: center;
 }
 html[data-mode="noite"] :is(.capitulo__n, .num-vazado) { -webkit-text-stroke-color: var(--brand); }
 /* Rótulo de seção com o número vazado na frente (ex.: 01 · Diagnóstico) */
@@ -1985,4 +1986,19 @@ html body :is(.case .caption h3, .carousel-copy h3, .edition-list .edition-copy 
 @media (min-width: 761px) {
   html body .marca-case__texto h3 { font-size: 1.75rem; }
   html body.home .capitulo__nome { font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
+}
+
+/* Navegação entre projetos: o mesmo respiro antes do contato em todas as páginas
+   (no Carrosséis ela ficava num .wrap sem .case e encostava na faixa do contato) */
+html body.project-page main > .wrap:has(> .case-nav) { padding-bottom: clamp(32px, 4vw, 48px); }
+/* Carrosséis: a faixa atrás dos carrosséis vinha do tema verde antigo (#edf5ef) e terminava num corte seco
+   antes dos botões. Agora usa as cores da paleta e desce suave até o fundo da página. */
+html body .authorial-section {
+  background: radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--brand) 9%, transparent), transparent 48%), linear-gradient(180deg, var(--tint), var(--bg) 96%);
+  border-top-color: var(--linha);
+}
+
+/* Contato no fim das páginas de projeto: o mesmo degradê suave da inicial (sem faixa reta começando de repente) */
+html body.project-page > .footer {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--tint) 38%, var(--tint) 62%, var(--bg) 100%);
 }
