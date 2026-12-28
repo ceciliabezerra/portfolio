@@ -1962,3 +1962,27 @@ html .home #planejamento-linkedin:hover .plano-card__media > img:nth-of-type(3) 
   html .web-page .seo-checks .seo-trilha li > span { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; }
 }
 @media (min-width: 721px) { html .web-page .seo-checks .seo-trilha li { align-items: center; } }
+
+/* ===== Escala de letras (revisão 28/12/2026) =====
+   Uma escala só para o site: 12 · 13 · 14 · 15 · 16 · 18 · 20 · 22, mais os títulos de página e de seção
+   (--title-page, --title-section) e os números de destaque. Aqui ficam os textos que caíam em tamanhos
+   soltos (9 a 11, 17, 19, 21, 27 e 30 px). Cada seletor repete o original com "html body" na frente. */
+:root { --fs-rotulo: .75rem; --fs-corpo: 1rem; --fs-lede: 1rem; --fs-cartao: var(--title-detail, 1.125rem); --fs-cartao-g: clamp(1.25rem, 1.6vw, 1.375rem); }
+@media (min-width: 761px) { :root { --fs-lede: 1.125rem; } }
+/* rótulos em caixa alta, selos e etiquetas: 12 px, nunca menos */
+html body :is(main, footer, .case-topline, .press-story-heading, .web-work-meta, .newsletter-masthead, .sample-intro, .article-reading-header) .eyebrow,
+html body :is(.sexta .sexta__tag, .funil .funil__selo, .skill-decide .skill-decide__rot, .ciclo .ciclo__n, .newsletter-upcoming .upcoming-count, .newsletter-index li small),
+html body .plano :is(.pl-selo > span, .pl-comparacao__linha span),
+html body .newsletter-masthead small { font-size: var(--fs-rotulo); }
+/* textos de abertura */
+html body :is(.intro, .home .hero .intro, .career-lead .lede, .career-section .secao-lede, .formacao-lead, .module-whatsapp .lead, .module-crm .lead, .sexta .sexta__lead, .funil .funil__lead, .plano .pl-lede) { font-size: var(--fs-lede); }
+html body.home .about-destaque { font-size: clamp(1.125rem, 1.6vw, 1.25rem); }
+/* nomes curtos dentro de cartões e passos */
+html body :is(.sexta__passos li b, .sexta__topo h3, .sexta__valor h3, .licao__destaque p, .eco__centro strong, .sobre-fatos strong, .skill-decide__card h3) { font-size: var(--fs-corpo); }
+/* títulos de cartão */
+html body :is(.career .cert__txt h3, .career .curso h3, .licao__tit, .seo-strategy h3, .seo-published, .module-whatsapp h3) { font-size: var(--fs-cartao); }
+html body :is(.case .caption h3, .carousel-copy h3, .edition-list .edition-copy h3) { font-size: var(--fs-cartao-g); }
+@media (min-width: 761px) {
+  html body .marca-case__texto h3 { font-size: 1.75rem; }
+  html body.home .capitulo__nome { font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
+}
