@@ -406,8 +406,11 @@ html[data-brand-compact] .top .signature .brand-short { max-inline-size: 8rem; o
 
 /* =========================================================
    Paletas do briefing (dez/2026). Padrão: Ameixa clara.
+   --acao / --acao-texto: a cor de destaque (os 10% da regra 60-30-10), usada só nos botões
+   principais, nos selos e nos números de destaque. Nas paletas, é a cor de ação (--brand-action).
    Mapeiam as 10 cores do briefing nas variáveis da base.
    ========================================================= */
+:root { --acao: var(--brand-action, #f2b84b); --acao-texto: var(--brand-on-action, #2a1424); }
 :root[data-palette="ameixa"] {
   --brand-deep: #3d1c34; --brand-mid: #6b2e56; --brand-action: #f2b84b; --brand-on-action: #2a1424;
   --theme-page: #fbf7f9; --theme-panel: #ffffff; --theme-soft: #f4e7ee; --theme-text: #241720;

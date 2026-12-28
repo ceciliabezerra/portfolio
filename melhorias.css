@@ -2002,3 +2002,11 @@ html body .authorial-section {
 html body.project-page > .footer {
   background: linear-gradient(180deg, var(--bg) 0%, var(--tint) 38%, var(--tint) 62%, var(--bg) 100%);
 }
+
+/* Cor de destaque (28/12/2026): os botões principais do site inteiro usam o mesmo token --acao,
+   definido na paleta (paletas.css). Antes, o botão do topo da inicial era quase preto e os outros ameixa. */
+html body :is(.home .hero .hero-actions .button:not(.secondary-action), .case-texto .button, .about-contact, .regua__play, .licao__btn, .case-nav .all-projects, .project-card .card-copy > strong, .plano .pl-seta--cheia, .plano .pl-agora__botao),
+html body :is(.home .hero .hero-actions .button:not(.secondary-action), .case-texto .button, .about-contact, .regua__play, .licao__btn, .case-nav .all-projects, .project-card .card-copy > strong, .plano .pl-seta--cheia, .plano .pl-agora__botao):hover {
+  background: var(--acao); color: var(--acao-texto); border-color: var(--acao);
+}
+html body .plano :is(.pl-selo > span, .pl-alta) { background: var(--acao); color: var(--acao-texto); }
