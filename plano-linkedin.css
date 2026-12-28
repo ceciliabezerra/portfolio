@@ -137,9 +137,9 @@ html #principal .plano .pl-trecho blockquote { position: relative; background: n
 .pl-seta:active { transform: scale(.94); }
 .pl-seta--cheia { background: var(--brand); color: var(--onbrand); }
 .pl-pontinhos { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
-.pl-pontinhos button { width: 28px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pl-pontinhos button { width: clamp(28px, 8.5vw, 36px); height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .pl-pontinhos button span { height: 10px; width: 10px; border-radius: 999px; background: var(--pl-clara); transition: width .35s ease, background .35s ease; }
-.pl-pontinhos button[aria-current="true"] span { width: 26px; background: var(--brand); }
+.pl-pontinhos button[aria-current="true"] span { width: 22px; background: var(--brand); }
 
 /* 06 · Conclusões */
 .pl-s6 { row-gap: 28px; }

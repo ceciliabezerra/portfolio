@@ -258,7 +258,9 @@
   var grupos = [
     '.home .faco-card', '.home .regua__etapa', '.home .imprensa__veiculos li', '.sobre-fatos li',
     '.career .career-grid .panel', '.career .method > div', '.cursos .curso', '.formacao-academica',
-    '.module-content .panel', '.case .piece-media', '.web-work-card'
+    '.module-content .panel', '.case .piece-media', '.web-work-card',
+    // nas páginas de case, como no Planejamento do LinkedIn: cada bloco entra ao rolar
+    '.funil__etapa', '.case .step', '.marca-case', '.marca-acoes li', '.releases-page .resultado'
   ];
   var vistos = new IntersectionObserver(function (itens) {
     itens.forEach(function (e) {

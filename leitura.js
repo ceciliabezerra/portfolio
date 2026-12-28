@@ -84,8 +84,11 @@ if (header) {
   // O modo do sistema não muda mais o site: o visitante escolhe Dia ou Noite.
 }
 
+// O editor e as publicações vêm de um servidor próprio (/api). No GitHub Pages ele não existe,
+// então nem pedimos: evita erros no console e o trabalho de ler a página inteira à toa.
+const temServidor = !location.hostname.endsWith('github.io');
 const path = pagePath(location.pathname);
-const fields = document.querySelector('main#principal') && !path.startsWith('/conteudos/') && !path.startsWith('/laboratorios/') && path !== '/trajetoria/' ? editableFields(document) : [];
+const fields = temServidor && document.querySelector('main#principal') && !path.startsWith('/conteudos/') && !path.startsWith('/laboratorios/') && path !== '/trajetoria/' ? editableFields(document) : [];
 const pendingPreviewChanges = new Map();
 if (fields.length) {
   readOverrides(path).then(changes => {
@@ -192,7 +195,7 @@ function renderCard(entry, kind) {
   return article;
 }
 
-fetch('/api/publicacao', { cache: 'no-store' }).then(response => {
+if (temServidor) fetch('/api/publicacao', { cache: 'no-store' }).then(response => {
   if (!response.ok) throw new Error('Publicação indisponível');
   return response.json();
 }).then(({ palette, customPalette, contents }) => {

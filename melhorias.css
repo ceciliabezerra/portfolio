@@ -1315,7 +1315,7 @@ html[data-mode="noite"] .strategy--etapas .etapa__icone { color: var(--brand); }
 }
 .marca-case__img { position: relative; margin: 0; }
 .marca-case__img img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
-.marca-case__img figcaption { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px); }
+.marca-case__img figcaption { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px); }
 .marca-case__texto { padding: clamp(18px, 3.5vw, 34px); display: grid; gap: 10px; align-content: center; }
 .marca-case__texto h3 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.7rem); }
 .marca-case__contexto { margin: 0; color: var(--soft); line-height: 1.55; }
@@ -1627,13 +1627,11 @@ html[data-mode="noite"] .formas li:hover { border-color: var(--brand); }
 /* ===== Início: mapa do site em três partes ===== */
 .capitulo { scroll-margin-top: 72px; }
 .capitulo__cab { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px 20px; margin-top: clamp(40px, 7vw, 88px); margin-bottom: clamp(8px, 2vw, 16px); padding: 18px 0; border-top: 1px solid var(--linha); }
-.capitulo__n { font: 800 clamp(2.6rem, 6vw, 4rem)/1 var(--display, inherit); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--brand2); }
 .capitulo__nome { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .capitulo__desc { margin: 2px 0 0; font-size: .95rem; color: var(--soft); }
 .capitulo__mapa { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .capitulo__mapa a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--surface); color: var(--ink); font-size: .82rem; font-weight: 600; text-decoration: none; transition: border-color .2s ease, color .2s ease; }
 .capitulo__mapa a:hover { border-color: var(--brand2); color: var(--brand2); }
-html[data-mode="noite"] .capitulo__n { -webkit-text-stroke-color: var(--brand); }
 html[data-mode="noite"] .capitulo__mapa a:hover { border-color: var(--brand); color: var(--brand); }
 @media (max-width: 860px) {
   .capitulo__cab { grid-template-columns: auto minmax(0,1fr); }
@@ -1861,12 +1859,15 @@ html body.home .imprensa__veiculos li + li::before { content: ""; width: 5px; he
 html body.home .imprensa__veiculos a { font-size: clamp(1rem, 1.55vw, 1.25rem); color: var(--ink); opacity: .78; }
 html body.home .imprensa__veiculos a:hover { opacity: 1; color: var(--brand); }
 
-/* Cabeçalho dos capítulos (01, 02, 03): número grande vazado e título maior, alinhados */
-.capitulo__n {
+/* Número grande vazado (capítulos da inicial e seções numeradas dos cases): uma definição só */
+.capitulo__n, .num-vazado {
   font-family: inherit; font-weight: 800; font-size: clamp(2.75rem, 5.5vw, 4rem); line-height: .9; letter-spacing: -.05em;
   color: transparent; -webkit-text-stroke: 1.6px var(--brand2); align-self: center;
 }
-html[data-mode="noite"] .capitulo__n { -webkit-text-stroke-color: var(--brand); }
+html[data-mode="noite"] :is(.capitulo__n, .num-vazado) { -webkit-text-stroke-color: var(--brand); }
+/* Rótulo de seção com o número vazado na frente (ex.: 01 · Diagnóstico) */
+.com-num { display: flex; align-items: center; gap: 14px; }
+.com-num .num-vazado { flex: none; }
 html body.home .capitulo__nome { font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.15; letter-spacing: -.03em; }
 html body.home .capitulo__desc { margin-top: 4px; font-size: 1rem; }
 html body.home .capitulo__cab { align-items: center; column-gap: clamp(14px, 2vw, 24px); }

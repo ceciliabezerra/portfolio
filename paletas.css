@@ -259,12 +259,7 @@ html .admin-form :is(input:not([type="checkbox"]), select, textarea) { border-co
   border-radius: .88rem;
 }
 .releases-page .press-story-action { justify-content: flex-start; }
-html .releases-page .press-story .press-story-action .text-link {
-  background: var(--theme-button);
-  color: var(--theme-on-button);
-  border-color: var(--theme-button);
-  border-radius: 2rem;
-}
+/* Releases: "Ler na VEJA" etc. usam o botão secundário, como "Ler no LinkedIn" da newsletter (um principal por tela). */
 .releases-page .press-note { align-self: start; background: transparent; }
 html .releases-page .press-story .press-note > summary {
   background: var(--theme-soft);
