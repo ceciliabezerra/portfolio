@@ -382,6 +382,14 @@ html[data-brand-compact] .top .signature .brand-short { max-inline-size: 8rem; o
    principais, nos selos e nos números de destaque. Nas paletas, é a cor de ação (--brand-action).
    Mapeiam as 10 cores do briefing nas variáveis da base.
    ========================================================= */
+/* =========================================================
+   DESIGN SYSTEM DO PORTFÓLIO: espaços e cantos
+   O número do nome é o tamanho em px (--esp-16 = 16px). Use sempre estas variáveis; nada de número solto.
+   ========================================================= */
+:root {
+  --esp-2: 2px; --esp-4: 4px; --esp-6: 6px; --esp-8: 8px; --esp-10: 10px; --esp-12: 12px; --esp-14: 14px; --esp-16: 16px; --esp-18: 18px; --esp-20: 20px; --esp-22: 22px; --esp-24: 24px; --esp-28: 28px; --esp-32: 32px; --esp-36: 36px; --esp-40: 40px; --esp-44: 44px; --esp-48: 48px; --esp-56: 56px; --esp-64: 64px; --esp-72: 72px; --esp-96: 96px;
+  --canto-2: 2px; --canto-4: 4px; --canto-6: 6px; --canto-8: 8px; --canto-10: 10px; --canto-12: 12px; --canto-14: 14px; --canto-16: 16px; --canto-18: 18px; --canto-20: 20px; --canto-22: 22px; --canto-24: 24px; --canto-26: 26px; --canto-28: 28px; --canto-30: 30px; --canto-32: 32px; --canto-48: 48px; --canto-pilula: 999px; --canto-redondo: 50%;
+}
 /* Cores fixas: neutros e ilustrações que imitam telas de outros apps (WhatsApp, e-mail, busca).
    Não mudam com a paleta de propósito; todo o resto do site usa as variáveis da paleta. */
 :root {
