@@ -193,7 +193,6 @@ html :is(
   .channel-growth .growth-numbers strong, .channel-arrow
 ) { color: var(--theme-link); }
 html :is(.home .intro-contact, .home .hero a.intro-contact):hover { background: var(--theme-soft); color: var(--theme-link); }
-html .home .intro-contact { color: var(--theme-link); }
 html .home .hero h1 em { text-shadow: none; }
 html :is(
   .home .hero .button, .home .hero .button:hover, .about-contact, .about-contact:hover,
@@ -226,7 +225,6 @@ html :is(.home .top, .home .hero, .home .footer, .editorial, .web-work-grid) :fo
 html :is(.home .project-card, .text-link, .mode-choice button, a, button, summary, input, select, textarea):focus-visible {
   outline-color: var(--theme-link);
 }
-html .admin-form :is(input:not([type="checkbox"]), select, textarea) { border-color: var(--theme-control); }
 [data-mode="noite"] .signature img { filter: grayscale(1) brightness(0) invert(1); mix-blend-mode: normal; }
 .added-cover {
   display: grid;
@@ -326,32 +324,6 @@ html .releases-page .press-story .press-note > summary {
   border-radius: 0;
   box-shadow: none;
 }
-.seo-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  flex: 0 0 2.1rem;
-  border-radius: .65rem;
-  color: var(--theme-link);
-  background: var(--theme-soft);
-}
-.seo-mark::before,.seo-mark::after { position: absolute; content: ""; }
-.seo-mark-link::before,.seo-mark-link::after { width: .65rem; height: .43rem; border: 1.5px solid currentColor; border-radius: .28rem; transform: rotate(-40deg); }
-.seo-mark-link::before { translate: -.19rem .13rem; }
-.seo-mark-link::after { translate: .19rem -.13rem; }
-.seo-mark-page::before { width: .65rem; height: .86rem; border: 1.5px solid currentColor; border-radius: .12rem; }
-.seo-mark-page::after { height: 1.5px; width: .35rem; background: currentColor; box-shadow: 0 .2rem currentColor; translate: 0 -.12rem; }
-.seo-mark-domain::before { width: .92rem; height: .92rem; border: 1.5px solid currentColor; border-radius: 50%; }
-.seo-mark-domain::after { width: .9rem; height: .22rem; border-block: 1.5px solid currentColor; }
-.seo-mark-invest::before { width: .85rem; height: .8rem; border: 1.5px solid currentColor; border-top: 0; border-right: 0; }
-.seo-mark-invest::after { width: .35rem; height: .53rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); translate: .06rem -.1rem; }
-.seo-mark-shield::before { width: .68rem; height: .82rem; border: 1.5px solid currentColor; border-radius: .18rem .18rem 45% 45%; }
-.seo-mark-shield::after { width: .32rem; height: .17rem; transform: rotate(-45deg); border: solid currentColor; border-width: 0 0 1.5px 1.5px; }
-.seo-mark-coins::before,.seo-mark-coins::after { width: .8rem; height: .39rem; border: 1.5px solid currentColor; border-radius: 50%; }
-.seo-mark-coins::before { translate: 0 -.13rem; }
-.seo-mark-coins::after { translate: 0 .16rem; }
 
 /* The portrait decoration fades before the two sections meet. */
 html .home .hero {
@@ -410,6 +382,24 @@ html[data-brand-compact] .top .signature .brand-short { max-inline-size: 8rem; o
    principais, nos selos e nos números de destaque. Nas paletas, é a cor de ação (--brand-action).
    Mapeiam as 10 cores do briefing nas variáveis da base.
    ========================================================= */
+/* Cores fixas: neutros e ilustrações que imitam telas de outros apps (WhatsApp, e-mail, busca).
+   Não mudam com a paleta de propósito; todo o resto do site usa as variáveis da paleta. */
+:root {
+  --branco: #fff; --preto: #000;
+  --ok: #1a8a4a; --ok-noite: #4fd18a; --atraso: #c8364d; --breve: #c27a0e;
+  --wpp-verde-escuro: #075e54; --wpp-verde: #25d366; --wpp-papel: #efeae2; --wpp-texto: #111b21; --wpp-cinza: #667781;
+  --wpp-fundo-noite: #0b141a; --wpp-cartao-noite: #1f2c34; --wpp-cartao-noite-2: #202c33; --wpp-texto-noite: #e9edef; --wpp-cinza-noite: #8696a0;
+  --gato-preto: #221d24; --gato-claro: #fbf4e8; --gato-listra: #d9a86a; --gato-nariz: #e48aa0;
+  --gato-olho-amarelo: #f2c14e; --gato-olho-verde: #9ccf7a; --gato-olho-castanho: #3a2a1e;
+  --mock-texto: #222; --mock-texto-2: #333; --mock-texto-3: #555; --mock-cinza: #e9e9ed;
+  --mock-linha-forte: #ccc; --mock-linha: #ddd; --mock-borda: #eee; --mock-barra: #f1f1f3; --mock-fundo: #fafafa; --mock-espera: #9a9aa6;
+  --google-azul: #4285f4; --mock-vidro: #3c3c42; --mock-vidro-2: #2c2c30;
+  --sombra-tinta: #241720; --ameixa-suave: #c9a9be; --ferrugem: #a85139;
+  /* Iguais no dia e na noite: capa da newsletter, barra de crescimento, selos amarelos e sombras */
+  --creme: #f6f2ea; --ameixa-claro: #e9dce4; --sombra-ameixa: #3a1430;
+  --amarelo-claro: #f6d9a4; --amarelo-escuro: #e3a33b;
+  --barra-inicio: #c8b5c3; --barra-fim: #ffdb84; --barra-ponto: #fff7e7; --barra-icone: #e7d6e1;
+}
 :root { --acao: var(--brand-action, #f2b84b); --acao-texto: var(--brand-on-action, #2a1424); }
 :root[data-palette="ameixa"] {
   --brand-deep: #3d1c34; --brand-mid: #6b2e56; --brand-action: #f2b84b; --brand-on-action: #2a1424;
